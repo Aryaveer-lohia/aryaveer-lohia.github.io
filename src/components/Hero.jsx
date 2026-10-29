@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef } from 'react';
 import ThreeHeroScene from './ThreeHeroScene';
 import TerminalCard from './TerminalCard';
 import FeaturedStrip from './FeaturedStrip';
@@ -13,45 +13,32 @@ export default function Hero({ onSelectProject, portalProgress = 0 }) {
   };
 
   // Dimensional transformation styles linked to portalProgress
-  // 1. Left column (headline, intro, CTA) recedes backward and shifts left
+  // Upper hero content recedes as user approaches About portal
   const leftColStyle = {
-    opacity: Math.max(0, 1 - portalProgress * 1.8),
-    transform: `translate3d(-${portalProgress * 80}px, -${portalProgress * 30}px, -${portalProgress * 180}px) scale(${1 - portalProgress * 0.15})`,
-    filter: `blur(${portalProgress * 4}px)`,
-    transition: 'opacity 0.1s linear, transform 0.1s linear'
+    opacity: Math.max(0.1, 1 - portalProgress * 1.5),
+    transform: `translate3d(-${portalProgress * 40}px, -${portalProgress * 20}px, 0)`,
+    transition: 'opacity 0.15s ease-out, transform 0.15s ease-out'
   };
 
-  // 2. Right column (terminal, avatar stack, availability) recedes and shifts right
   const rightColStyle = {
-    opacity: Math.max(0, 1 - portalProgress * 1.8),
-    transform: `translate3d(${portalProgress * 80}px, -${portalProgress * 30}px, -${portalProgress * 180}px) scale(${1 - portalProgress * 0.15})`,
-    filter: `blur(${portalProgress * 4}px)`,
-    transition: 'opacity 0.1s linear, transform 0.1s linear'
+    opacity: Math.max(0.1, 1 - portalProgress * 1.5),
+    transform: `translate3d(${portalProgress * 40}px, -${portalProgress * 20}px, 0)`,
+    transition: 'opacity 0.15s ease-out, transform 0.15s ease-out'
   };
 
-  // 3. Featured bottom strip sinks downward
-  const stripStyle = {
-    opacity: Math.max(0, 1 - portalProgress * 2.2),
-    transform: `translate3d(0, ${portalProgress * 70}px, 0)`,
-    transition: 'opacity 0.1s linear, transform 0.1s linear'
-  };
-
-  // 4. Center 3D column zooms and expands to take over full screen
   const centerColStyle = {
-    transform: `scale(${1 + portalProgress * 0.45}) translate3d(0, ${portalProgress * 10}px, 0)`,
-    zIndex: portalProgress > 0.1 ? 50 : 20,
-    transition: 'transform 0.1s linear'
+    transform: `scale(${1 + portalProgress * 0.25})`,
+    transition: 'transform 0.15s ease-out'
   };
 
   return (
-    <section id="home" className={`hero-section ${portalProgress > 0.05 ? 'in-portal' : ''}`} aria-label="Hero Section">
+    <section id="home" className="hero-section" aria-label="Hero Section">
       {/* Delicate Architectural Background Crosshair Annotations */}
       <div
         className="hero-crosshairs-bg"
         aria-hidden="true"
         style={{
-          opacity: Math.max(0, 1 - portalProgress * 2),
-          transform: `scale(${1 + portalProgress * 0.3})`
+          opacity: Math.max(0.1, 1 - portalProgress * 1.5)
         }}
       >
         <div className="crosshair-marker marker-1">
@@ -86,8 +73,7 @@ export default function Hero({ onSelectProject, portalProgress = 0 }) {
         className="hero-sidebar-left"
         aria-label="Quick Links & Status"
         style={{
-          opacity: Math.max(0, 1 - portalProgress * 2.5),
-          transform: `translateX(-${portalProgress * 40}px)`
+          opacity: Math.max(0.2, 1 - portalProgress * 1.5)
         }}
       >
         <div className="sidebar-top-status">
@@ -154,8 +140,8 @@ export default function Hero({ onSelectProject, portalProgress = 0 }) {
         </div>
       </aside>
 
-      {/* Main 3-Column Hero Layout with 3D Spatial Perspective */}
-      <div className="hero-main-layout portal-perspective-container">
+      {/* Main 3-Column Hero Layout */}
+      <div className="hero-main-layout">
         {/* Left Column: Big Editorial Headline & CTA */}
         <div className="hero-col-left" style={leftColStyle}>
           <div className="hero-intro-pill">
@@ -282,10 +268,8 @@ export default function Hero({ onSelectProject, portalProgress = 0 }) {
         </div>
       </div>
 
-      {/* Featured Projects Strip */}
-      <div style={stripStyle}>
-        <FeaturedStrip onSelectProject={onSelectProject} />
-      </div>
+      {/* Featured Projects Strip: Fully preserved in DOM flow, never hidden or sinking */}
+      <FeaturedStrip onSelectProject={onSelectProject} />
     </section>
   );
 }

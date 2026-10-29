@@ -3873,44 +3873,9 @@ body {
 }
 
 /* ==========================================================================
-   PORTAL TRANSITION — HOME TO ABOUT CRYSTAL DIMENSION
+   PORTAL TRANSITION — HOME SCENE PERSPECTIVE
    ========================================================================== */
 .portal-perspective-container {
   perspective: 1200px;
   perspective-origin: center center;
-  transform-style: preserve-3d;
-}
-
-.hero-section.in-portal {
-  overflow: visible;
-}
-
-/* Dimensional portal chamber for About */
-.dimensional-portal-chamber {
-  position: relative;
-  transform-style: preserve-3d;
-  will-change: transform, opacity;
-}
-
-.portal-chamber-grid {
-  position: absolute;
-  inset: -20px;
-  background-image: 
-    radial-gradient(circle at 50% 20%, var(--accent-soft) 0%, transparent 65%),
-    linear-gradient(rgba(35, 38, 30, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(35, 38, 30, 0.03) 1px, transparent 1px);
-  background-size: 100% 100%, 40px 40px, 40px 40px;
-  pointer-events: none;
-  opacity: 0.8;
-  z-index: 0;
-  border-radius: 24px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .portal-perspective-container,
-  .dimensional-portal-chamber {
-    perspective: none !important;
-    transform: none !important;
-    opacity: 1 !important;
-  }
 }

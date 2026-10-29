@@ -30,7 +30,6 @@ function MainPortfolio() {
 
   // Initialize Lenis for smooth spatial interpolation
   useEffect(() => {
-    // Respect reduced motion
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
@@ -59,19 +58,14 @@ function MainPortfolio() {
     };
   }, []);
 
-  // Track Home -> About crystal-portal scroll progress
+  // Track Home 3D sculpture scroll response
   useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.scrollY;
       const heroEl = document.getElementById('home');
-      const aboutEl = document.getElementById('about');
-
-      if (!heroEl || !aboutEl) return;
-
+      if (!heroEl) return;
       const heroHeight = heroEl.offsetHeight || window.innerHeight;
-      // Portal effect covers from top of hero through the entry of about
-      const portalRange = heroHeight * 0.85;
-      const progress = Math.min(Math.max(scrollY / portalRange, 0), 1);
+      const progress = Math.min(Math.max(scrollY / (heroHeight * 0.9), 0), 1);
       setPortalProgress(progress);
     };
 
@@ -119,7 +113,7 @@ function MainPortfolio() {
     );
 
     const sections = document.querySelectorAll(
-      '#skills, #projects, #experience, #contact, .skill-category-card, .project-gallery-card, .timeline-item'
+      '#about, #skills, #projects, #experience, #contact, .skill-category-card, .project-gallery-card, .timeline-item'
     );
     sections.forEach((s) => observer.observe(s));
 
@@ -147,7 +141,7 @@ function MainPortfolio() {
           <Navbar onNavigate={handleNavigateSection} />
           <main id="main-content" role="main">
             <Hero onSelectProject={setSelectedProject} portalProgress={portalProgress} />
-            <About onOpenResume={() => setIsResumeOpen(true)} portalProgress={portalProgress} />
+            <About onOpenResume={() => setIsResumeOpen(true)} />
             <Skills />
             <Projects onSelectProject={setSelectedProject} />
             <Experience />
