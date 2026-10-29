@@ -33,6 +33,11 @@ export default function Hero({ onSelectProject, portalProgress = 0 }) {
 
   return (
     <section id="home" className="hero-section" aria-label="Hero Section">
+      {/* Full-Hero Decoupled 3D Stage: Expanded across entire hero viewport so sculpture can freely rotate and drift without rectangular boundary clipping */}
+      <div className="hero-three-stage" aria-hidden="true">
+        <ThreeHeroScene portalProgress={portalProgress} />
+      </div>
+
       {/* Delicate Architectural Background Crosshair Annotations */}
       <div
         className="hero-crosshairs-bg"
@@ -184,10 +189,8 @@ export default function Hero({ onSelectProject, portalProgress = 0 }) {
           </div>
         </div>
 
-        {/* Center Column: 3D Sculpture Centerpiece */}
-        <div className="hero-col-center" style={centerColStyle} aria-label="Interactive 3D Artpiece">
-          <ThreeHeroScene portalProgress={portalProgress} />
-        </div>
+        {/* Center Column: Structural spacer preserving 3-column layout proportions */}
+        <div className="hero-col-center" style={centerColStyle} aria-label="Interactive 3D Artpiece" />
 
         {/* Right Column: Freelance Availability, Stamp, Avatars & Terminal */}
         <div className="hero-col-right" style={rightColStyle}>

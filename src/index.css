@@ -886,21 +886,33 @@ body {
   color: var(--accent);
 }
 
-/* Center Column: 3D Canvas (Unbounded, Transparent, Floating) */
+/* Full-Hero Decoupled 3D Stage Layer */
+.hero-three-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 15;
+  overflow: visible;
+}
+
+/* Center Column Spacer: Preserves 3-column layout proportions and spacing */
 .hero-col-center {
   position: relative;
-  height: 480px;
+  min-height: 380px;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 20;
   pointer-events: none;
+  visibility: hidden;
 }
 
 @media (min-width: 1024px) {
   .hero-col-center {
-    height: 620px;
-    margin: -35px -50px;
+    min-height: 580px;
+    margin: 0;
   }
 }
 
@@ -920,12 +932,14 @@ body {
   background: transparent !important;
   outline: none;
   display: block;
+  width: 100% !important;
+  height: 100% !important;
 }
 
 .floating-3d-badge {
   position: absolute;
-  top: 20%;
-  right: 12%;
+  top: 18%;
+  left: 54%;
   background-color: var(--accent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -943,6 +957,7 @@ body {
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
   pointer-events: none;
   animation: badgeFloat 6s ease-in-out infinite;
+  z-index: 25;
 }
 
 @keyframes badgeFloat {
