@@ -886,20 +886,21 @@ body {
   color: var(--accent);
 }
 
-/* Center Column: 3D Canvas */
+/* Center Column: 3D Canvas (Unbounded, Transparent, Floating) */
 .hero-col-center {
   position: relative;
-  height: 440px;
+  height: 480px;
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 20;
+  pointer-events: none;
 }
 
 @media (min-width: 1024px) {
   .hero-col-center {
-    height: 570px;
-    margin: -25px -30px;
+    height: 620px;
+    margin: -35px -50px;
   }
 }
 
@@ -909,11 +910,16 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
+  background: transparent !important;
   pointer-events: none;
+  overflow: visible;
 }
 
 .three-canvas-wrapper canvas {
-  pointer-events: auto;
+  pointer-events: none;
+  background: transparent !important;
+  outline: none;
+  display: block;
 }
 
 .floating-3d-badge {
@@ -3766,7 +3772,8 @@ body {
 }
 
 .theme-mode-cocoa-charcoal .hero-col-center {
-  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.8));
+  /* Avoid rectangular canvas-box drop shadow */
+  filter: none;
 }
 
 .theme-mode-cocoa-charcoal .project-gallery-card {
