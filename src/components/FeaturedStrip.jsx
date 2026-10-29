@@ -14,6 +14,7 @@ export default function FeaturedStrip({ onSelectProject }) {
   return (
     <section className="featured-strip-wrapper" aria-label="Featured Projects Strip">
       <div className="strip-container">
+        {/* Strip Header: FEATURED PROJECTS — (04) */}
         <div className="strip-header">
           <span className="strip-label">FEATURED PROJECTS</span>
           <span className="strip-dash">—</span>
@@ -44,19 +45,20 @@ export default function FeaturedStrip({ onSelectProject }) {
                 />
                 <div className="strip-card-overlay">
                   <div className="strip-card-info">
-                    <span className="strip-card-num">0{idx + 1}</span>
                     <h3 className="strip-card-title">{project.title}</h3>
-                    <p className="strip-card-sub">{project.subtitle}</p>
+                    <div className="strip-card-sub-line">
+                      <span className="sub-dash">— —</span>
+                    </div>
                   </div>
                   <div className="strip-card-hover-arrow">
-                    <ArrowUpRight size={18} />
+                    <ArrowUpRight size={16} />
                   </div>
                 </div>
               </div>
             </article>
           ))}
 
-          {/* View All Projects Circular Pill */}
+          {/* View All Projects Circular Pill Button */}
           <div className="strip-view-all-box">
             <button
               type="button"
@@ -66,7 +68,7 @@ export default function FeaturedStrip({ onSelectProject }) {
             >
               <span className="view-all-text">VIEW ALL<br />PROJECTS</span>
               <div className="view-all-icon-circle">
-                <ArrowUpRight size={20} />
+                <ArrowUpRight size={18} />
               </div>
             </button>
           </div>
@@ -75,4 +77,3 @@ export default function FeaturedStrip({ onSelectProject }) {
     </section>
   );
 }
-

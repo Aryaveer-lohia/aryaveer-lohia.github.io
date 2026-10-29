@@ -14,6 +14,39 @@ export default function Hero({ onSelectProject }) {
 
   return (
     <section id="home" className="hero-section" aria-label="Hero Section">
+      {/* Delicate Architectural Background Crosshair Annotations */}
+      <div className="hero-crosshairs-bg" aria-hidden="true">
+        {/* Crosshair 1 (Above center stone) */}
+        <div className="crosshair-marker marker-1">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.2">
+            <line x1="12" y1="2" x2="12" y2="22" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <circle cx="12" cy="12" r="2" fill="currentColor" />
+          </svg>
+        </div>
+
+        {/* Crosshair 2 (Top Right) */}
+        <div className="crosshair-marker marker-2">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1">
+            <line x1="10" y1="2" x2="10" y2="18" />
+            <line x1="2" y1="10" x2="18" y2="10" />
+          </svg>
+        </div>
+
+        {/* Crosshair 3 (Mid Right above stamp) */}
+        <div className="crosshair-marker marker-3">
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1">
+            <line x1="10" y1="3" x2="10" y2="17" />
+            <line x1="3" y1="10" x2="17" y2="10" />
+          </svg>
+        </div>
+
+        {/* Crosshair 4 (Mid Left near headline) */}
+        <div className="crosshair-marker marker-4">
+          <span className="diamond-tick">✦</span>
+        </div>
+      </div>
+
       {/* Left Sidebar Accent Column (Socials & Soundwave) */}
       <aside className="hero-sidebar-left" aria-label="Quick Links & Status">
         <div className="sidebar-top-status">
@@ -31,7 +64,7 @@ export default function Hero({ onSelectProject }) {
             className="sidebar-social-link"
             aria-label="GitHub Profile"
           >
-            <GithubIcon size={18} />
+            <GithubIcon size={16} />
           </a>
           <a
             href={personalInfo.socials.linkedin}
@@ -40,7 +73,7 @@ export default function Hero({ onSelectProject }) {
             className="sidebar-social-link"
             aria-label="LinkedIn Profile"
           >
-            <LinkedinIcon size={18} />
+            <LinkedinIcon size={16} />
           </a>
           <a
             href={personalInfo.socials.instagram}
@@ -49,14 +82,14 @@ export default function Hero({ onSelectProject }) {
             className="sidebar-social-link"
             aria-label="Instagram Profile"
           >
-            <InstagramIcon size={18} />
+            <InstagramIcon size={16} />
           </a>
           <a
             href={`mailto:${personalInfo.socials.email}`}
             className="sidebar-social-link"
             aria-label="Send Direct Email"
           >
-            <Mail size={18} />
+            <Mail size={16} />
           </a>
         </div>
 
@@ -66,16 +99,17 @@ export default function Hero({ onSelectProject }) {
             <path
               d="M12 0 V25 M12 25 L8 30 L16 35 L4 42 L20 48 L8 55 L16 62 L12 67 V90"
               stroke="currentColor"
-              strokeWidth="1.6"
+              strokeWidth="1.4"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
           </svg>
         </div>
 
-        <div className="sidebar-scroll-cue">
+        {/* Bottom Left Scroll Cue: Stacked text + bullet dot matching reference */}
+        <div className="bottom-scroll-cue" aria-hidden="true">
+          <span className="cue-text">SCROLL TO<br />EXPLORE</span>
           <span className="cue-dot"></span>
-          <span className="cue-text">SCROLL TO EXPLORE</span>
         </div>
       </aside>
 
@@ -112,7 +146,7 @@ export default function Hero({ onSelectProject }) {
               aria-label="View Projects"
             >
               <span>VIEW WORK</span>
-              <ArrowUpRight size={18} className="btn-icon" />
+              <ArrowUpRight size={17} className="btn-icon" />
             </button>
 
             <button
@@ -122,7 +156,7 @@ export default function Hero({ onSelectProject }) {
               aria-label="Contact Aryaveer"
             >
               <span>CONTACT ME</span>
-              <Sparkles size={16} className="btn-icon star" />
+              <Sparkles size={15} className="btn-icon star" />
             </button>
           </div>
         </div>
@@ -140,21 +174,23 @@ export default function Hero({ onSelectProject }) {
               <span className="avail-text">AVAILABLE FOR FREELANCE</span>
             </div>
 
-            <h2 className="invitation-text">LET'S BUILD SOMETHING EPIC</h2>
+            <h2 className="invitation-text">
+              LET'S BUILD<br />SOMETHING EPIC
+            </h2>
 
-            {/* Hand-drawn sketch doodle arrow */}
+            {/* Hand-drawn sketch doodle arrow pointing down */}
             <div className="hand-drawn-arrow" aria-hidden="true">
-              <svg viewBox="0 0 120 40" fill="none" className="arrow-doodle-svg">
+              <svg viewBox="0 0 130 45" fill="none" className="arrow-doodle-svg">
                 <path
-                  d="M10 15 C 45 5, 80 28, 105 18"
+                  d="M12 18 C 50 6, 88 32, 115 20"
                   stroke="currentColor"
-                  strokeWidth="1.8"
+                  strokeWidth="1.6"
                   strokeLinecap="round"
                 />
                 <path
-                  d="M92 12 L106 18 L96 26"
+                  d="M102 14 L116 20 L105 28"
                   stroke="currentColor"
-                  strokeWidth="1.8"
+                  strokeWidth="1.6"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
@@ -177,7 +213,7 @@ export default function Hero({ onSelectProject }) {
             </div>
             <div className="projects-count-meta">
               <span className="count-number">20+</span>
-              <span className="count-label">PROJECTS COMPLETED</span>
+              <span className="count-label">PROJECTS<br />COMPLETED</span>
             </div>
           </div>
 
@@ -187,10 +223,10 @@ export default function Hero({ onSelectProject }) {
               <svg viewBox="0 0 100 100" className="stamp-text-svg">
                 <path
                   id="stampCirclePath"
-                  d="M 50, 50 m -38, 0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"
+                  d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"
                   fill="none"
                 />
-                <text fontSize="8.5" letterSpacing="2.2" fill="currentColor">
+                <text fontSize="8.2" letterSpacing="2.2" fill="currentColor">
                   <textPath href="#stampCirclePath">
                     • AVAILABLE WORLDWIDE • AVAILABLE WORLDWIDE
                   </textPath>
@@ -198,7 +234,7 @@ export default function Hero({ onSelectProject }) {
               </svg>
               {/* Center Globe Icon */}
               <div className="stamp-center-globe">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
                   <circle cx="12" cy="12" r="9" />
                   <ellipse cx="12" cy="12" rx="4" ry="9" />
                   <line x1="3" y1="12" x2="21" y2="12" />
@@ -214,7 +250,7 @@ export default function Hero({ onSelectProject }) {
         </div>
       </div>
 
-      {/* Featured Projects Strip (Bottom) */}
+      {/* Featured Projects Strip (Integrated Bottom of Hero) */}
       <FeaturedStrip onSelectProject={onSelectProject} />
     </section>
   );

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTheme } from '../context/ThemeContext';
-import { Menu, X, Check } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 
 export default function Navbar() {
   const { currentTheme, setTheme, allThemes, isThemeMenuOpen, setIsThemeMenuOpen } = useTheme();
@@ -46,17 +46,17 @@ export default function Navbar() {
   return (
     <header className="navbar-wrapper">
       <div className="navbar-container">
-        {/* Brandmark Rosette & Name */}
+        {/* Brandmark Rosette & Stacked Editorial Name */}
         <a href="#home" className="brand-logo" onClick={(e) => handleNavClick(e, '#home')}>
           <svg viewBox="0 0 100 100" className="brand-rosette" fill="none" aria-hidden="true">
-            <ellipse cx="50" cy="50" rx="8" ry="38" stroke="currentColor" strokeWidth="3" transform="rotate(0 50 50)" />
-            <ellipse cx="50" cy="50" rx="8" ry="38" stroke="currentColor" strokeWidth="3" transform="rotate(30 50 50)" />
-            <ellipse cx="50" cy="50" rx="8" ry="38" stroke="currentColor" strokeWidth="3" transform="rotate(60 50 50)" />
-            <ellipse cx="50" cy="50" rx="8" ry="38" stroke="currentColor" strokeWidth="3" transform="rotate(90 50 50)" />
-            <ellipse cx="50" cy="50" rx="8" ry="38" stroke="currentColor" strokeWidth="3" transform="rotate(120 50 50)" />
-            <ellipse cx="50" cy="50" rx="8" ry="38" stroke="currentColor" strokeWidth="3" transform="rotate(150 50 50)" />
-            <circle cx="50" cy="50" r="10" fill="var(--accent)" stroke="currentColor" strokeWidth="2.5" />
-            <circle cx="50" cy="50" r="4" fill="currentColor" />
+            <ellipse cx="50" cy="50" rx="8" ry="38" stroke="currentColor" strokeWidth="2.8" transform="rotate(0 50 50)" />
+            <ellipse cx="50" cy="50" rx="8" ry="38" stroke="currentColor" strokeWidth="2.8" transform="rotate(30 50 50)" />
+            <ellipse cx="50" cy="50" rx="8" ry="38" stroke="currentColor" strokeWidth="2.8" transform="rotate(60 50 50)" />
+            <ellipse cx="50" cy="50" rx="8" ry="38" stroke="currentColor" strokeWidth="2.8" transform="rotate(90 50 50)" />
+            <ellipse cx="50" cy="50" rx="8" ry="38" stroke="currentColor" strokeWidth="2.8" transform="rotate(120 50 50)" />
+            <ellipse cx="50" cy="50" rx="8" ry="38" stroke="currentColor" strokeWidth="2.8" transform="rotate(150 50 50)" />
+            <circle cx="50" cy="50" r="10" fill="var(--accent)" stroke="currentColor" strokeWidth="2.4" />
+            <circle cx="50" cy="50" r="3.5" fill="currentColor" />
           </svg>
           <div className="brand-name-group">
             <span className="brand-first">ARYAVEER</span>
@@ -82,7 +82,7 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Right Controls: Themes Pill & Mobile Menu Toggle */}
+        {/* Right Controls: Themes Pill & Minimal Hamburger Toggle */}
         <div className="nav-controls">
           {/* Themes Pill Button */}
           <div className="themes-dropdown-wrapper">
@@ -128,14 +128,21 @@ export default function Navbar() {
             )}
           </div>
 
-          {/* Mobile Hamburger Button */}
+          {/* Minimal 2-Bar Hamburger Toggle Icon */}
           <button
             type="button"
             className="mobile-menu-btn"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle mobile menu"
           >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {isMobileMenuOpen ? (
+              <X size={22} />
+            ) : (
+              <svg viewBox="0 0 24 16" width="22" height="15" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                <line x1="2" y1="3" x2="22" y2="3" />
+                <line x1="6" y1="13" x2="22" y2="13" />
+              </svg>
+            )}
           </button>
         </div>
       </div>
@@ -183,4 +190,3 @@ export default function Navbar() {
     </header>
   );
 }
-

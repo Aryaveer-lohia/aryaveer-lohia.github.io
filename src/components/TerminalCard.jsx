@@ -12,11 +12,9 @@ export default function TerminalCard() {
     }
   ]);
   const [inputVal, setInputVal] = useState('');
-  const [commandIndex, setCommandIndex] = useState(-1);
   const inputRef = useRef(null);
   const terminalEndRef = useRef(null);
 
-  // Auto-scroll inside terminal when new lines appear
   useEffect(() => {
     terminalEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [history]);
@@ -42,29 +40,24 @@ export default function TerminalCard() {
         setTheme('pista-oat');
         newHistory.push({
           type: 'output',
-          lines: ['🎨 Switched theme to: THEME A (Pista & Oat)']
+          lines: ['🎨 Palette: THEME A (Pista & Oat)']
         });
       } else if (arg === 'b' || arg === 'cocoa' || arg === 'charcoal') {
         setTheme('cocoa-charcoal');
         newHistory.push({
           type: 'output',
-          lines: ['🎨 Switched theme to: THEME B (Cocoa & Charcoal)']
+          lines: ['🎨 Palette: THEME B (Cocoa & Charcoal)']
         });
       } else if (arg === 'c' || arg === 'ink' || arg === 'stone') {
         setTheme('ink-stone');
         newHistory.push({
           type: 'output',
-          lines: ['🎨 Switched theme to: THEME C (Ink & Stone)']
+          lines: ['🎨 Palette: THEME C (Ink & Stone)']
         });
       } else {
         newHistory.push({
           type: 'output',
-          lines: [
-            'Usage: theme [a | b | c]',
-            '  theme a -> Pista & Oat',
-            '  theme b -> Cocoa & Charcoal',
-            '  theme c -> Ink & Stone'
-          ]
+          lines: ['Usage: theme [a | b | c]']
         });
       }
     } else if (terminalCommands[mainCmd]) {
@@ -77,7 +70,7 @@ export default function TerminalCard() {
         type: 'output',
         lines: [
           `bash: command not found: ${trimmed}`,
-          "Type 'help' to see available commands."
+          "Type 'help' to see commands."
         ]
       });
     }
@@ -102,32 +95,9 @@ export default function TerminalCard() {
       className="terminal-card"
       onClick={() => inputRef.current?.focus()}
       role="region"
-      aria-label="Interactive Developer Terminal"
+      aria-label="Interactive Developer Profile Terminal"
     >
-      {/* Terminal Titlebar with dots */}
-      <div className="terminal-topbar">
-        <div className="terminal-dots">
-          <span className="dot red"></span>
-          <span className="dot yellow"></span>
-          <span className="dot green"></span>
-        </div>
-        <div className="terminal-title">developer@aryaveer:~ (zsh)</div>
-        <div className="terminal-actions">
-          <button
-            type="button"
-            className="terminal-clear-btn"
-            onClick={(e) => {
-              e.stopPropagation();
-              setHistory([]);
-            }}
-            title="Clear terminal"
-          >
-            clear
-          </button>
-        </div>
-      </div>
-
-      {/* Terminal Content Body */}
+      {/* Terminal Content Body — Minimal, Monolithic Editorial Aesthetics */}
       <div className="terminal-content">
         {history.map((item, idx) => (
           <div key={idx} className="terminal-line-group">
@@ -148,29 +118,32 @@ export default function TerminalCard() {
           </div>
         ))}
 
-        {/* Active Interactive Input Line */}
+        {/* Active Interactive Input Line with Solid Block Cursor */}
         <div className="terminal-prompt-line active-line">
-          <span className="terminal-prompt">&gt; _</span>
-          <input
-            ref={inputRef}
-            type="text"
-            className="terminal-real-input"
-            value={inputVal}
-            onChange={(e) => setInputVal(e.target.value)}
-            onKeyDown={onKeyDown}
-            placeholder="type 'help', 'skills', 'projects'..."
-            aria-label="Terminal input command"
-            autoComplete="off"
-            spellCheck="false"
-          />
+          <span className="terminal-prompt">&gt;</span>
+          <div className="terminal-input-wrapper">
+            <span className="terminal-cursor-char">_</span>
+            <input
+              ref={inputRef}
+              type="text"
+              className="terminal-real-input"
+              value={inputVal}
+              onChange={(e) => setInputVal(e.target.value)}
+              onKeyDown={onKeyDown}
+              placeholder="type 'help', 'skills', 'projects'..."
+              aria-label="Terminal command"
+              autoComplete="off"
+              spellCheck="false"
+            />
+          </div>
         </div>
 
         <div ref={terminalEndRef} />
       </div>
 
-      {/* Quick Clickable Commands */}
+      {/* Subtle Micro Command Pills */}
       <div className="terminal-quick-bar" onClick={(e) => e.stopPropagation()}>
-        <span className="quick-label">QUICK:</span>
+        <span className="quick-label">RUN:</span>
         <button type="button" onClick={() => runQuick('whoami')}>whoami</button>
         <button type="button" onClick={() => runQuick('skills')}>skills</button>
         <button type="button" onClick={() => runQuick('projects')}>projects</button>
@@ -179,4 +152,3 @@ export default function TerminalCard() {
     </div>
   );
 }
-
