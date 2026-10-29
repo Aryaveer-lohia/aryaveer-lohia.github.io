@@ -113,3 +113,4 @@ export default function About({ onOpenResume }) {
     </section>
   );
 }
+

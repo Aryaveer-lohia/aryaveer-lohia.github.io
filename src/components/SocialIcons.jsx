@@ -61,3 +61,4 @@ export function InstagramIcon({ size = 18, className = '' }) {
     </svg>
   );
 }
+

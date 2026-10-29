@@ -151,3 +151,4 @@ export default function ProjectCardVisual({ type, image, title }) {
     </div>
   );
 }
+
