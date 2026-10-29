@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef, useEffect } from 'react';
 import ThreeHeroScene from './ThreeHeroScene';
 import TerminalCard from './TerminalCard';
 import FeaturedStrip from './FeaturedStrip';
@@ -6,17 +6,54 @@ import { personalInfo } from '../data/portfolioData';
 import { GithubIcon, LinkedinIcon, InstagramIcon } from './SocialIcons';
 import { Mail, ArrowUpRight, Sparkles } from 'lucide-react';
 
-export default function Hero({ onSelectProject }) {
+export default function Hero({ onSelectProject, portalProgress = 0 }) {
   const scrollTo = (id) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
+  // Dimensional transformation styles linked to portalProgress
+  // 1. Left column (headline, intro, CTA) recedes backward and shifts left
+  const leftColStyle = {
+    opacity: Math.max(0, 1 - portalProgress * 1.8),
+    transform: `translate3d(-${portalProgress * 80}px, -${portalProgress * 30}px, -${portalProgress * 180}px) scale(${1 - portalProgress * 0.15})`,
+    filter: `blur(${portalProgress * 4}px)`,
+    transition: 'opacity 0.1s linear, transform 0.1s linear'
+  };
+
+  // 2. Right column (terminal, avatar stack, availability) recedes and shifts right
+  const rightColStyle = {
+    opacity: Math.max(0, 1 - portalProgress * 1.8),
+    transform: `translate3d(${portalProgress * 80}px, -${portalProgress * 30}px, -${portalProgress * 180}px) scale(${1 - portalProgress * 0.15})`,
+    filter: `blur(${portalProgress * 4}px)`,
+    transition: 'opacity 0.1s linear, transform 0.1s linear'
+  };
+
+  // 3. Featured bottom strip sinks downward
+  const stripStyle = {
+    opacity: Math.max(0, 1 - portalProgress * 2.2),
+    transform: `translate3d(0, ${portalProgress * 70}px, 0)`,
+    transition: 'opacity 0.1s linear, transform 0.1s linear'
+  };
+
+  // 4. Center 3D column zooms and expands to take over full screen
+  const centerColStyle = {
+    transform: `scale(${1 + portalProgress * 0.45}) translate3d(0, ${portalProgress * 10}px, 0)`,
+    zIndex: portalProgress > 0.1 ? 50 : 20,
+    transition: 'transform 0.1s linear'
+  };
+
   return (
-    <section id="home" className="hero-section" aria-label="Hero Section">
+    <section id="home" className={`hero-section ${portalProgress > 0.05 ? 'in-portal' : ''}`} aria-label="Hero Section">
       {/* Delicate Architectural Background Crosshair Annotations */}
-      <div className="hero-crosshairs-bg" aria-hidden="true">
-        {/* Crosshair 1 (Above center stone) */}
+      <div
+        className="hero-crosshairs-bg"
+        aria-hidden="true"
+        style={{
+          opacity: Math.max(0, 1 - portalProgress * 2),
+          transform: `scale(${1 + portalProgress * 0.3})`
+        }}
+      >
         <div className="crosshair-marker marker-1">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.2">
             <line x1="12" y1="2" x2="12" y2="22" />
@@ -25,7 +62,6 @@ export default function Hero({ onSelectProject }) {
           </svg>
         </div>
 
-        {/* Crosshair 2 (Top Right) */}
         <div className="crosshair-marker marker-2">
           <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1">
             <line x1="10" y1="2" x2="10" y2="18" />
@@ -33,7 +69,6 @@ export default function Hero({ onSelectProject }) {
           </svg>
         </div>
 
-        {/* Crosshair 3 (Mid Right above stamp) */}
         <div className="crosshair-marker marker-3">
           <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1">
             <line x1="10" y1="3" x2="10" y2="17" />
@@ -41,14 +76,20 @@ export default function Hero({ onSelectProject }) {
           </svg>
         </div>
 
-        {/* Crosshair 4 (Mid Left near headline) */}
         <div className="crosshair-marker marker-4">
           <span className="diamond-tick">✦</span>
         </div>
       </div>
 
-      {/* Left Sidebar Accent Column (Socials & Soundwave) */}
-      <aside className="hero-sidebar-left" aria-label="Quick Links & Status">
+      {/* Left Sidebar Accent Column */}
+      <aside
+        className="hero-sidebar-left"
+        aria-label="Quick Links & Status"
+        style={{
+          opacity: Math.max(0, 1 - portalProgress * 2.5),
+          transform: `translateX(-${portalProgress * 40}px)`
+        }}
+      >
         <div className="sidebar-top-status">
           <span className="live-dot" title="Available now"></span>
           <span className="sidebar-line"></span>
@@ -95,7 +136,6 @@ export default function Hero({ onSelectProject }) {
           </a>
         </div>
 
-        {/* Soundwave Frequency Line Graphic */}
         <div className="sidebar-soundwave" aria-hidden="true">
           <svg viewBox="0 0 24 90" fill="none" className="soundwave-svg">
             <path
@@ -108,18 +148,16 @@ export default function Hero({ onSelectProject }) {
           </svg>
         </div>
 
-        {/* Bottom Left Scroll Cue: Stacked text + bullet dot matching reference */}
         <div className="bottom-scroll-cue" aria-hidden="true">
           <span className="cue-text">SCROLL TO<br />EXPLORE</span>
           <span className="cue-dot"></span>
         </div>
       </aside>
 
-      {/* Main 3-Column Hero Layout */}
-      <div className="hero-main-layout">
+      {/* Main 3-Column Hero Layout with 3D Spatial Perspective */}
+      <div className="hero-main-layout portal-perspective-container">
         {/* Left Column: Big Editorial Headline & CTA */}
-        <div className="hero-col-left">
-          {/* Introductory Pill */}
+        <div className="hero-col-left" style={leftColStyle}>
           <div className="hero-intro-pill">
             <span className="pill-greeting">HEY, I'M</span>
             <span className="pill-name-tag">
@@ -127,19 +165,16 @@ export default function Hero({ onSelectProject }) {
             </span>
           </div>
 
-          {/* Oversized Condensed Editorial Headline */}
           <h1 className="hero-headline">
             <span className="headline-line line-1">I DESIGN</span>
             <span className="headline-line line-2">&amp; CODE</span>
             <span className="headline-line line-3 accent-word">EXPERIENCES</span>
           </h1>
 
-          {/* Subtitle Description */}
           <p className="hero-description">
             Full Stack Web Developer crafting immersive digital experiences with clean code and creative interactions.
           </p>
 
-          {/* CTA Action Buttons */}
           <div className="hero-actions">
             <button
               type="button"
@@ -164,12 +199,12 @@ export default function Hero({ onSelectProject }) {
         </div>
 
         {/* Center Column: 3D Sculpture Centerpiece */}
-        <div className="hero-col-center" aria-label="Interactive 3D Artpiece">
-          <ThreeHeroScene />
+        <div className="hero-col-center" style={centerColStyle} aria-label="Interactive 3D Artpiece">
+          <ThreeHeroScene portalProgress={portalProgress} />
         </div>
 
         {/* Right Column: Freelance Availability, Stamp, Avatars & Terminal */}
-        <div className="hero-col-right">
+        <div className="hero-col-right" style={rightColStyle}>
           <div className="hero-right-header">
             <div className="availability-badge">
               <span className="avail-dot">•</span>
@@ -180,7 +215,6 @@ export default function Hero({ onSelectProject }) {
               LET'S BUILD<br />SOMETHING EPIC
             </h2>
 
-            {/* Hand-drawn sketch doodle arrow pointing down */}
             <div className="hand-drawn-arrow" aria-hidden="true">
               <svg viewBox="0 0 130 45" fill="none" className="arrow-doodle-svg">
                 <path
@@ -200,7 +234,6 @@ export default function Hero({ onSelectProject }) {
             </div>
           </div>
 
-          {/* Completed Projects Indicator & Overlapping Avatars */}
           <div className="completed-projects-row">
             <div className="avatar-stack" aria-hidden="true">
               <div className="avatar-circle av-1">
@@ -219,7 +252,6 @@ export default function Hero({ onSelectProject }) {
             </div>
           </div>
 
-          {/* Rotating Stamp: Available Worldwide with Globe */}
           <div className="stamp-badge-container" aria-hidden="true">
             <div className="rotating-stamp">
               <svg viewBox="0 0 100 100" className="stamp-text-svg">
@@ -234,7 +266,6 @@ export default function Hero({ onSelectProject }) {
                   </textPath>
                 </text>
               </svg>
-              {/* Center Globe Icon */}
               <div className="stamp-center-globe">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
                   <circle cx="12" cy="12" r="9" />
@@ -245,15 +276,16 @@ export default function Hero({ onSelectProject }) {
             </div>
           </div>
 
-          {/* Interactive Dark Terminal Card */}
           <div className="hero-terminal-wrapper">
             <TerminalCard />
           </div>
         </div>
       </div>
 
-      {/* Featured Projects Strip (Integrated Bottom of Hero) */}
-      <FeaturedStrip onSelectProject={onSelectProject} />
+      {/* Featured Projects Strip */}
+      <div style={stripStyle}>
+        <FeaturedStrip onSelectProject={onSelectProject} />
+      </div>
     </section>
   );
 }

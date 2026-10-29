@@ -94,7 +94,7 @@ function generateRockTextures(baseColor, creviceColor, mossColor) {
 }
 
 // Procedural organic weathered rock with secondary detached fragment
-function NaturalStone({ themeSettings, scrollRotation = 0 }) {
+function NaturalStone({ themeSettings, scrollRotation = 0, portalProgress = 0 }) {
   const mainRockRef = useRef();
   const fragRockRef = useRef();
 
@@ -145,13 +145,17 @@ function NaturalStone({ themeSettings, scrollRotation = 0 }) {
   useFrame((state) => {
     const t = state.clock.getElapsedTime();
     if (mainRockRef.current) {
-      mainRockRef.current.rotation.y = 0.25 + t * 0.028 + scrollRotation * 0.4;
-      mainRockRef.current.rotation.x = -0.15 + Math.sin(t * 0.4) * 0.02;
+      // In portal transition, boulder parts and rotates as visitor enters
+      mainRockRef.current.rotation.y = 0.25 + t * 0.028 + scrollRotation * 0.4 + portalProgress * 1.5;
+      mainRockRef.current.rotation.x = -0.15 + Math.sin(t * 0.4) * 0.02 + portalProgress * 0.3;
+      // Slight backward recession as ribbons expand
+      mainRockRef.current.position.z = -portalProgress * 1.2;
     }
     if (fragRockRef.current) {
-      fragRockRef.current.position.y = -1.55 + Math.sin(t * 0.8 + 1.2) * 0.05;
+      // Small fragment drifts further outward during portal dive
+      fragRockRef.current.position.y = -1.55 - portalProgress * 1.8 + Math.sin(t * 0.8 + 1.2) * 0.05;
+      fragRockRef.current.position.x = 0.2 + portalProgress * 1.5;
       fragRockRef.current.rotation.y = t * 0.04 + scrollRotation * 0.6;
-      fragRockRef.current.rotation.z = Math.sin(t * 0.5) * 0.08;
     }
   });
 
@@ -173,10 +177,12 @@ function NaturalStone({ themeSettings, scrollRotation = 0 }) {
           roughness={themeSettings.rockRoughness ?? 0.92}
           metalness={0.05}
           flatShading={false}
+          transparent={portalProgress > 0.5}
+          opacity={Math.max(0, 1 - (portalProgress - 0.5) * 2.2)}
         />
       </mesh>
 
-      {/* Detached lower rock chunk floating below */}
+      {/* Detached lower rock chunk */}
       <mesh
         ref={fragRockRef}
         geometry={fragmentGeometry}
@@ -191,6 +197,8 @@ function NaturalStone({ themeSettings, scrollRotation = 0 }) {
           bumpScale={0.14}
           roughness={themeSettings.rockRoughness ?? 0.9}
           metalness={0.05}
+          transparent={portalProgress > 0.5}
+          opacity={Math.max(0, 1 - (portalProgress - 0.5) * 2.2)}
         />
       </mesh>
     </group>
@@ -198,7 +206,7 @@ function NaturalStone({ themeSettings, scrollRotation = 0 }) {
 }
 
 // Volumetric Glass Ribbon + Secondary Metallic Ring
-function GlassRibbonSculpture({ themeSettings, scrollRotation = 0 }) {
+function GlassRibbonSculpture({ themeSettings, scrollRotation = 0, portalProgress = 0 }) {
   const glassMeshRef = useRef();
   const bronzeMeshRef = useRef();
 
@@ -242,14 +250,20 @@ function GlassRibbonSculpture({ themeSettings, scrollRotation = 0 }) {
   useFrame((state) => {
     const t = state.clock.getElapsedTime();
     if (glassMeshRef.current) {
-      // Gentle, continuous rotation around center
-      glassMeshRef.current.rotation.y = Math.sin(t * 0.12) * 0.18 + t * 0.045 + scrollRotation * 0.8;
-      glassMeshRef.current.rotation.x = Math.cos(t * 0.15) * 0.08;
-      glassMeshRef.current.rotation.z = Math.sin(t * 0.09) * 0.04;
+      // Dynamic acceleration during portal crossing
+      const portalSpin = portalProgress * 2.8;
+      glassMeshRef.current.rotation.y = Math.sin(t * 0.12) * 0.18 + t * 0.045 + scrollRotation * 0.8 + portalSpin;
+      glassMeshRef.current.rotation.x = Math.cos(t * 0.15) * 0.08 + portalProgress * 0.5;
+      glassMeshRef.current.rotation.z = Math.sin(t * 0.09) * 0.04 + portalProgress * 0.4;
+      // Expands aperture outward as camera flies through
+      const ribbonScale = 1.0 + portalProgress * 1.8;
+      glassMeshRef.current.scale.set(ribbonScale, ribbonScale, ribbonScale);
     }
     if (bronzeMeshRef.current) {
-      bronzeMeshRef.current.rotation.y = -t * 0.035 - scrollRotation * 0.6;
+      bronzeMeshRef.current.rotation.y = -t * 0.035 - scrollRotation * 0.6 - portalProgress * 2.0;
       bronzeMeshRef.current.rotation.x = Math.sin(t * 0.18) * 0.06;
+      const bronzeScale = 1.0 + portalProgress * 1.5;
+      bronzeMeshRef.current.scale.set(bronzeScale, bronzeScale, bronzeScale);
     }
   });
 
@@ -275,7 +289,7 @@ function GlassRibbonSculpture({ themeSettings, scrollRotation = 0 }) {
           clearcoat={1.0}
           clearcoatRoughness={0.06}
           transparent={true}
-          opacity={0.96}
+          opacity={Math.max(0.15, 0.96 - portalProgress * 0.7)}
           side={THREE.DoubleSide}
         />
       </mesh>
@@ -293,44 +307,51 @@ function GlassRibbonSculpture({ themeSettings, scrollRotation = 0 }) {
           roughness={themeSettings.metallicRoughness ?? 0.18}
           metalness={themeSettings.metallicMetalness ?? 0.96}
           envMapIntensity={1.8}
+          transparent={portalProgress > 0.4}
+          opacity={Math.max(0, 1 - (portalProgress - 0.4) * 2)}
         />
       </mesh>
     </group>
   );
 }
 
-// Floating Gem Crystal Fragments with Distinct Faceted Shading
-function FloatingGemShards({ themeSettings, scrollRotation = 0 }) {
+// Floating Gem Crystal Fragments with Distinct Faceted Shading & Drifting
+function FloatingGemShards({ themeSettings, scrollRotation = 0, portalProgress = 0 }) {
   const shardsGroupRef = useRef();
 
   const shardConfigs = useMemo(() => {
     return [
       {
         pos: [-0.95, 1.85, 0.85],
+        driftDir: [-1.2, 1.0, 0.8],
         rot: [0.4, 0.6, 0.2],
         scale: [0.22, 0.38, 0.22],
         rotSpeed: [0.015, 0.02, -0.01]
       },
       {
         pos: [1.75, 1.45, -0.65],
+        driftDir: [1.4, 0.8, -0.4],
         rot: [-0.3, 0.8, 0.5],
         scale: [0.24, 0.34, 0.2],
         rotSpeed: [0.012, -0.01, 0.015]
       },
       {
         pos: [1.35, -1.55, 1.05],
+        driftDir: [1.1, -1.2, 0.9],
         rot: [-0.2, 0.3, -0.5],
         scale: [0.18, 0.28, 0.18],
         rotSpeed: [-0.008, 0.015, -0.01]
       },
       {
         pos: [-1.85, -1.35, 0.55],
+        driftDir: [-1.5, -0.9, 0.6],
         rot: [0.6, 0.1, -0.3],
         scale: [0.2, 0.3, 0.18],
         rotSpeed: [0.01, 0.008, -0.012]
       },
       {
         pos: [-1.95, 0.35, 0.55],
+        driftDir: [-1.4, 0.2, 0.7],
         rot: [0.2, -0.5, 0.4],
         scale: [0.16, 0.25, 0.16],
         rotSpeed: [0.006, -0.012, 0.008]
@@ -345,11 +366,14 @@ function FloatingGemShards({ themeSettings, scrollRotation = 0 }) {
     shardsGroupRef.current.children.forEach((mesh, i) => {
       const cfg = shardConfigs[i];
       if (cfg) {
-        mesh.rotation.x += cfg.rotSpeed[0];
-        mesh.rotation.y += cfg.rotSpeed[1] + scrollRotation * 0.02;
+        mesh.rotation.x += cfg.rotSpeed[0] * (1 + portalProgress * 3);
+        mesh.rotation.y += (cfg.rotSpeed[1] + scrollRotation * 0.02) * (1 + portalProgress * 3);
         mesh.rotation.z += cfg.rotSpeed[2];
-        mesh.position.y = cfg.pos[1] + Math.sin(t * 1.1 + i * 1.4) * 0.07;
-        mesh.position.x = cfg.pos[0] + Math.cos(t * 0.8 + i * 1.1) * 0.03;
+        // Drifting away from core in portal mode
+        const drift = portalProgress * 2.5;
+        mesh.position.x = cfg.pos[0] + cfg.driftDir[0] * drift + Math.cos(t * 0.8 + i * 1.1) * 0.03;
+        mesh.position.y = cfg.pos[1] + cfg.driftDir[1] * drift + Math.sin(t * 1.1 + i * 1.4) * 0.07;
+        mesh.position.z = cfg.pos[2] + cfg.driftDir[2] * drift;
       }
     });
   });
@@ -372,7 +396,7 @@ function FloatingGemShards({ themeSettings, scrollRotation = 0 }) {
             thickness={1.4}
             ior={1.62}
             transparent={true}
-            opacity={0.92}
+            opacity={Math.max(0.1, 0.92 - portalProgress * 0.6)}
             clearcoat={1.0}
             clearcoatRoughness={0.04}
             flatShading={true}
@@ -384,7 +408,7 @@ function FloatingGemShards({ themeSettings, scrollRotation = 0 }) {
 }
 
 // Delicate Orbital Path Lines with Sparkle Diamond Ticks
-function FineOrbitalLines({ themeSettings }) {
+function FineOrbitalLines({ themeSettings, portalProgress = 0 }) {
   const { orbit1Geo, orbit2Geo, sparkles } = useMemo(() => {
     const curve1 = new THREE.EllipseCurve(0, 0, 2.75, 1.75, 0, 2 * Math.PI, false, 0);
     const pts1 = curve1.getPoints(120);
@@ -405,13 +429,15 @@ function FineOrbitalLines({ themeSettings }) {
     return { orbit1Geo: g1, orbit2Geo: g2, sparkles: sp };
   }, []);
 
+  const scale = 1 + portalProgress * 2.2;
+
   return (
-    <group>
+    <group scale={scale}>
       <line geometry={orbit1Geo} rotation={[Math.PI / 2.7, 0.22, -0.32]}>
         <lineBasicMaterial
           color={themeSettings.orbitalColor || '#8F9F76'}
           transparent={true}
-          opacity={0.32}
+          opacity={Math.max(0.05, 0.32 - portalProgress * 0.25)}
         />
       </line>
 
@@ -419,17 +445,17 @@ function FineOrbitalLines({ themeSettings }) {
         <lineBasicMaterial
           color={themeSettings.orbitalColor || '#8F9F76'}
           transparent={true}
-          opacity={0.2}
+          opacity={Math.max(0.05, 0.2 - portalProgress * 0.15)}
         />
       </line>
 
       {sparkles.map((pos, idx) => (
-        <mesh key={idx} position={pos} scale={0.035}>
+        <mesh key={idx} position={pos} scale={0.035 * (1 + portalProgress * 2)}>
           <octahedronGeometry args={[1, 0]} />
           <meshBasicMaterial
             color={themeSettings.shardColor || '#8FA272'}
             transparent={true}
-            opacity={0.65}
+            opacity={Math.max(0.1, 0.65 - portalProgress * 0.5)}
           />
         </mesh>
       ))}
@@ -456,8 +482,28 @@ function StudioEnvironment() {
   return null;
 }
 
+// Dynamic Camera Controller providing seamless portal flight through sculpture
+function PortalCameraController({ portalProgress = 0, reducedMotion = false }) {
+  const { camera } = useThree();
+
+  useFrame(() => {
+    if (reducedMotion) return;
+    // Base camera starts at [0, 0.15, 5.0]
+    // During portal transition (0 to 1), camera glides forward through ribbons: z 5.0 -> 0.8
+    const targetZ = THREE.MathUtils.lerp(5.0, 0.95, portalProgress);
+    const targetY = THREE.MathUtils.lerp(0.15, 0.05, portalProgress);
+    const targetX = THREE.MathUtils.lerp(0.0, 0.18, portalProgress);
+
+    camera.position.z = THREE.MathUtils.lerp(camera.position.z, targetZ, 0.08);
+    camera.position.y = THREE.MathUtils.lerp(camera.position.y, targetY, 0.08);
+    camera.position.x = THREE.MathUtils.lerp(camera.position.x, targetX, 0.08);
+  });
+
+  return null;
+}
+
 // Main Interactive Sculpture Group with Pointer Parallax & Subtle Floating
-function SculptureComposition({ themeSettings, reducedMotion, scrollProgress = 0 }) {
+function SculptureComposition({ themeSettings, reducedMotion, scrollProgress = 0, portalProgress = 0 }) {
   const groupRef = useRef();
   const { mouse } = useThree();
 
@@ -473,24 +519,27 @@ function SculptureComposition({ themeSettings, reducedMotion, scrollProgress = 0
       groupRef.current.position.x = THREE.MathUtils.lerp(groupRef.current.position.x, floatX, 0.05);
 
       // Smooth pointer parallax tilt + slight scroll-induced attitude
-      const targetRotY = mouse.x * 0.28 + Math.sin(t * 0.18) * 0.05 + scrollProgress * 1.2;
-      const targetRotX = -mouse.y * 0.22 - scrollProgress * 0.4;
+      const targetRotY = mouse.x * 0.28 + Math.sin(t * 0.18) * 0.05 + scrollProgress * 1.2 + portalProgress * 0.8;
+      const targetRotX = -mouse.y * 0.22 - scrollProgress * 0.4 - portalProgress * 0.25;
       groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetRotY, 0.05);
       groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetRotX, 0.05);
     }
   });
 
+  // Scale expansion during portal approach
+  const scale = 1.22 + portalProgress * 1.4;
+
   return (
-    <group ref={groupRef} position={[0, -0.05, 0]} scale={1.22}>
-      <NaturalStone themeSettings={themeSettings} scrollRotation={scrollProgress} />
-      <GlassRibbonSculpture themeSettings={themeSettings} scrollRotation={scrollProgress} />
-      <FloatingGemShards themeSettings={themeSettings} scrollRotation={scrollProgress} />
-      <FineOrbitalLines themeSettings={themeSettings} />
+    <group ref={groupRef} position={[0, -0.05, 0]} scale={scale}>
+      <NaturalStone themeSettings={themeSettings} scrollRotation={scrollProgress} portalProgress={portalProgress} />
+      <GlassRibbonSculpture themeSettings={themeSettings} scrollRotation={scrollProgress} portalProgress={portalProgress} />
+      <FloatingGemShards themeSettings={themeSettings} scrollRotation={scrollProgress} portalProgress={portalProgress} />
+      <FineOrbitalLines themeSettings={themeSettings} portalProgress={portalProgress} />
     </group>
   );
 }
 
-export default function ThreeHeroScene() {
+export default function ThreeHeroScene({ portalProgress = 0 }) {
   const { themeData } = useTheme();
   const [hasWebGL, setHasWebGL] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -586,10 +635,12 @@ export default function ThreeHeroScene() {
         shadows
       >
         <StudioEnvironment />
+        <PortalCameraController portalProgress={portalProgress} reducedMotion={reducedMotion} />
+
         <ambientLight intensity={threeSettings.ambientIntensity || 0.85} color={threeSettings.lightFill || '#CCD5C4'} />
         <directionalLight
           position={[4.5, 5.5, 4.0]}
-          intensity={2.0}
+          intensity={2.0 + portalProgress * 1.5}
           color={threeSettings.lightKey || '#FFF8EA'}
           castShadow
           shadow-mapSize={[1024, 1024]}
@@ -597,20 +648,27 @@ export default function ThreeHeroScene() {
         />
         <directionalLight
           position={[-4.5, -2.5, -3.0]}
-          intensity={1.2}
+          intensity={1.2 + portalProgress}
           color={threeSettings.glassColor || '#748858'}
         />
-        <pointLight position={[0.2, 2.0, 2.8]} intensity={1.8} color="#FFFFFF" distance={7} />
+        <pointLight position={[0.2, 2.0, 2.8]} intensity={1.8 + portalProgress * 2} color="#FFFFFF" distance={7} />
         <pointLight position={[2.0, -0.6, 2.2]} intensity={1.2} color="#FFF2DF" distance={6} />
 
         <SculptureComposition
           themeSettings={threeSettings}
           reducedMotion={reducedMotion}
           scrollProgress={scrollProgress}
+          portalProgress={portalProgress}
         />
       </Canvas>
 
-      <div className="floating-3d-badge">
+      <div
+        className="floating-3d-badge"
+        style={{
+          opacity: Math.max(0, 1 - portalProgress * 2.5),
+          transform: `translate(${portalProgress * 40}px, -${portalProgress * 30}px) scale(${1 - portalProgress * 0.4})`
+        }}
+      >
         <span className="badge-text">CREATIVE DEVELOPER</span>
         <span className="badge-plus">+</span>
       </div>

@@ -1,10 +1,27 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { personalInfo } from '../data/portfolioData';
-import { FileText, GraduationCap, MapPin, Sparkles, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { FileText, GraduationCap, MapPin, ShieldCheck, CheckCircle2 } from 'lucide-react';
 
-export default function About({ onOpenResume }) {
+export default function About({ onOpenResume, portalProgress = 0 }) {
+  // Dimensional emergence styles:
+  // As portalProgress approaches 1, About expands from behind the sculpture
+  const sectionStyle = {
+    opacity: portalProgress < 0.2 ? 0 : Math.min(1, (portalProgress - 0.2) * 1.35),
+    transform: `perspective(1000px) translate3d(0, ${(1 - portalProgress) * 60}px, ${(1 - portalProgress) * -120}px) scale(${0.9 + portalProgress * 0.1})`,
+    pointerEvents: portalProgress > 0.4 ? 'auto' : 'none',
+    transition: 'opacity 0.12s linear, transform 0.12s linear'
+  };
+
   return (
-    <section id="about" className="section-wrapper about-section" aria-label="About Aryaveer Lohia">
+    <section
+      id="about"
+      className="section-wrapper about-section dimensional-portal-chamber"
+      aria-label="About Aryaveer Lohia"
+      style={sectionStyle}
+    >
+      {/* Decorative portal dimensional grid frame behind About */}
+      <div className="portal-chamber-grid" aria-hidden="true" />
+
       <div className="section-header">
         <div className="section-num-tag">02 // PROFILE</div>
         <h2 className="section-title">ABOUT ME</h2>
@@ -101,11 +118,7 @@ export default function About({ onOpenResume }) {
             </div>
             <div className="stat-card">
               <span className="stat-num">100%</span>
-              <span className="stat-label">Verified Tech Data</span>
-            </div>
-            <div className="stat-card">
-              <span className="stat-num">Live</span>
-              <span className="stat-label">Production Deliveries</span>
+              <span className="stat-label">Production Uptime</span>
             </div>
           </div>
         </div>
@@ -113,4 +126,3 @@ export default function About({ onOpenResume }) {
     </section>
   );
 }
-

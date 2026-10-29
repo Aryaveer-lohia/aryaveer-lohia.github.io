@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import Lenis from 'lenis';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -23,8 +24,64 @@ function MainPortfolio() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [transitionDir, setTransitionDir] = useState('down');
+  const [portalProgress, setPortalProgress] = useState(0);
 
-  // Trigger high-end transition curtain when jumping between sections
+  const lenisRef = useRef(null);
+
+  // Initialize Lenis for smooth spatial interpolation
+  useEffect(() => {
+    // Respect reduced motion
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: 'vertical',
+      gestureOrientation: 'vertical',
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.5
+    });
+
+    lenisRef.current = lenis;
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    const animId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(animId);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
+  // Track Home -> About crystal-portal scroll progress
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      const heroEl = document.getElementById('home');
+      const aboutEl = document.getElementById('about');
+
+      if (!heroEl || !aboutEl) return;
+
+      const heroHeight = heroEl.offsetHeight || window.innerHeight;
+      // Portal effect covers from top of hero through the entry of about
+      const portalRange = heroHeight * 0.85;
+      const progress = Math.min(Math.max(scrollY / portalRange, 0), 1);
+      setPortalProgress(progress);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Section navigation coordinator
   const handleNavigateSection = (targetId) => {
     const el = document.getElementById(targetId);
     if (!el) return;
@@ -35,9 +92,12 @@ function MainPortfolio() {
 
     setIsTransitioning(true);
 
-    // Scroll smoothly as the curtain sweeps
     setTimeout(() => {
-      el.scrollIntoView({ behavior: 'smooth' });
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(el, { duration: 1.2, offset: 0 });
+      } else {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
     }, 120);
 
     setTimeout(() => {
@@ -59,7 +119,7 @@ function MainPortfolio() {
     );
 
     const sections = document.querySelectorAll(
-      '#about, #skills, #projects, #experience, #contact, .about-visual-col, .about-content-col, .skill-category-card, .project-gallery-card, .timeline-item'
+      '#skills, #projects, #experience, #contact, .skill-category-card, .project-gallery-card, .timeline-item'
     );
     sections.forEach((s) => observer.observe(s));
 
@@ -70,8 +130,8 @@ function MainPortfolio() {
     <div className={`portfolio-app-root theme-mode-${currentTheme}`}>
       <CustomCursor />
       <GrainOverlay />
-      
-      {/* High-speed Section Transition Scanner Layer */}
+
+      {/* Section Transition Scanner Layer */}
       <SectionTransitionLayer
         active={isTransitioning}
         theme={currentTheme}
@@ -86,8 +146,8 @@ function MainPortfolio() {
         <div className="portfolio-inner-canvas">
           <Navbar onNavigate={handleNavigateSection} />
           <main id="main-content" role="main">
-            <Hero onSelectProject={setSelectedProject} />
-            <About onOpenResume={() => setIsResumeOpen(true)} />
+            <Hero onSelectProject={setSelectedProject} portalProgress={portalProgress} />
+            <About onOpenResume={() => setIsResumeOpen(true)} portalProgress={portalProgress} />
             <Skills />
             <Projects onSelectProject={setSelectedProject} />
             <Experience />
