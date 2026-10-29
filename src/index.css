@@ -731,14 +731,15 @@ body {
   border-radius: 50%;
 }
 
-/* Hero Main 3-Column Layout */
+/* Hero Main 3-Column Layout: Foreground content plane above 3D stage */
 .hero-main-layout {
   display: grid;
   grid-template-columns: 1fr;
   gap: 28px;
   align-items: center;
   position: relative;
-  z-index: 10;
+  z-index: 30;
+  isolation: isolate;
 }
 
 @media (min-width: 1024px) {
@@ -755,7 +756,7 @@ body {
   flex-direction: column;
   gap: 18px;
   position: relative;
-  z-index: 30;
+  z-index: 40;
 }
 
 .hero-intro-pill {
@@ -886,7 +887,7 @@ body {
   color: var(--accent);
 }
 
-/* Full-Hero Decoupled 3D Stage Layer */
+/* Full-Hero Decoupled 3D Stage Layer: Sits behind foreground typography & controls */
 .hero-three-stage {
   position: absolute;
   top: 0;
@@ -894,7 +895,7 @@ body {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 15;
+  z-index: 10;
   overflow: visible;
 }
 
