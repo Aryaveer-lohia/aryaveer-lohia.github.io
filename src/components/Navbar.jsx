@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { Check, X } from 'lucide-react';
 
@@ -6,6 +6,7 @@ export default function Navbar() {
   const { currentTheme, setTheme, allThemes, isThemeMenuOpen, setIsThemeMenuOpen } = useTheme();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
+  const themeDropdownRef = useRef(null);
 
   const navLinks = [
     { label: 'HOME', num: '01', href: '#home' },
@@ -33,6 +34,25 @@ export default function Navbar() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Click-outside handler to close theme dropdown
+  useEffect(() => {
+    if (!isThemeMenuOpen) return;
+    const handleClickOutside = (e) => {
+      if (themeDropdownRef.current && !themeDropdownRef.current.contains(e.target)) {
+        setIsThemeMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setIsThemeMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isThemeMenuOpen, setIsThemeMenuOpen]);
 
   const handleNavClick = (e, href) => {
     e.preventDefault();
@@ -85,12 +105,13 @@ export default function Navbar() {
         {/* Right Controls: Themes Pill & Minimal Hamburger Toggle */}
         <div className="nav-controls">
           {/* Themes Pill Button */}
-          <div className="themes-dropdown-wrapper">
+          <div className="themes-dropdown-wrapper" ref={themeDropdownRef}>
             <button
               type="button"
               className={`themes-pill-btn ${isThemeMenuOpen ? 'active' : ''}`}
               onClick={() => setIsThemeMenuOpen(!isThemeMenuOpen)}
               aria-expanded={isThemeMenuOpen}
+              aria-haspopup="listbox"
               aria-label="Toggle theme selection menu"
             >
               <span className="themes-text">THEMES</span>
@@ -99,7 +120,11 @@ export default function Navbar() {
 
             {/* Themes Dropdown Panel */}
             {isThemeMenuOpen && (
-              <div className="themes-popover" role="dialog" aria-label="Themes list">
+              <div
+                className="themes-popover"
+                role="listbox"
+                aria-label="Select colour palette"
+              >
                 <div className="themes-popover-header">SELECT PALETTE</div>
                 <div className="themes-list">
                   {Object.entries(allThemes).map(([key, t]) => {
@@ -108,6 +133,8 @@ export default function Navbar() {
                       <button
                         key={key}
                         type="button"
+                        role="option"
+                        aria-selected={isSelected}
                         className={`theme-option-btn ${isSelected ? 'selected' : ''}`}
                         onClick={() => {
                           setTheme(key);

@@ -9,7 +9,7 @@ export const themes = {
       bgCanvas: "#DDD7C6",
       bgSurface: "#F0ECE1",
       bgCard: "rgba(235, 230, 218, 0.75)",
-      bgCardSolid: "#E2DC run",
+      bgCardSolid: "#E2DCCF",
       border: "rgba(35, 38, 30, 0.15)",
       borderStrong: "rgba(35, 38, 30, 0.35)",
       textMain: "#181A14",

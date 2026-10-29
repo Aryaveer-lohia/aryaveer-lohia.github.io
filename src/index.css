@@ -3,8 +3,9 @@
    High-end editorial design system with 3D canvas, fine typography & themes
    ========================================================================== */
 
-:root {
-  /* Default Palette: THEME A — PISTA & OAT */
+:root,
+[data-theme="pista-oat"] {
+  /* THEME 1: PISTA & OAT (Warm Oat, Deep Charcoal, Muted Pista Green) */
   --bg: #E8E2D2;
   --bg-canvas: #DDD7C6;
   --bg-surface: #F0ECE1;
@@ -19,10 +20,10 @@
   --accent-soft: rgba(143, 159, 118, 0.22);
   --accent-text: #181A14;
   --headline-accent: #8F9F76;
-  --terminal-bg: #161813;
+  --terminal-bg: #151712;
   --terminal-header: #21241B;
   --terminal-text: #E5E1D4;
-  --terminal-prompt: #A0B287;
+  --terminal-prompt: #9EB086;
   --terminal-cursor: #FFFFFF;
 
   /* Typography */
@@ -34,6 +35,52 @@
   /* Transitions */
   --trans-smooth: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   --trans-theme: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+}
+
+[data-theme="cocoa-charcoal"] {
+  /* THEME 2: COCOA & CHARCOAL (Chocolate Brown, Charcoal Black, Warm Cream Text, Olive Accents) */
+  --bg: #181513;
+  --bg-canvas: #110F0E;
+  --bg-surface: #241E1A;
+  --bg-card: rgba(38, 31, 26, 0.88);
+  --border: rgba(225, 215, 198, 0.14);
+  --border-strong: rgba(225, 215, 198, 0.32);
+  --text-main: #EDE5D8;
+  --text-muted: #A89F92;
+  --text-subtle: #7C7366;
+  --accent: #939E70;
+  --accent-hover: #A5B080;
+  --accent-soft: rgba(147, 158, 112, 0.22);
+  --accent-text: #12100E;
+  --headline-accent: #A6B282;
+  --terminal-bg: #0F0D0C;
+  --terminal-header: #1C1917;
+  --terminal-text: #EDE5D8;
+  --terminal-prompt: #A6B282;
+  --terminal-cursor: #FFFFFF;
+}
+
+[data-theme="ink-stone"] {
+  /* THEME 3: INK & STONE (Stone Grey, Off-White, Ink-Black Text, Desaturated Grey-Green Accents) */
+  --bg: #DDE0DA;
+  --bg-canvas: #D0D4CD;
+  --bg-surface: #E8EBE6;
+  --bg-card: rgba(230, 234, 228, 0.82);
+  --border: rgba(20, 25, 22, 0.16);
+  --border-strong: rgba(20, 25, 22, 0.38);
+  --text-main: #0E1210;
+  --text-muted: #525A55;
+  --text-subtle: #767F7A;
+  --accent: #6F8077;
+  --accent-hover: #5C6D64;
+  --accent-soft: rgba(111, 128, 119, 0.2);
+  --accent-text: #FFFFFF;
+  --headline-accent: #67786F;
+  --terminal-bg: #121614;
+  --terminal-header: #1E2220;
+  --terminal-text: #E0E5E2;
+  --terminal-prompt: #85988E;
+  --terminal-cursor: #FFFFFF;
 }
 
 /* Reset & Base */
