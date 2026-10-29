@@ -2,19 +2,19 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { Check, X } from 'lucide-react';
 
-export default function Navbar() {
+export default function Navbar({ onNavigate }) {
   const { currentTheme, setTheme, allThemes, isThemeMenuOpen, setIsThemeMenuOpen } = useTheme();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const themeDropdownRef = useRef(null);
 
   const navLinks = [
-    { label: 'HOME', num: '01', href: '#home' },
-    { label: 'ABOUT', num: '02', href: '#about' },
-    { label: 'SKILLS', num: '03', href: '#skills' },
-    { label: 'PROJECTS', num: '04', href: '#projects' },
-    { label: 'EXPERIENCE', num: '05', href: '#experience' },
-    { label: 'CONTACT', num: '06', href: '#contact' }
+    { label: 'HOME', num: '01', href: '#home', id: 'home' },
+    { label: 'ABOUT', num: '02', href: '#about', id: 'about' },
+    { label: 'SKILLS', num: '03', href: '#skills', id: 'skills' },
+    { label: 'PROJECTS', num: '04', href: '#projects', id: 'projects' },
+    { label: 'EXPERIENCE', num: '05', href: '#experience', id: 'experience' },
+    { label: 'CONTACT', num: '06', href: '#contact', id: 'contact' }
   ];
 
   useEffect(() => {
@@ -54,12 +54,16 @@ export default function Navbar() {
     };
   }, [isThemeMenuOpen, setIsThemeMenuOpen]);
 
-  const handleNavClick = (e, href) => {
+  const handleNavClick = (e, targetId) => {
     e.preventDefault();
     setIsMobileMenuOpen(false);
-    const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
+    if (onNavigate) {
+      onNavigate(targetId);
+    } else {
+      const target = document.getElementById(targetId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
     }
   };
 
@@ -67,7 +71,7 @@ export default function Navbar() {
     <header className="navbar-wrapper">
       <div className="navbar-container">
         {/* Brandmark Rosette & Stacked Editorial Name */}
-        <a href="#home" className="brand-logo" onClick={(e) => handleNavClick(e, '#home')}>
+        <a href="#home" className="brand-logo" onClick={(e) => handleNavClick(e, 'home')}>
           <svg viewBox="0 0 100 100" className="brand-rosette" fill="none" aria-hidden="true">
             <ellipse cx="50" cy="50" rx="8" ry="38" stroke="currentColor" strokeWidth="2.8" transform="rotate(0 50 50)" />
             <ellipse cx="50" cy="50" rx="8" ry="38" stroke="currentColor" strokeWidth="2.8" transform="rotate(30 50 50)" />
@@ -87,12 +91,12 @@ export default function Navbar() {
         {/* Center Desktop Navigation: 2 Rows (Label / Number) */}
         <nav className="nav-desktop" aria-label="Main Navigation">
           {navLinks.map((item) => {
-            const isActive = activeSection === item.href.replace('#', '');
+            const isActive = activeSection === item.id;
             return (
               <a
                 key={item.label}
                 href={item.href}
-                onClick={(e) => handleNavClick(e, item.href)}
+                onClick={(e) => handleNavClick(e, item.id)}
                 className={`nav-item ${isActive ? 'active' : ''}`}
               >
                 <span className="nav-label">{item.label}</span>
@@ -183,7 +187,7 @@ export default function Navbar() {
                 <a
                   key={item.label}
                   href={item.href}
-                  onClick={(e) => handleNavClick(e, item.href)}
+                  onClick={(e) => handleNavClick(e, item.id)}
                   className="mobile-nav-item"
                 >
                   <span className="mobile-nav-num">{item.num}</span>

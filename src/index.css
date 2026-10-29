@@ -3291,3 +3291,402 @@ body {
 .skip-link:focus {
   top: 0;
 }
+
+/* ==========================================================================
+   INTERACTIVE REFINEMENTS — DIAL NAV, CURTAIN TRANSITION, THEME-SPECIFIC ART
+   ========================================================================== */
+
+/* ─── 1. SECTION TRANSITION SCANNER CURTAIN ─── */
+.section-transition-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.curtain-slice {
+  flex: 1;
+  background: var(--bg-surface);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.curtain-slice.slice-2 {
+  transition-delay: 0.05s;
+}
+.curtain-slice.slice-3 {
+  transition-delay: 0.1s;
+}
+
+.section-transition-curtain.active .curtain-slice {
+  transform: scaleX(1);
+}
+
+.curtain-scanner-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 15px var(--accent);
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.section-transition-curtain.active .curtain-scanner-line {
+  opacity: 1;
+  animation: scanSweep 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes scanSweep {
+  0% { left: 0%; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+/* ─── 2. ROTATING DIAL NAVIGATOR ─── */
+.rotating-dial-widget {
+  position: fixed;
+  right: 28px;
+  bottom: 32px;
+  width: 130px;
+  height: 130px;
+  z-index: 800;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.rotating-dial-widget.dragging {
+  cursor: grabbing;
+}
+
+.rotating-dial-widget:hover {
+  transform: scale(1.04);
+}
+
+.dial-halo-glow {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.rotating-dial-widget:hover .dial-halo-glow {
+  opacity: 1;
+}
+
+.dial-svg-plate {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.12));
+}
+
+.dial-static-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+}
+
+.dial-north-arrow {
+  margin-bottom: -2px;
+}
+
+.dial-active-text {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-main);
+  line-height: 1;
+}
+
+.dial-index-sub {
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Hover Quick Hop Menu around the dial */
+.dial-hop-menu {
+  position: absolute;
+  inset: -20px;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.rotating-dial-widget:hover .dial-hop-menu {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.dial-hop-node {
+  position: absolute;
+  padding: 3px 8px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--text-main);
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.dial-hop-node:hover,
+.dial-hop-node.active {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+  transform: scale(1.08);
+}
+
+.dial-hop-node .node-num {
+  opacity: 0.6;
+  margin-right: 4px;
+}
+
+/* Pin 6 hops nicely around dial */
+.dial-hop-node:nth-child(1) { top: -8px; left: 50%; transform: translateX(-50%); }
+.dial-hop-node:nth-child(2) { top: 18px; right: -30px; }
+.dial-hop-node:nth-child(3) { bottom: 18px; right: -30px; }
+.dial-hop-node:nth-child(4) { bottom: -12px; left: 50%; transform: translateX(-50%); }
+.dial-hop-node:nth-child(5) { bottom: 18px; left: -32px; }
+.dial-hop-node:nth-child(6) { top: 18px; left: -38px; }
+
+/* ─── 3. REPAIRED TERMINAL CARD ENHANCEMENTS ─── */
+.terminal-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: var(--terminal-header, #21241b);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px 12px 0 0;
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.terminal-dots .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.terminal-dots .dot.red { background: #ff5f56; }
+.terminal-dots .dot.yellow { background: #ffbd2e; }
+.terminal-dots .dot.green { background: #27c93f; }
+
+.terminal-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.terminal-status-badge {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(39, 201, 63, 0.18);
+  color: #4ade80;
+}
+
+.terminal-quick-bar .clear-btn {
+  margin-left: auto;
+  opacity: 0.65;
+}
+.terminal-quick-bar .clear-btn:hover {
+  opacity: 1;
+  color: #ff6b6b;
+}
+
+/* ─── 4. CREATIVE STAGGERED SECTION TRANSITIONS ─── */
+.section-wrapper {
+  opacity: 0.88;
+  transform: translateY(20px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.section-wrapper.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered cards inside sections */
+.about-visual-col, .about-content-col {
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+#about:not(.in-view) .about-visual-col {
+  opacity: 0.7;
+  transform: translateX(-24px);
+}
+#about:not(.in-view) .about-content-col {
+  opacity: 0.7;
+  transform: translateX(24px);
+}
+
+.skill-category-card {
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+#skills:not(.in-view) .skill-category-card {
+  opacity: 0.6;
+  transform: translateY(28px) scale(0.97);
+}
+
+.project-gallery-card {
+  transition: transform 0.55s ease, opacity 0.55s ease;
+}
+#projects:not(.in-view) .project-gallery-card {
+  opacity: 0.6;
+  transform: scale(0.96) translateY(24px);
+}
+
+.timeline-item {
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+#experience:not(.in-view) .timeline-item {
+  opacity: 0.5;
+  transform: translateX(-20px);
+}
+
+/* ─── 5. THREE DISTINCT THEME ART DIRECTION & LAYOUT PERSONALITIES ─── */
+
+/* THEME A: Pista & Oat (Editorial Studio Asymmetry — matches reference) */
+.theme-mode-pista-oat .hero-headline .accent-word {
+  color: #8F9F76;
+}
+
+/* THEME B: Cocoa & Charcoal (Dark Sculptural Digital Gallery) */
+.theme-mode-cocoa-charcoal {
+  letter-spacing: -0.01em;
+}
+
+.theme-mode-cocoa-charcoal .portfolio-canvas-frame {
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(225, 215, 198, 0.08);
+}
+
+.theme-mode-cocoa-charcoal .hero-col-center {
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.8));
+}
+
+.theme-mode-cocoa-charcoal .project-gallery-card {
+  border-radius: 8px;
+  background: rgba(30, 25, 22, 0.85);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(163, 141, 109, 0.2);
+}
+
+.theme-mode-cocoa-charcoal .skill-category-card {
+  background: rgba(28, 24, 21, 0.9);
+  border-left: 3px solid var(--accent);
+}
+
+.theme-mode-cocoa-charcoal .hero-headline {
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* THEME C: Ink & Stone (Architectural Monochrome & Blueprint Grid) */
+.theme-mode-ink-stone {
+  font-feature-settings: "tnum" 1, "ss01" 1;
+}
+
+.theme-mode-ink-stone .portfolio-inner-canvas {
+  background-image: 
+    linear-gradient(rgba(25, 30, 27, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(25, 30, 27, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.theme-mode-ink-stone .project-gallery-card,
+.theme-mode-ink-stone .skill-category-card,
+.theme-mode-ink-stone .bio-card,
+.theme-mode-ink-stone .terminal-card {
+  border-radius: 2px !important;
+  border: 1px solid rgba(25, 30, 27, 0.28);
+}
+
+.theme-mode-ink-stone .hero-intro-pill,
+.theme-mode-ink-stone .btn-primary-pill,
+.theme-mode-ink-stone .btn-secondary-pill {
+  border-radius: 2px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.theme-mode-ink-stone .section-num-tag {
+  font-family: var(--font-mono);
+  border-left: 2px solid var(--accent);
+  padding-left: 8px;
+}
+
+/* ─── 6. MOBILE & ACCESSIBILITY OPTIMIZATIONS ─── */
+@media (max-width: 768px) {
+  .rotating-dial-widget {
+    right: 14px;
+    bottom: 16px;
+    width: 86px;
+    height: 86px;
+  }
+  .dial-hop-menu {
+    display: none !important;
+  }
+  .dial-static-core {
+    width: 42px;
+    height: 42px;
+  }
+  .dial-active-text {
+    font-size: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-transition-curtain {
+    display: none !important;
+  }
+  .rotating-dial-widget {
+    transition: none !important;
+  }
+  .dial-svg-plate {
+    transition: none !important;
+  }
+  .section-wrapper {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

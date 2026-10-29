@@ -94,64 +94,47 @@ function generateRockTextures(baseColor, creviceColor, mossColor) {
 }
 
 // Procedural organic weathered rock with secondary detached fragment
-function NaturalStone({ themeSettings }) {
+function NaturalStone({ themeSettings, scrollRotation = 0 }) {
   const mainRockRef = useRef();
   const fragRockRef = useRef();
 
-  // Create organic rocky geometries
-  const { mainGeo, fragGeo } = useMemo(() => {
-    // Main Boulder: Tilted, fractured natural monolith
-    const geo = new THREE.IcosahedronGeometry(1.22, 6);
-    const pos = geo.attributes.position;
+  const { rockGeometry, fragmentGeometry } = useMemo(() => {
+    // Main monolithic boulder
+    const geom = new THREE.DodecahedronGeometry(1.35, 4);
+    const pos = geom.attributes.position;
     const v = new THREE.Vector3();
 
     for (let i = 0; i < pos.count; i++) {
       v.fromBufferAttribute(pos, i);
 
-      // Multi-scale harmonic displacement for realistic rock crags
-      const macroNoise =
-        Math.sin(v.x * 2.2 + v.y * 1.6) * 0.22 +
-        Math.cos(v.y * 2.8 + v.z * 1.9) * 0.18 +
-        Math.sin(v.z * 3.4 + v.x * 2.5) * 0.12;
+      const d1 = Math.sin(v.x * 2.2 + v.y * 1.8) * Math.cos(v.z * 2.4);
+      const d2 = Math.sin(v.x * 5.1 - v.z * 4.3) * 0.22;
+      const d3 = Math.cos(v.y * 6.2 + v.x * 3.5) * 0.12;
 
-      const microCrags =
-        Math.sin(v.x * 6.5 + v.y * 5.2) * 0.05 +
-        Math.cos(v.y * 7.8 + v.z * 6.1) * 0.04;
+      let r = 1.0 + d1 * 0.28 + d2 + d3;
+      if (v.y > 0.4) r *= 0.88 + Math.sin(v.x * 3) * 0.1;
+      if (v.y < -0.3) r *= 1.15;
 
-      // Asymmetric sheared facets (sharp fracture on lower-left & bottom)
-      const shear = v.y < -0.4 && v.x < 0.2 ? 0.88 : 1.04;
-      const verticalTaper = 1.0 + v.y * 0.12;
-
-      v.multiplyScalar(1 + macroNoise + microCrags);
-      v.x *= 1.05 * verticalTaper;
-      v.y *= 1.25 * shear;
-      v.z *= 0.95;
-
+      v.multiplyScalar(r);
       pos.setXYZ(i, v.x, v.y, v.z);
     }
-    geo.computeVertexNormals();
+    geom.computeVertexNormals();
 
-    // Detached lower fragment (broken shard floating below)
-    const fGeo = new THREE.DodecahedronGeometry(0.55, 3);
-    const fPos = fGeo.attributes.position;
-    const fv = new THREE.Vector3();
-
+    // Detached secondary rock fragment
+    const fragGeom = new THREE.DodecahedronGeometry(0.48, 2);
+    const fPos = fragGeom.attributes.position;
     for (let i = 0; i < fPos.count; i++) {
-      fv.fromBufferAttribute(fPos, i);
-      const fNoise =
-        Math.sin(fv.x * 4.2 + fv.y * 3.1) * 0.16 +
-        Math.cos(fv.z * 4.8 + fv.x * 3.5) * 0.12;
-      fv.multiplyScalar(1 + fNoise);
-      fv.y *= 1.25;
-      fPos.setXYZ(i, fv.x, fv.y, fv.z);
+      v.fromBufferAttribute(fPos, i);
+      const d = Math.sin(v.x * 3.5 + v.y * 3) * 0.2;
+      v.multiplyScalar(1.0 + d);
+      fPos.setXYZ(i, v.x, v.y, v.z);
     }
-    fGeo.computeVertexNormals();
+    fragGeom.computeVertexNormals();
 
-    return { mainGeo: geo, fragGeo: fGeo };
+    return { rockGeometry: geom, fragmentGeometry: fragGeom };
   }, []);
 
-  // Generate theme-coordinated tactile rock textures
-  const { diffuseTex, bumpTex } = useMemo(() => {
+  const textures = useMemo(() => {
     return generateRockTextures(
       themeSettings.rockBase || '#9E9885',
       themeSettings.rockCrevice || '#3E3930',
@@ -159,144 +142,178 @@ function NaturalStone({ themeSettings }) {
     );
   }, [themeSettings.rockBase, themeSettings.rockCrevice, themeSettings.rockMoss]);
 
+  useFrame((state) => {
+    const t = state.clock.getElapsedTime();
+    if (mainRockRef.current) {
+      mainRockRef.current.rotation.y = 0.25 + t * 0.028 + scrollRotation * 0.4;
+      mainRockRef.current.rotation.x = -0.15 + Math.sin(t * 0.4) * 0.02;
+    }
+    if (fragRockRef.current) {
+      fragRockRef.current.position.y = -1.55 + Math.sin(t * 0.8 + 1.2) * 0.05;
+      fragRockRef.current.rotation.y = t * 0.04 + scrollRotation * 0.6;
+      fragRockRef.current.rotation.z = Math.sin(t * 0.5) * 0.08;
+    }
+  });
+
   return (
-    <group>
-      {/* Main Weathered Monolith */}
+    <group position={[0.15, -0.05, 0]}>
+      {/* Primary Weathered Boulder */}
       <mesh
         ref={mainRockRef}
-        geometry={mainGeo}
-        position={[0.08, 0.22, 0]}
-        rotation={[0.15, -0.2, 0.12]}
+        geometry={rockGeometry}
+        position={[0, 0, 0]}
+        rotation={[-0.15, 0.25, 0.08]}
         castShadow
         receiveShadow
       >
         <meshStandardMaterial
-          map={diffuseTex}
-          bumpMap={bumpTex}
-          bumpScale={0.08}
-          roughness={themeSettings.rockRoughness || 0.92}
-          metalness={0.08}
+          map={textures.diffuseTex}
+          bumpMap={textures.bumpTex}
+          bumpScale={0.16}
+          roughness={themeSettings.rockRoughness ?? 0.92}
+          metalness={0.05}
+          flatShading={false}
         />
       </mesh>
 
-      {/* Floating Detached Rock Fragment below */}
+      {/* Detached lower rock chunk floating below */}
       <mesh
         ref={fragRockRef}
-        geometry={fragGeo}
-        position={[-0.08, -1.75, 0.22]}
-        rotation={[-0.25, 0.35, -0.18]}
+        geometry={fragmentGeometry}
+        position={[0.2, -1.55, 0.4]}
+        rotation={[0.3, -0.4, 0.2]}
         castShadow
         receiveShadow
       >
         <meshStandardMaterial
-          map={diffuseTex}
-          bumpMap={bumpTex}
-          bumpScale={0.07}
-          roughness={themeSettings.rockRoughness || 0.92}
-          metalness={0.08}
+          map={textures.diffuseTex}
+          bumpMap={textures.bumpTex}
+          bumpScale={0.14}
+          roughness={themeSettings.rockRoughness ?? 0.9}
+          metalness={0.05}
         />
       </mesh>
     </group>
   );
 }
 
-// Translucent Muted Olive-Green Glass Ribbons + Interlocking Metallic Loop
-function GlassRibbonSculpture({ themeSettings }) {
-  const glassRibbonRef = useRef();
-  const bronzeLoopRef = useRef();
+// Volumetric Glass Ribbon + Secondary Metallic Ring
+function GlassRibbonSculpture({ themeSettings, scrollRotation = 0 }) {
+  const glassMeshRef = useRef();
+  const bronzeMeshRef = useRef();
 
-  const { ribbonGeo, bronzeGeo } = useMemo(() => {
-    // Primary Luscious Translucent Glass Ribbon wrapping through and around the rock
-    // Points carefully composed to match the sweeping loops in the reference image
-    const ribbonPoints = [
-      new THREE.Vector3(-1.65, -0.25, 0.65), // Swoops out towards the left headline
-      new THREE.Vector3(-1.25, 1.15, 0.55),  // Curves up left shoulder
-      new THREE.Vector3(0.15, 1.72, 0.1),    // Arches over the stone summit
-      new THREE.Vector3(1.35, 1.25, -0.35),  // Dives down behind right shoulder
-      new THREE.Vector3(1.55, 0.15, 0.45),   // Emerges on front right
-      new THREE.Vector3(0.65, -0.45, 0.95),  // Sweeps sensually across the waist in front of rock
-      new THREE.Vector3(-0.55, -0.95, 0.65), // Dives under the front
-      new THREE.Vector3(-1.25, -1.05, -0.35),// Loops under left flank
-      new THREE.Vector3(-1.35, 0.35, -0.55), // Behind left
-      new THREE.Vector3(-0.25, 0.95, 0.85),  // Crosses high in front
-      new THREE.Vector3(0.95, 0.25, -0.65),  // Behind right
-      new THREE.Vector3(0.15, -1.15, 0.45),  // Under base
-      new THREE.Vector3(-1.05, -0.85, 0.75)  // Connects back to origin
+  const { ribbonGeometry, bronzeGeometry } = useMemo(() => {
+    // Sweeping translucent helical ribbon wrapping around the stone
+    const curvePoints = [
+      new THREE.Vector3(-1.85, 0.95, 0.7),
+      new THREE.Vector3(-0.95, 1.85, -0.2),
+      new THREE.Vector3(0.75, 1.95, -0.85),
+      new THREE.Vector3(1.75, 1.15, -0.55),
+      new THREE.Vector3(1.95, -0.15, 0.45),
+      new THREE.Vector3(1.15, -1.25, 1.15),
+      new THREE.Vector3(-0.25, -1.45, 0.95),
+      new THREE.Vector3(-1.45, -0.85, 0.45),
+      new THREE.Vector3(-1.75, 0.25, 0.65),
+      new THREE.Vector3(-0.75, 0.65, 1.15),
+      new THREE.Vector3(0.55, 0.35, 1.35),
+      new THREE.Vector3(1.45, -0.35, 0.95)
     ];
 
-    const ribbonCurve = new THREE.CatmullRomCurve3(ribbonPoints, true, 'centripetal', 0.5);
-    // Radius 0.23: thick, voluptuous, convincingly volumetric glass tube
-    const rGeo = new THREE.TubeGeometry(ribbonCurve, 220, 0.23, 32, true);
+    const spline = new THREE.CatmullRomCurve3(curvePoints, false, 'centripetal', 0.5);
+    const geom = new THREE.TubeGeometry(spline, 180, 0.175, 28, false);
 
-    // Secondary Polished Smoked Bronze / Chrome Metallic Loop (Lower-Right Flank)
-    const bronzePoints = [
-      new THREE.Vector3(0.65, 0.45, 0.35),
-      new THREE.Vector3(1.48, -0.15, 0.25),
-      new THREE.Vector3(1.15, -1.15, -0.25),
-      new THREE.Vector3(0.35, -0.85, 0.65),
-      new THREE.Vector3(0.05, -0.35, 0.15)
+    // Secondary interlocking metallic ring
+    const bronzeCurvePoints = [
+      new THREE.Vector3(1.35, -0.75, 0.4),
+      new THREE.Vector3(1.85, -0.15, 0.95),
+      new THREE.Vector3(1.95, 0.65, 0.2),
+      new THREE.Vector3(1.35, 0.95, -0.75),
+      new THREE.Vector3(0.65, 0.45, -1.15),
+      new THREE.Vector3(0.55, -0.45, -0.75),
+      new THREE.Vector3(0.85, -0.95, -0.1)
     ];
-    const bronzeCurve = new THREE.CatmullRomCurve3(bronzePoints, true, 'chordal', 0.5);
-    const bGeo = new THREE.TubeGeometry(bronzeCurve, 100, 0.15, 24, true);
 
-    return { ribbonGeo: rGeo, bronzeGeo: bGeo };
+    const bronzeSpline = new THREE.CatmullRomCurve3(bronzeCurvePoints, true, 'centripetal', 0.5);
+    const bGeom = new THREE.TubeGeometry(bronzeSpline, 90, 0.125, 24, true);
+
+    return { ribbonGeometry: geom, bronzeGeometry: bGeom };
   }, []);
 
+  useFrame((state) => {
+    const t = state.clock.getElapsedTime();
+    if (glassMeshRef.current) {
+      // Gentle, continuous rotation around center
+      glassMeshRef.current.rotation.y = Math.sin(t * 0.12) * 0.18 + t * 0.045 + scrollRotation * 0.8;
+      glassMeshRef.current.rotation.x = Math.cos(t * 0.15) * 0.08;
+      glassMeshRef.current.rotation.z = Math.sin(t * 0.09) * 0.04;
+    }
+    if (bronzeMeshRef.current) {
+      bronzeMeshRef.current.rotation.y = -t * 0.035 - scrollRotation * 0.6;
+      bronzeMeshRef.current.rotation.x = Math.sin(t * 0.18) * 0.06;
+    }
+  });
+
   return (
-    <group>
-      {/* Primary Translucent Muted Olive Glass Ribbon */}
-      <mesh ref={glassRibbonRef} geometry={ribbonGeo} castShadow receiveShadow>
+    <group position={[0.1, 0, 0]}>
+      {/* Translucent Thick Glass Ribbon */}
+      <mesh
+        ref={glassMeshRef}
+        geometry={ribbonGeometry}
+        castShadow
+        receiveShadow
+      >
         <meshPhysicalMaterial
           color={themeSettings.glassColor || '#748858'}
-          roughness={themeSettings.glassRoughness || 0.08}
-          transmission={themeSettings.glassTransmission || 0.92}
-          thickness={themeSettings.glassThickness || 2.2}
-          ior={themeSettings.glassIor || 1.54}
           attenuationColor={themeSettings.glassAttenuation || '#4A5B36'}
-          attenuationDistance={1.6}
-          transparent={true}
-          opacity={0.94}
+          attenuationDistance={1.4}
+          roughness={themeSettings.glassRoughness ?? 0.08}
+          transmission={themeSettings.glassTransmission ?? 0.92}
+          thickness={themeSettings.glassThickness ?? 2.2}
+          ior={themeSettings.glassIor ?? 1.54}
+          specularIntensity={1.0}
+          specularColor="#FFFFFF"
           clearcoat={1.0}
           clearcoatRoughness={0.06}
-          reflectivity={0.95}
-          specularIntensity={1.0}
+          transparent={true}
+          opacity={0.96}
+          side={THREE.DoubleSide}
         />
       </mesh>
 
-      {/* Interlocking Polished Smoked Metallic Ring (Reflective Accent) */}
-      <mesh ref={bronzeLoopRef} geometry={bronzeGeo} castShadow receiveShadow>
+      {/* High-Reflectance Metallic Accent Ring */}
+      <mesh
+        ref={bronzeMeshRef}
+        geometry={bronzeGeometry}
+        position={[0.2, -0.1, -0.2]}
+        castShadow
+        receiveShadow
+      >
         <meshStandardMaterial
           color={themeSettings.metallicColor || '#786E5E'}
-          roughness={themeSettings.metallicRoughness || 0.18}
-          metalness={themeSettings.metallicMetalness || 0.96}
+          roughness={themeSettings.metallicRoughness ?? 0.18}
+          metalness={themeSettings.metallicMetalness ?? 0.96}
+          envMapIntensity={1.8}
         />
       </mesh>
     </group>
   );
 }
 
-// Floating Faceted Glass Shards & Gemstones
-function FloatingGemShards({ themeSettings }) {
+// Floating Gem Crystal Fragments with Distinct Faceted Shading
+function FloatingGemShards({ themeSettings, scrollRotation = 0 }) {
   const shardsGroupRef = useRef();
 
-  // Composed crystal shard placements matching the reference image
   const shardConfigs = useMemo(() => {
     return [
       {
-        pos: [-1.75, 1.85, 0.75],
-        rot: [0.4, 0.2, 0.6],
-        scale: [0.26, 0.42, 0.24],
-        rotSpeed: [0.008, 0.014, 0.006]
+        pos: [-0.95, 1.85, 0.85],
+        rot: [0.4, 0.6, 0.2],
+        scale: [0.22, 0.38, 0.22],
+        rotSpeed: [0.015, 0.02, -0.01]
       },
       {
-        pos: [1.45, 1.95, -0.45],
-        rot: [-0.3, 0.5, 0.2],
-        scale: [0.22, 0.36, 0.22],
-        rotSpeed: [-0.01, 0.012, 0.008]
-      },
-      {
-        pos: [1.95, -1.15, 0.85],
-        rot: [0.5, -0.4, 0.3],
+        pos: [1.75, 1.45, -0.65],
+        rot: [-0.3, 0.8, 0.5],
         scale: [0.24, 0.34, 0.2],
         rotSpeed: [0.012, -0.01, 0.015]
       },
@@ -329,9 +346,10 @@ function FloatingGemShards({ themeSettings }) {
       const cfg = shardConfigs[i];
       if (cfg) {
         mesh.rotation.x += cfg.rotSpeed[0];
-        mesh.rotation.y += cfg.rotSpeed[1];
+        mesh.rotation.y += cfg.rotSpeed[1] + scrollRotation * 0.02;
         mesh.rotation.z += cfg.rotSpeed[2];
         mesh.position.y = cfg.pos[1] + Math.sin(t * 1.1 + i * 1.4) * 0.07;
+        mesh.position.x = cfg.pos[0] + Math.cos(t * 0.8 + i * 1.1) * 0.03;
       }
     });
   });
@@ -346,7 +364,6 @@ function FloatingGemShards({ themeSettings }) {
           scale={cfg.scale}
           castShadow
         >
-          {/* Faceted polyhedral crystal geometry */}
           <octahedronGeometry args={[1, 0]} />
           <meshPhysicalMaterial
             color={themeSettings.shardColor || '#8FA272'}
@@ -358,7 +375,7 @@ function FloatingGemShards({ themeSettings }) {
             opacity={0.92}
             clearcoat={1.0}
             clearcoatRoughness={0.04}
-            flatShading={true} // Crisp angular facets catch distinct specular sparkles!
+            flatShading={true}
           />
         </mesh>
       ))}
@@ -369,17 +386,14 @@ function FloatingGemShards({ themeSettings }) {
 // Delicate Orbital Path Lines with Sparkle Diamond Ticks
 function FineOrbitalLines({ themeSettings }) {
   const { orbit1Geo, orbit2Geo, sparkles } = useMemo(() => {
-    // Large inclined orbital ellipse looping through the center
     const curve1 = new THREE.EllipseCurve(0, 0, 2.75, 1.75, 0, 2 * Math.PI, false, 0);
     const pts1 = curve1.getPoints(120);
     const g1 = new THREE.BufferGeometry().setFromPoints(pts1);
 
-    // Opposing inclined orbital ellipse
     const curve2 = new THREE.EllipseCurve(0, 0, 3.05, 1.95, 0, 2 * Math.PI, false, 0);
     const pts2 = curve2.getPoints(120);
     const g2 = new THREE.BufferGeometry().setFromPoints(pts2);
 
-    // Sparkle diamond points placed at strategic orbital positions
     const sp = [
       [-1.8, 1.2, 0.4],
       [2.2, 0.8, -0.3],
@@ -393,7 +407,6 @@ function FineOrbitalLines({ themeSettings }) {
 
   return (
     <group>
-      {/* Primary Tilted Orbital Ring */}
       <line geometry={orbit1Geo} rotation={[Math.PI / 2.7, 0.22, -0.32]}>
         <lineBasicMaterial
           color={themeSettings.orbitalColor || '#8F9F76'}
@@ -402,7 +415,6 @@ function FineOrbitalLines({ themeSettings }) {
         />
       </line>
 
-      {/* Secondary Tilted Orbital Ring */}
       <line geometry={orbit2Geo} rotation={[Math.PI / 2.2, -0.36, 0.38]}>
         <lineBasicMaterial
           color={themeSettings.orbitalColor || '#8F9F76'}
@@ -411,7 +423,6 @@ function FineOrbitalLines({ themeSettings }) {
         />
       </line>
 
-      {/* Delicate Sparkle Diamond Stars */}
       {sparkles.map((pos, idx) => (
         <mesh key={idx} position={pos} scale={0.035}>
           <octahedronGeometry args={[1, 0]} />
@@ -446,7 +457,7 @@ function StudioEnvironment() {
 }
 
 // Main Interactive Sculpture Group with Pointer Parallax & Subtle Floating
-function SculptureComposition({ themeSettings, reducedMotion }) {
+function SculptureComposition({ themeSettings, reducedMotion, scrollProgress = 0 }) {
   const groupRef = useRef();
   const { mouse } = useThree();
 
@@ -455,25 +466,25 @@ function SculptureComposition({ themeSettings, reducedMotion }) {
     const t = state.clock.getElapsedTime();
 
     if (!reducedMotion) {
-      // Gentle, serene floating oscillation (breathing movement)
+      // Gentle floating oscillation
       const floatY = Math.sin(t * 0.7) * 0.06;
       const floatX = Math.cos(t * 0.5) * 0.03;
       groupRef.current.position.y = THREE.MathUtils.lerp(groupRef.current.position.y, floatY, 0.05);
       groupRef.current.position.x = THREE.MathUtils.lerp(groupRef.current.position.x, floatX, 0.05);
 
-      // Smooth pointer parallax tilt
-      const targetRotY = mouse.x * 0.28 + Math.sin(t * 0.18) * 0.05;
-      const targetRotX = -mouse.y * 0.22;
-      groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetRotY, 0.04);
-      groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetRotX, 0.04);
+      // Smooth pointer parallax tilt + slight scroll-induced attitude
+      const targetRotY = mouse.x * 0.28 + Math.sin(t * 0.18) * 0.05 + scrollProgress * 1.2;
+      const targetRotX = -mouse.y * 0.22 - scrollProgress * 0.4;
+      groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetRotY, 0.05);
+      groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetRotX, 0.05);
     }
   });
 
   return (
     <group ref={groupRef} position={[0, -0.05, 0]} scale={1.22}>
-      <NaturalStone themeSettings={themeSettings} />
-      <GlassRibbonSculpture themeSettings={themeSettings} />
-      <FloatingGemShards themeSettings={themeSettings} />
+      <NaturalStone themeSettings={themeSettings} scrollRotation={scrollProgress} />
+      <GlassRibbonSculpture themeSettings={themeSettings} scrollRotation={scrollProgress} />
+      <FloatingGemShards themeSettings={themeSettings} scrollRotation={scrollProgress} />
       <FineOrbitalLines themeSettings={themeSettings} />
     </group>
   );
@@ -483,6 +494,7 @@ export default function ThreeHeroScene() {
   const { themeData } = useTheme();
   const [hasWebGL, setHasWebGL] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
     // Check WebGL availability
@@ -499,7 +511,20 @@ export default function ThreeHeroScene() {
     setReducedMotion(mq.matches);
     const listener = (e) => setReducedMotion(e.matches);
     mq.addEventListener('change', listener);
-    return () => mq.removeEventListener('change', listener);
+
+    // Scroll listener for subtle 3D sculpture orientation reaction
+    const handleScroll = () => {
+      const maxScroll = window.innerHeight * 1.5;
+      const current = Math.min(window.scrollY / maxScroll, 1.0);
+      setScrollProgress(current);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    return () => {
+      mq.removeEventListener('change', listener);
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   const threeSettings = themeData.colors.three;
@@ -519,7 +544,6 @@ export default function ThreeHeroScene() {
             opacity="0.35"
             transform="rotate(-24 300 300)"
           />
-          {/* Main Stone */}
           <path
             d="M210 220 Q 310 140, 390 200 T 430 380 T 260 430 T 180 320 Z"
             fill={threeSettings.rockBase || '#9E9885'}
@@ -527,7 +551,6 @@ export default function ThreeHeroScene() {
             strokeWidth="3"
             opacity="0.9"
           />
-          {/* Lower Stone Fragment */}
           <path
             d="M270 470 L 320 450 L 340 500 L 290 520 Z"
             fill={threeSettings.rockBase || '#9E9885'}
@@ -535,7 +558,6 @@ export default function ThreeHeroScene() {
             strokeWidth="2"
             opacity="0.85"
           />
-          {/* Sweeping Glass Ribbon Loop */}
           <path
             d="M150 290 C 170 160, 430 150, 440 290 C 450 430, 140 420, 160 270"
             stroke={threeSettings.glassColor || '#748858'}
@@ -544,7 +566,6 @@ export default function ThreeHeroScene() {
             fill="none"
             opacity="0.82"
           />
-          {/* Floating Gems */}
           <polygon points="170,150 195,175 165,190 145,160" fill={threeSettings.shardColor || '#8FA272'} opacity="0.85" />
           <polygon points="430,370 455,395 420,415 400,385" fill={threeSettings.shardColor || '#8FA272'} opacity="0.85" />
         </svg>
@@ -564,13 +585,8 @@ export default function ThreeHeroScene() {
         }}
         shadows
       >
-        {/* Procedural HDR Studio Environment for Glass Refraction & Reflection */}
         <StudioEnvironment />
-
-        {/* Ambient Illumination */}
         <ambientLight intensity={threeSettings.ambientIntensity || 0.85} color={threeSettings.lightFill || '#CCD5C4'} />
-
-        {/* Key Studio Light */}
         <directionalLight
           position={[4.5, 5.5, 4.0]}
           intensity={2.0}
@@ -579,28 +595,21 @@ export default function ThreeHeroScene() {
           shadow-mapSize={[1024, 1024]}
           shadow-bias={-0.0001}
         />
-
-        {/* Soft Side Rim Light */}
         <directionalLight
           position={[-4.5, -2.5, -3.0]}
           intensity={1.2}
           color={threeSettings.glassColor || '#748858'}
         />
-
-        {/* Specular Glint Light for Cylindrical Ribbon Highlights */}
         <pointLight position={[0.2, 2.0, 2.8]} intensity={1.8} color="#FFFFFF" distance={7} />
-
-        {/* Metallic Loop Accent Light */}
         <pointLight position={[2.0, -0.6, 2.2]} intensity={1.2} color="#FFF2DF" distance={6} />
 
-        {/* Sculpture Composition */}
         <SculptureComposition
           themeSettings={threeSettings}
           reducedMotion={reducedMotion}
+          scrollProgress={scrollProgress}
         />
       </Canvas>
 
-      {/* Floating Pill Tag pinned to 3D center */}
       <div className="floating-3d-badge">
         <span className="badge-text">CREATIVE DEVELOPER</span>
         <span className="badge-plus">+</span>
