@@ -3354,134 +3354,222 @@ body {
 .rotating-dial-widget {
   position: fixed;
   right: 28px;
-  bottom: 32px;
-  width: 130px;
-  height: 130px;
-  z-index: 800;
-  cursor: grab;
+  bottom: 28px;
+  width: 140px;
+  height: 140px;
+  z-index: 850;
   user-select: none;
-  touch-action: none;
-  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  touch-action: manipulation;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
 }
 
-.rotating-dial-widget.dragging {
-  cursor: grabbing;
-}
-
-.rotating-dial-widget:hover {
-  transform: scale(1.04);
+.rotating-dial-widget:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 50%;
 }
 
 .dial-halo-glow {
   position: absolute;
-  inset: -10px;
+  inset: -12px;
   border-radius: 50%;
   background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
-  opacity: 0;
-  transition: opacity 0.4s ease;
+  opacity: 0.35;
+  transition: opacity 0.4s ease, transform 0.4s ease;
   pointer-events: none;
 }
 
-.rotating-dial-widget:hover .dial-halo-glow {
-  opacity: 1;
+.rotating-dial-widget:hover .dial-halo-glow,
+.rotating-dial-widget:focus-within .dial-halo-glow {
+  opacity: 0.85;
+  transform: scale(1.08);
+}
+
+.dial-rotator-assembly {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.12));
 }
 
 .dial-svg-plate {
   width: 100%;
   height: 100%;
   display: block;
-  transform-origin: 50% 50%;
-  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.12));
 }
 
-.dial-static-core {
+/* 6 Orbital Clickable Marker Buttons attached to the rotating ring */
+.orbital-node-btn {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: transform 0.2s ease;
+}
+
+.orbital-node-btn .node-pip {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  border: 1px solid var(--border-strong);
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.orbital-node-btn:hover .node-pip,
+.orbital-node-btn:focus-visible .node-pip {
+  transform: scale(1.6);
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.orbital-node-btn.active .node-pip {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-color: var(--accent-text);
+  box-shadow: 0 0 10px var(--accent);
+  transform: scale(1.4);
+}
+
+/* Static Center Hub Button (Unrotating) */
+.dial-static-core-btn {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 60px;
-  height: 60px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  pointer-events: none;
-  text-align: center;
+  cursor: pointer;
+  padding: 0;
+  color: var(--text-main);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  transition: all 0.25s ease;
+  z-index: 5;
 }
 
-.dial-north-arrow {
-  margin-bottom: -2px;
+.dial-static-core-btn:hover,
+.dial-static-core-btn:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 16px var(--accent-soft);
+  transform: translate(-50%, -50%) scale(1.05);
 }
 
-.dial-active-text {
+.dial-indicator-arrow {
+  margin-bottom: -1px;
+  transition: transform 0.3s ease;
+}
+
+.dial-static-core-btn:hover .dial-indicator-arrow {
+  transform: translateY(-2px);
+}
+
+.dial-core-label {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.64rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--text-main);
   line-height: 1;
 }
 
-.dial-index-sub {
+.dial-core-num {
   font-family: var(--font-mono);
   font-size: 0.52rem;
-  color: var(--text-muted);
+  font-weight: 600;
+  color: var(--accent);
   margin-top: 2px;
 }
 
-/* Hover Quick Hop Menu around the dial */
+/* Quick-Hop Section Selector Drawer / Popover */
 .dial-hop-menu {
   position: absolute;
-  inset: -20px;
-  pointer-events: none;
+  bottom: calc(100% + 14px);
+  right: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
   opacity: 0;
-  transform: scale(0.9);
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+  transform: translateY(10px) scale(0.95);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  min-width: 145px;
+  z-index: 900;
 }
 
-.rotating-dial-widget:hover .dial-hop-menu {
+.dial-hop-menu.visible {
   opacity: 1;
   pointer-events: auto;
-  transform: scale(1);
+  transform: translateY(0) scale(1);
 }
 
-.dial-hop-node {
-  position: absolute;
-  padding: 3px 8px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+.dial-hop-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: transparent;
+  border: none;
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.68rem;
   font-weight: 600;
   color: var(--text-main);
   cursor: pointer;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-  transition: all 0.2s ease;
-  white-space: nowrap;
+  text-align: left;
+  transition: all 0.18s ease;
+  width: 100%;
 }
 
-.dial-hop-node:hover,
-.dial-hop-node.active {
+.dial-hop-item:hover,
+.dial-hop-item:focus-visible {
+  background: var(--accent-soft);
+  color: var(--text-main);
+}
+
+.dial-hop-item.active {
   background: var(--accent);
   color: var(--accent-text);
-  border-color: var(--accent);
-  transform: scale(1.08);
+  font-weight: 700;
 }
 
-.dial-hop-node .node-num {
-  opacity: 0.6;
-  margin-right: 4px;
+.dial-hop-item .hop-num {
+  font-size: 0.6rem;
+  opacity: 0.65;
 }
 
-/* Pin 6 hops nicely around dial */
-.dial-hop-node:nth-child(1) { top: -8px; left: 50%; transform: translateX(-50%); }
-.dial-hop-node:nth-child(2) { top: 18px; right: -30px; }
-.dial-hop-node:nth-child(3) { bottom: 18px; right: -30px; }
-.dial-hop-node:nth-child(4) { bottom: -12px; left: 50%; transform: translateX(-50%); }
-.dial-hop-node:nth-child(5) { bottom: 18px; left: -32px; }
-.dial-hop-node:nth-child(6) { top: 18px; left: -38px; }
+.dial-hop-item .hop-label {
+  flex: 1;
+}
+
+.dial-hop-item .hop-indicator {
+  font-size: 0.55rem;
+}
 
 /* ─── 3. REPAIRED TERMINAL CARD ENHANCEMENTS ─── */
 .terminal-top-bar {
@@ -3657,20 +3745,36 @@ body {
 /* ─── 6. MOBILE & ACCESSIBILITY OPTIMIZATIONS ─── */
 @media (max-width: 768px) {
   .rotating-dial-widget {
-    right: 14px;
-    bottom: 16px;
-    width: 86px;
-    height: 86px;
+    right: 12px;
+    bottom: 14px;
+    width: 82px;
+    height: 82px;
   }
   .dial-hop-menu {
     display: none !important;
   }
-  .dial-static-core {
-    width: 42px;
-    height: 42px;
+  .orbital-node-btn {
+    width: 12px;
+    height: 12px;
   }
-  .dial-active-text {
-    font-size: 0.5rem;
+  .orbital-node-btn .node-pip {
+    width: 4px;
+    height: 4px;
+  }
+  .dial-static-core-btn {
+    width: 40px;
+    height: 40px;
+    border-width: 1px;
+  }
+  .dial-core-label {
+    font-size: 0.46rem;
+  }
+  .dial-core-num {
+    display: none;
+  }
+  .dial-indicator-arrow svg {
+    width: 10px;
+    height: 10px;
   }
 }
 

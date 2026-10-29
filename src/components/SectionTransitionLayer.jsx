@@ -15,3 +15,4 @@ export default function SectionTransitionLayer({ active, theme, direction = 'dow
     </div>
   );
 }
+
