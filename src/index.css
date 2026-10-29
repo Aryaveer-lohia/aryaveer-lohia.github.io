@@ -3115,7 +3115,16 @@ body {
     gap: 14px;
   }
   .hero-terminal-wrapper {
-    display: none;
+    display: block;
+    margin-top: 8px;
+  }
+  .terminal-card {
+    border-radius: 14px;
+  }
+  .terminal-content {
+    max-height: 160px;
+    padding: 12px 14px;
+    font-size: 0.68rem;
   }
   .completion-projects-row {
     margin-top: 8px;
@@ -3173,7 +3182,41 @@ body {
     max-width: 100%;
   }
   .hero-col-right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 10px;
+  }
+  .hero-col-right .availability-badge,
+  .hero-col-right .invitation-text,
+  .hero-col-right .hand-drawn-arrow,
+  .hero-col-right .completed-projects-row,
+  .hero-col-right .stamp-badge-container {
     display: none;
+  }
+  .hero-terminal-wrapper {
+    display: block;
+    width: 100%;
+  }
+  .terminal-card {
+    border-radius: 12px;
+  }
+  .terminal-content {
+    min-height: 120px;
+    max-height: 160px;
+    padding: 10px 12px;
+    font-size: 0.65rem;
+  }
+  .terminal-real-input {
+    font-size: 0.65rem;
+  }
+  .terminal-quick-bar {
+    padding: 5px 10px;
+    gap: 4px;
+  }
+  .terminal-quick-bar button {
+    font-size: 0.58rem;
+    padding: 2px 5px;
   }
   .strip-grid {
     grid-template-columns: 1fr;
