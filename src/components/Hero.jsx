@@ -75,15 +75,17 @@ export default function Hero({ onSelectProject }) {
           >
             <LinkedinIcon size={16} />
           </a>
-          <a
-            href={personalInfo.socials.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="sidebar-social-link"
-            aria-label="Instagram Profile"
-          >
-            <InstagramIcon size={16} />
-          </a>
+          {personalInfo.socials.instagram && (
+            <a
+              href={personalInfo.socials.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="sidebar-social-link"
+              aria-label="Instagram Profile"
+            >
+              <InstagramIcon size={16} />
+            </a>
+          )}
           <a
             href={`mailto:${personalInfo.socials.email}`}
             className="sidebar-social-link"

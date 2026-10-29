@@ -1,122 +1,225 @@
+/**
+ * ============================================================
+ * ARYAVEER LOHIA — PORTFOLIO DATA
+ * ============================================================
+ * Edit this file to update every section of the portfolio.
+ * See CONFIGURE.md at the project root for a full guide.
+ *
+ * Rules for editing:
+ * - Only add verified, truthful information.
+ * - Set a field to null if the information is unavailable.
+ * - Never invent URLs, metrics, or credentials.
+ * ============================================================
+ */
+
+// ─── PERSONAL INFORMATION ────────────────────────────────────────────────────
+
 export const personalInfo = {
   name: "Aryaveer Lohia",
   initials: "AL",
   role: "Full Stack Web Developer",
   specialization: "Cybersecurity & Web Experiences",
   tagline: "I DESIGN & CODE EXPERIENCES",
-  subTagline: "Full Stack Web Developer crafting immersive digital experiences with clean code and creative interactions.",
+  subTagline:
+    "Full Stack Web Developer crafting immersive digital experiences with clean code and creative interactions.",
   status: "AVAILABLE FOR FREELANCE",
   statusSub: "LET'S BUILD SOMETHING EPIC",
   location: "Dehradun / Gurugram, India",
+
+  // Update this when you have an accurate count.
   completedProjectsCount: "20+",
-  
+
   education: [
     {
       institution: "UPES Dehradun",
       degree: "B.Tech in Computer Science Engineering (Cybersecurity)",
-      period: "2025 — 2029",
-      description: "Focusing on core computer science foundations, algorithms, data structures, network security, and secure software development."
+      period: "2025 \u2013 2029",
+      description:
+        "Focusing on core computer science foundations, algorithms, data structures, network security, and secure software development practices.",
     },
     {
       institution: "Suncity School, Gurugram",
       degree: "Senior Secondary (Science & Physical Education)",
       period: "Class of 2025",
-      description: "Cultivated disciplined problem-solving, analytical thinking, and scientific approach to computing."
-    }
+      description:
+        "Cultivated disciplined problem-solving, analytical thinking, and a scientific approach to computing.",
+    },
   ],
 
   socials: {
+    // Replace null values below with your real URLs when available.
     github: "https://github.com/Aryaveer-lohia",
     linkedin: "https://www.linkedin.com/in/aryaveer-lohia-91b535310",
     email: "aryaveerlohia2006@gmail.com",
-    instagram: "https://instagram.com" // verified fallback handle
+    instagram: null, // Set to your Instagram URL, e.g. "https://instagram.com/yourusername"
   },
 
-  resumePath: "./assets/Aryaveer_Lohia_Resume.pdf"
+  // Path to your resume PDF inside the /public folder.
+  resumePath: "./assets/Aryaveer_Lohia_Resume.pdf",
 };
+
+// ─── PROJECTS ────────────────────────────────────────────────────────────────
+//
+// cardVisualType — controls the SVG illustration on the card.
+//   Options: "healing" | "gauamrit" | "typing" | "deepfake"
+//
+// image — relative path from /public (e.g. "./assets/healing.png"), or null.
+//   Screenshots appear as the card background behind the SVG art overlay.
+//
+// liveUrl — a verified live URL, or null.
+// githubUrl — a public GitHub repo URL, or null for private/unavailable.
 
 export const projectsData = [
   {
     id: "healing-handz",
     title: "HEALING HANDZ",
-    subtitle: "Physical Therapy Clinic & UI-Editing Portal",
-    category: "Client / Web Platform",
+    subtitle: "Physical Therapy Clinic Website & Admin Portal",
+    category: "Client \u00b7 Web Platform",
     tag: "LIVE PRODUCTION",
     image: "./assets/healing.png",
     cardVisualType: "healing",
+
     liveUrl: "https://healinghandz.com",
-    githubUrl: null, // private client repository
-    description: "A production healthcare web platform built for a physical therapy clinic. Features responsive patient service discovery, appointment inquiry workflows, and a custom administrative content editing portal enabling staff to update testimonials, therapy cards, and media without engineering intervention.",
+    githubUrl: null, // Private client repository
+
+    description:
+      "A production healthcare web platform built for Healing Handz, a physical therapy clinic. The site enables patients to discover therapy services, submit appointment inquiries, and read client testimonials. A custom administrative content-editing portal lets non-technical clinic staff update service cards, testimonials, and media without engineering intervention.",
+
+    myContribution:
+      "Sole developer and UI designer. Designed the visual identity, built the responsive frontend from scratch, engineered the PHP-backed admin portal with authentication, and deployed the platform to production.",
+
     highlights: [
-      "Custom administrative portal with authentication for non-technical staff to update clinic content in real time",
-      "Interactive therapy showcase covering orthopedic, sports rehab, and geriatric physical therapy modalities",
-      "Dynamic booking inquiry flow with client-side form validation and multi-channel notifications",
-      "Zero-dependency lightweight vanilla web architecture guaranteeing sub-second load times"
+      "Custom admin portal with authentication — staff update therapies, testimonials, and team bios in real time without touching code",
+      "Appointment inquiry system with client-side validation and email notification routing",
+      "Service showcase covering orthopedic, sports rehabilitation, geriatric, and paediatric physical therapy",
+      "Lightweight vanilla stack (no heavy framework) delivering fast page loads",
+      "Fully responsive layout tested across mobile, tablet, and desktop viewports",
     ],
-    techStack: ["HTML5", "CSS3 / SCSS", "JavaScript", "PHP Backend", "JSON Storage", "Responsive Design"],
-    role: "Lead Full Stack Developer & UI Designer"
+
+    techStack: ["HTML5", "CSS3 / SCSS", "JavaScript (Vanilla)", "PHP", "JSON File Storage", "Responsive Design"],
+
+    role: "Lead Developer & UI Designer",
+
+    context: {
+      type: "Client Project",
+      status: "Live in Production",
+      year: "2024 \u2013 Present",
+    },
   },
   {
     id: "gau-amrit-farms",
     title: "GAU AMRIT FARMS",
-    subtitle: "Organic Dairy Startup & Subscription Platform",
-    category: "Startup / E-Commerce",
-    tag: "CLIENT SYSTEM",
+    subtitle: "Organic Dairy Startup Website & Subscription Platform",
+    category: "Client \u00b7 Startup",
+    tag: "IN DEVELOPMENT",
     image: "./assets/gauamrit.jpg",
     cardVisualType: "gauamrit",
-    liveUrl: null, // Development & staging phase
+
+    liveUrl: null, // Not publicly deployed — no verified URL yet
     githubUrl: null,
-    description: "An end-to-end digital commerce and subscription platform for an organic A2 dairy and farm-fresh startup. Designed an earthy, editorial aesthetic with daily milk delivery scheduling, product rate-cards, cart state management, and an administrative order management dashboard.",
+
+    description:
+      "An end-to-end digital platform for Gau Amrit Farms, an organic A2 dairy and farm-fresh startup. The site presents the farm's product range \u2014 A2 milk, bilona ghee, paneer, and cold-pressed organic items \u2014 alongside a daily and weekly delivery subscription planner. An administrative dashboard handles inventory visibility and order management for the farm team.",
+
+    myContribution:
+      "Full stack developer and visual designer. Responsible for the editorial brand identity, product catalog architecture, subscription planner UI, and the administrative dashboard backend.",
+
     highlights: [
-      "Modular product catalog showcasing farm-fresh A2 milk, bilona ghee, paneer, and organic cold-pressed items",
-      "Daily & weekly recurring subscription planner for fresh morning deliveries",
-      "Integrated administrative dashboard for inventory, delivery routes, and customer orders",
-      "Bespoke visual identity combining typographic elegance with rustic Indian farm aesthetics"
+      "Editorial product catalog with earthy visual identity reflecting the farm's artisanal, organic brand",
+      "Daily and weekly recurring subscription planner for fresh morning deliveries",
+      "Administrative dashboard for inventory, delivery-route management, and customer order tracking",
+      "Cart state with persistent session storage for uninterrupted browsing",
+      "Typography-led design combining Indian heritage aesthetics with modern editorial structure",
     ],
-    techStack: ["JavaScript", "HTML5", "Modern CSS", "Node.js / Express", "JSON DB", "REST APIs"],
-    role: "Full Stack Web Developer & Brand Designer"
+
+    techStack: ["HTML5", "Modern CSS", "JavaScript (ES6+)", "Node.js / Express", "JSON Storage", "REST-style APIs"],
+
+    role: "Full Stack Developer & Brand Designer",
+
+    context: {
+      type: "Client Project",
+      status: "Under Active Development",
+      year: "2024 \u2013 Present",
+    },
   },
   {
     id: "typing-speed-race",
     title: "TYPING SPEED RACE",
-    subtitle: "Competitive Keystroke Engine & Metrics Suite",
-    category: "Interactive / Web App",
+    subtitle: "Real-Time Competitive Typing Benchmark & Metrics Engine",
+    category: "College \u00b7 Web App",
     tag: "COLLEGE PROJECT",
     image: null,
     cardVisualType: "typing",
+
     liveUrl: null,
     githubUrl: "https://github.com/Aryaveer-lohia",
-    description: "An interactive, gamified typing benchmark application built to test and train typing proficiency. Implements real-time WPM (Words Per Minute), raw CPM, accuracy percentages, error backtracing, dynamic difficulty passages, and performance charts.",
+
+    description:
+      "A gamified browser-based typing benchmark built as a college project. Implements real-time WPM and CPM calculation, accuracy tracking with error backtracing, and dynamic difficulty passages. The interface draws on a futuristic HUD aesthetic inspired by cyberpunk telemetry dashboards.",
+
+    myContribution:
+      "Sole developer. Designed and implemented the keystroke tracking engine, accuracy calculation logic, passage rendering, and the visual HUD interface entirely in vanilla JavaScript.",
+
     highlights: [
-      "High-precision real-time keystroke tracking with millisecond timestamp delta calculations",
-      "Live error highlighting, character backspace penalty mechanics, and net vs. gross WPM calculations",
-      "Dark futuristic HUD aesthetic inspired by cyberpunk telemetry interfaces",
-      "Local score persistence and personal best analytics stored via browser Web Storage"
+      "High-precision keystroke tracking with millisecond-accurate timestamp deltas for WPM and CPM computation",
+      "Live character-level error highlighting with backspace penalty mechanics and net vs. gross WPM",
+      "Dynamic passage library with varying difficulty levels to train typing speed progressively",
+      "Personal best score persistence and session analytics via browser localStorage",
+      "Futuristic cyberpunk HUD aesthetic with custom CSS animations and zero dependencies",
     ],
-    techStack: ["JavaScript (ES6+)", "HTML5 Canvas", "CSS Animations", "Web Audio API", "LocalStorage"],
-    role: "Creator & Frontend Developer"
+
+    techStack: ["JavaScript (ES6+)", "HTML5", "CSS3 Animations", "Web Audio API", "localStorage API"],
+
+    role: "Creator & Frontend Developer",
+
+    context: {
+      type: "College Project",
+      status: "Completed",
+      year: "2025",
+    },
   },
   {
     id: "deepfake-detector",
     title: "DEEPFAKE DETECTOR",
-    subtitle: "Biometric Artifact & Media Forensics System",
-    category: "Cybersecurity / AI",
-    tag: "COLLEGE RESEARCH",
+    subtitle: "Biometric Artifact & Synthetic Media Forensics System",
+    category: "College \u00b7 Cybersecurity",
+    tag: "COLLEGE PROJECT",
     image: null,
     cardVisualType: "deepfake",
+
     liveUrl: null,
     githubUrl: "https://github.com/Aryaveer-lohia",
-    description: "An academic cybersecurity and computer vision exploration aimed at identifying synthetic media and face manipulation. Examines spatial inconsistencies, unnatural blink frequency, boundary warping, and frequency spectrum anomalies in video frames.",
+
+    description:
+      "An academic cybersecurity and computer vision project aimed at identifying AI-generated synthetic media and facial manipulation. The system examines spatial inconsistencies, boundary warping artifacts, and frequency spectrum anomalies in video frames to flag potential deepfakes \u2014 an intersection of Aryaveer's cybersecurity specialization and practical Python development.",
+
+    myContribution:
+      "Researcher and developer. Designed the frame-analysis pipeline, implemented facial landmark inspection using OpenCV, and created the interactive confidence-score dashboard prototype.",
+
     highlights: [
-      "Exploratory pipeline analyzing facial landmark alignment and boundary consistency across frames",
-      "Frame-by-frame artifact inspection highlighting anomalous compression or blending artifacts",
-      "Cybersecurity threat modeling for synthetic identity fraud and impersonation risks",
-      "Interactive dashboard prototype visualizing confidence scores and detection heatmaps"
+      "Frame-by-frame facial landmark alignment and boundary consistency inspection across video sequences",
+      "Detection of anomalous blending artifacts, unnatural blink frequency, and spatial frequency irregularities",
+      "Cybersecurity threat modelling covering synthetic identity fraud and AI-assisted impersonation risks",
+      "Prototype dashboard visualising per-frame confidence scores and detection heatmaps",
+      "Academic research into media forensics as part of the Cybersecurity specialization at UPES",
     ],
-    techStack: ["Python", "OpenCV", "NumPy", "Media Forensics", "Cybersecurity Threat Modeling"],
-    role: "Cybersecurity Researcher & Developer"
-  }
+
+    techStack: ["Python 3", "OpenCV", "NumPy", "Media Forensics Analysis", "Cybersecurity Threat Modelling"],
+
+    role: "Researcher & Developer",
+
+    context: {
+      type: "College Project",
+      status: "Academic Research",
+      year: "2025 \u2013 2026",
+    },
+  },
 ];
+
+// ─── SKILLS ──────────────────────────────────────────────────────────────────
+//
+// level options: "Advanced" | "Proficient" | "Intermediate" | "Learning"
+// Only list skills actively used in real projects, coursework, or repos.
 
 export const skillsData = {
   categories: [
@@ -127,11 +230,11 @@ export const skillsData = {
       skills: [
         { name: "HTML5 & Semantic Markup", level: "Advanced" },
         { name: "Modern CSS3 / SCSS / Flexbox / Grid", level: "Advanced" },
-        { name: "JavaScript (ES6+ & DOM)", level: "Advanced" },
-        { name: "React & Vite Ecosystem", level: "Proficient" },
+        { name: "JavaScript (ES6+ & DOM APIs)", level: "Advanced" },
         { name: "Responsive & Mobile-First Design", level: "Advanced" },
-        { name: "Three.js & 3D Web Graphics", level: "Intermediate" }
-      ]
+        { name: "React & Vite Ecosystem", level: "Proficient" },
+        { name: "Three.js & 3D Web Graphics", level: "Intermediate" },
+      ],
     },
     {
       id: "programming",
@@ -141,9 +244,9 @@ export const skillsData = {
         { name: "Python", level: "Proficient" },
         { name: "C Language", level: "Proficient" },
         { name: "Data Structures & Algorithms", level: "Intermediate" },
+        { name: "Object-Oriented Programming", level: "Proficient" },
         { name: "Algorithmic Problem Solving", level: "Proficient" },
-        { name: "Object-Oriented Programming", level: "Proficient" }
-      ]
+      ],
     },
     {
       id: "cybersecurity",
@@ -154,8 +257,9 @@ export const skillsData = {
         { name: "Network Security Fundamentals", level: "Intermediate" },
         { name: "Web Security & Authentication Basics", level: "Intermediate" },
         { name: "Cybersecurity Threat Analysis", level: "Intermediate" },
-        { name: "Secure Coding Practices", level: "Intermediate" }
-      ]
+        { name: "Secure Coding Practices", level: "Intermediate" },
+        { name: "Media Forensics (Academic)", level: "Intermediate" },
+      ],
     },
     {
       id: "tools",
@@ -164,40 +268,51 @@ export const skillsData = {
       skills: [
         { name: "Git & GitHub Version Control", level: "Advanced" },
         { name: "VS Code", level: "Advanced" },
-        { name: "Google Colab", level: "Proficient" },
         { name: "Vercel & Netlify Deployment", level: "Proficient" },
-        { name: "Browser DevTools & Performance Profiling", level: "Proficient" }
-      ]
-    }
-  ]
+        { name: "Browser DevTools & Performance Profiling", level: "Proficient" },
+        { name: "Google Colab (Python / ML)", level: "Proficient" },
+        { name: "Figma / UI Design Tools", level: "Intermediate" },
+      ],
+    },
+  ],
 };
+
+// ─── EXPERIENCE ───────────────────────────────────────────────────────────────
 
 export const experienceData = [
   {
     role: "Full Stack Web Development Intern",
     company: "Future Interns",
-    period: "Current",
-    type: "Internship / Trainee",
-    description: "Engaging in hands-on full stack development modules, architecting responsive frontend interfaces, collaborating on real-world engineering assignments, and refining production-grade web coding practices.",
-    badges: ["Full Stack", "Web Development", "Internship"]
+    period: "2026 \u2013 Present",
+    type: "Internship",
+    description:
+      "Selected for a structured full stack web development internship, engaging in hands-on frontend and backend modules, architecting responsive interfaces, and collaborating on real-world engineering assignments aligned with industry practices.",
+    badges: ["Full Stack", "Web Development", "Internship"],
   },
   {
     role: "Freelance Web Developer",
-    company: "Healing Handz & Gau Amrit Farms",
-    period: "2024 — Present",
-    type: "Freelance Client Work",
-    description: "Delivering end-to-end bespoke web solutions for physical clinic services and organic agriculture startups. Responsible for layout architecture, dynamic admin portals, responsive optimization, and production deployment.",
-    badges: ["Client Solutions", "CMS Architecture", "UI/UX Design"]
+    company: "Healing Handz \u00b7 Gau Amrit Farms",
+    period: "2024 \u2013 Present",
+    type: "Freelance",
+    description:
+      "Delivering end-to-end bespoke web solutions for independent clients across healthcare and organic agriculture sectors. Responsible for visual design, frontend architecture, PHP-backed admin portals, and production deployment.",
+    badges: ["Client Delivery", "UI/UX Design", "CMS Portals", "PHP"],
   },
   {
     role: "Computer Science & Cybersecurity Scholar",
     company: "UPES Dehradun",
-    period: "2025 — Present",
-    type: "Academic Specialization",
-    description: "Undertaking rigorous coursework in computer science engineering with a focused specialization in Cybersecurity, exploring secure networks, operating systems, algorithms, and practical software engineering.",
-    badges: ["Cybersecurity", "DSA", "Systems"]
-  }
+    period: "2025 \u2013 Present",
+    type: "Academic",
+    description:
+      "Pursuing B.Tech Computer Science Engineering with a focused specialization in Cybersecurity. Coursework spans data structures, operating systems, computer networks, cryptography, and secure software engineering.",
+    badges: ["Cybersecurity", "DSA", "Systems", "Networks"],
+  },
 ];
+
+// ─── CERTIFICATIONS & MILESTONES ─────────────────────────────────────────────
+//
+// Add a new object to `milestones` for each verified certificate or credential.
+// status: "Active" | "Completed" | "Upcoming"
 
 export const certificationsData = {
   milestones: [
@@ -206,62 +321,84 @@ export const certificationsData = {
       issuer: "Future Interns",
       date: "In Progress (2026)",
       status: "Active",
-      description: "Comprehensive curriculum spanning modern frontend components, backend REST services, and deployment workflows."
+      description:
+        "Structured curriculum covering modern frontend components, RESTful backend services, database integration, and production deployment workflows.",
     },
     {
       title: "B.Tech Computer Science Engineering (Cybersecurity)",
       issuer: "UPES Dehradun",
       date: "Expected 2029",
       status: "Active",
-      description: "Undergraduate curriculum covering DSA, computer systems, cryptology, and network defense."
-    }
+      description:
+        "Undergraduate programme covering algorithms, computer systems, cryptography, network defence, and secure software development.",
+    },
+    // Add future verified credentials here, for example:
+    // {
+    //   title: "CompTIA Security+",
+    //   issuer: "CompTIA",
+    //   date: "2027",
+    //   status: "Upcoming",
+    //   description: "Industry-standard entry-level cybersecurity certification."
+    // },
   ],
-  verifiedNote: "Only officially verified academic and training achievements are listed here. New certifications will be populated upon official verification."
+  verifiedNote:
+    "Only officially verified academic enrolments and completed training programmes are listed. New credentials will be added upon official issuance.",
 };
+
+// ─── TERMINAL COMMANDS ───────────────────────────────────────────────────────
+// Responses for the interactive terminal card in the hero section.
 
 export const terminalCommands = {
   help: [
     "Available commands:",
-    "  about     - Learn more about Aryaveer Lohia",
-    "  skills    - List verified technical proficiencies",
-    "  projects  - Preview key featured projects",
-    "  exp       - View current internship & freelance work",
-    "  contact   - Get verified contact channels",
-    "  theme     - Switch theme: theme a | theme b | theme c",
-    "  clear     - Clear the terminal screen"
+    "  whoami    \u2014 Identify Aryaveer",
+    "  about     \u2014 Short profile biography",
+    "  skills    \u2014 Verified technical proficiencies",
+    "  projects  \u2014 Featured project index",
+    "  exp       \u2014 Experience & internship details",
+    "  contact   \u2014 Verified contact channels",
+    "  theme a   \u2014 Switch to Pista & Oat (warm beige)",
+    "  theme b   \u2014 Switch to Cocoa & Charcoal (dark)",
+    "  theme c   \u2014 Switch to Ink & Stone (architectural)",
+    "  clear     \u2014 Clear terminal",
   ],
   whoami: [
-    "Full Stack Developer",
-    "Cybersecurity Enthusiast",
-    "Problem Solver",
-    "Lifelong Learner"
+    "Full Stack Web Developer",
+    "Cybersecurity Enthusiast (UPES Dehradun)",
+    "Freelance Builder \u2014 Healing Handz \u00b7 Gau Amrit Farms",
+    "Future Interns \u2014 Web Dev Intern",
+    "Problem Solver \u00b7 Lifelong Learner",
   ],
   about: [
-    "Aryaveer Lohia is a B.Tech Computer Science student specializing",
-    "in Cybersecurity at UPES Dehradun. He builds production websites,",
-    "interactive 3D web experiences, and explores secure computing."
+    "Aryaveer Lohia \u2014 B.Tech CSE (Cybersecurity), UPES Dehradun.",
+    "Builds production client websites, interactive 3D web",
+    "experiences, and explores secure computing research.",
+    "Based in Dehradun & Gurugram, India.",
   ],
   skills: [
-    "Languages: Python, C, JavaScript, HTML5, CSS3/SCSS",
-    "Frontend: React, Vite, Three.js, Responsive UI",
-    "Cybersecurity: Network Security, Linux Ubuntu, Secure Coding",
-    "Tools: Git, GitHub, VS Code, Google Colab, Vercel"
+    "  Frontend   : HTML5, CSS3/SCSS, JavaScript, React, Three.js",
+    "  Languages  : Python, C",
+    "  Security   : Network Sec, Linux, Threat Analysis, OpenCV",
+    "  Tools      : Git, GitHub, VS Code, Vercel, Colab",
   ],
   projects: [
-    "1. Healing Handz (Live: healinghandz.com) - Physical therapy clinic & admin portal",
-    "2. Gau Amrit Farms - Organic dairy startup & subscription platform",
-    "3. Typing Speed Race - Real-time competitive typing benchmark",
-    "4. Deepfake Detector - AI & biometric artifact detection research"
+    "01. Healing Handz     \u2192 healinghandz.com (LIVE)",
+    "    Physical therapy clinic site + admin portal",
+    "02. Gau Amrit Farms   \u2192 Under development",
+    "    Organic A2 dairy & subscription platform",
+    "03. Typing Speed Race \u2192 College project",
+    "    Real-time WPM benchmark engine",
+    "04. Deepfake Detector \u2192 Academic research",
+    "    Biometric forensics & synthetic media detection",
   ],
   exp: [
-    "• Future Interns — Full Stack Web Development Intern (Current)",
-    "• Freelance Developer — Healing Handz, Gau Amrit Farms",
-    "• UPES Dehradun — B.Tech CSE (Cybersecurity)"
+    "\u25ba Future Interns \u2014 Full Stack Web Dev Intern (Current)",
+    "\u25ba Freelance \u2014 Healing Handz, Gau Amrit Farms (2024\u2013)",
+    "\u25ba UPES Dehradun \u2014 B.Tech CSE Cybersecurity (2025\u2013)",
   ],
   contact: [
-    "• Email: aryaveerlohia2006@gmail.com",
-    "• LinkedIn: linkedin.com/in/aryaveer-lohia-91b535310",
-    "• GitHub: github.com/Aryaveer-lohia"
-  ]
+    "  Email    : aryaveerlohia2006@gmail.com",
+    "  LinkedIn : linkedin.com/in/aryaveer-lohia-91b535310",
+    "  GitHub   : github.com/Aryaveer-lohia",
+  ],
 };
-
