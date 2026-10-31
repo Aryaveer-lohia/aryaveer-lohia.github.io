@@ -6,10 +6,14 @@ import { personalInfo } from '../data/portfolioData';
 import { GithubIcon, LinkedinIcon, InstagramIcon } from './SocialIcons';
 import { Mail, ArrowUpRight, Sparkles } from 'lucide-react';
 
-export default function Hero({ onSelectProject, portalProgress = 0 }) {
+export default function Hero({ onSelectProject, portalProgress = 0, onNavigate }) {
   const scrollTo = (id) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    if (onNavigate) {
+      onNavigate(id);
+    } else {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   // Dimensional transformation styles linked to portalProgress
@@ -272,7 +276,7 @@ export default function Hero({ onSelectProject, portalProgress = 0 }) {
       </div>
 
       {/* Featured Projects Strip: Fully preserved in DOM flow, never hidden or sinking */}
-      <FeaturedStrip onSelectProject={onSelectProject} />
+      <FeaturedStrip onSelectProject={onSelectProject} onNavigate={onNavigate} />
     </section>
   );
 }

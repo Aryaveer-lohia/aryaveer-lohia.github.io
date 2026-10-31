@@ -87,9 +87,8 @@ export default function RotatingDialNav({ onNavigate }) {
     setRotationDeg(targetRot);
     prevAngleRef.current = targetRot;
 
-    // Lock scroll synchronization briefly while smooth scrolling executes
-    isNavigatingRef.current = true;
-    if (navigationTimeoutRef.current) clearTimeout(navigationTimeoutRef.current);
+    // Allow continuous scroll synchronization during gliding motion
+    syncWithScroll();
 
     if (onNavigate) {
       onNavigate(targetId);
@@ -97,11 +96,6 @@ export default function RotatingDialNav({ onNavigate }) {
       const el = document.getElementById(targetId);
       if (el) el.scrollIntoView({ behavior: 'smooth' });
     }
-
-    navigationTimeoutRef.current = setTimeout(() => {
-      isNavigatingRef.current = false;
-      syncWithScroll();
-    }, 750);
   };
 
   // Keyboard navigation support: Left/Up for previous section, Right/Down for next section

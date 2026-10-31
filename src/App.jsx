@@ -75,28 +75,55 @@ function MainPortfolio() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Section navigation coordinator
+  // Section navigation coordinator with cinematic gliding scroll
   const handleNavigateSection = (targetId) => {
-    const el = document.getElementById(targetId);
-    if (!el) return;
+    const el = targetId === 'home' ? (document.getElementById('home') || document.body) : document.getElementById(targetId);
+    if (!el && targetId !== 'home') return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      if (targetId === 'home') {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      } else if (el) {
+        el.scrollIntoView({ behavior: 'auto' });
+      }
+      return;
+    }
 
     const currentScroll = window.scrollY;
-    const targetScroll = el.offsetTop;
-    setTransitionDir(targetScroll > currentScroll ? 'down' : 'up');
+    const targetScroll = targetId === 'home' ? 0 : Math.max(0, el.offsetTop - 72);
+    const distance = Math.abs(targetScroll - currentScroll);
 
-    setIsTransitioning(true);
+    // If already at or very close to section, do nothing
+    if (distance < 12) return;
 
-    setTimeout(() => {
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(el, { duration: 1.2, offset: 0 });
-      } else {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
-    }, 120);
+    // Cinematic adaptive duration based on travel distance
+    // nearby: 0.9s - 1.1s, mid-range: 1.2s - 1.5s, full page span: up to 1.8s
+    let duration = 0.9;
+    if (distance > 2400) {
+      duration = 1.75;
+    } else if (distance > 1200) {
+      duration = 1.45;
+    } else if (distance > 500) {
+      duration = 1.15;
+    }
 
-    setTimeout(() => {
-      setIsTransitioning(false);
-    }, 600);
+    // Smooth power-based ease-in-out curve for cinematic gliding
+    const glideEasing = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(targetId === 'home' ? 0 : targetScroll, {
+        duration,
+        easing: glideEasing,
+        immediate: false,
+        lock: false // Allow user gestures to immediately interrupt navigation
+      });
+    } else {
+      window.scrollTo({
+        top: targetScroll,
+        behavior: 'smooth'
+      });
+    }
   };
 
   // Intersection observer to trigger staggered entrance animations per section
@@ -140,7 +167,7 @@ function MainPortfolio() {
         <div className="portfolio-inner-canvas">
           <Navbar onNavigate={handleNavigateSection} />
           <main id="main-content" role="main">
-            <Hero onSelectProject={setSelectedProject} portalProgress={portalProgress} />
+            <Hero onSelectProject={setSelectedProject} portalProgress={portalProgress} onNavigate={handleNavigateSection} />
             <About onOpenResume={() => setIsResumeOpen(true)} />
             <Skills />
             <Projects onSelectProject={setSelectedProject} />
@@ -148,7 +175,7 @@ function MainPortfolio() {
             <Certifications />
             <Contact />
           </main>
-          <Footer />
+          <Footer onNavigate={handleNavigateSection} />
         </div>
       </div>
 

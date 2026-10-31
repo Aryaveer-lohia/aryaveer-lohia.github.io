@@ -3,7 +3,7 @@ import { personalInfo } from '../data/portfolioData';
 import { GithubIcon, LinkedinIcon, InstagramIcon } from './SocialIcons';
 import { ArrowUp, Mail } from 'lucide-react';
 
-export default function Footer() {
+export default function Footer({ onNavigate }) {
   const [time, setTime] = useState('');
 
   useEffect(() => {
@@ -19,7 +19,11 @@ export default function Footer() {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (onNavigate) {
+      onNavigate('home');
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   return (

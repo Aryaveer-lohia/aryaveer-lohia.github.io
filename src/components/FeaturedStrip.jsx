@@ -3,11 +3,15 @@ import { projectsData } from '../data/portfolioData';
 import ProjectCardVisual from './ProjectCardVisual';
 import { ArrowUpRight } from 'lucide-react';
 
-export default function FeaturedStrip({ onSelectProject }) {
+export default function FeaturedStrip({ onSelectProject, onNavigate }) {
   const scrollToProjects = () => {
-    const el = document.getElementById('projects');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+    if (onNavigate) {
+      onNavigate('projects');
+    } else {
+      const el = document.getElementById('projects');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
     }
   };
 
