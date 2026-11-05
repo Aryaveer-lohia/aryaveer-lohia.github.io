@@ -97,7 +97,7 @@ export default function About({ onOpenResume }) {
           <div className="about-stats-grid">
             <div className="stat-card">
               <span className="stat-num">2nd Year</span>
-              <span className="stat-label">CSE student specialization in CSF</span>
+              <span className="stat-label">Second-year CSE student specializing in Cybersecurity and Forensics (CSF).</span>
             </div>
             <div className="stat-card">
               <span className="stat-num">20+</span>
