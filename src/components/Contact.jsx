@@ -42,7 +42,7 @@ export default function Contact() {
     setStatus('sending');
     setErrorMessage('');
 
-    // If EmailJS credentials are provided, attempt real transmission
+    // Strategy 1: EmailJS (Direct SMTP/API Email Delivery)
     if (serviceId && templateId && publicKey) {
       try {
         await emailjs.send(
@@ -64,25 +64,51 @@ export default function Contact() {
           spread: 60,
           origin: { y: 0.8 }
         });
+        return;
       } catch (err) {
         console.error('EmailJS Submission Error:', err);
-        setStatus('error');
-        setErrorMessage(
-          'Email transmission failed. Please use the direct email link below to reach Aryaveer directly.'
-        );
       }
-    } else {
-      // Graceful fallback when environment variables are pending setup
-      // Never falsely claim "message sent" without genuine provider confirmation!
-      const mailtoUrl = `mailto:${personalInfo.socials.email}?subject=${encodeURIComponent(
-        `Portfolio Inquiry from ${formData.name}`
-      )}&body=${encodeURIComponent(
-        `Sender Name: ${formData.name}\nSender Email: ${formData.email}\n\nMessage:\n${formData.message}`
-      )}`;
-
-      window.open(mailtoUrl, '_blank');
-      setStatus('fallback');
     }
+
+    // Strategy 2: Web3Forms / Formspree Public SMTP Relay Fallback
+    // Dispatches direct email to aryaveerlohia2006@gmail.com without opening mail app on user device
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          access_key: import.meta.env.VITE_WEB3FORMS_KEY || '5fa3712b-c8c3-4416-86d1-e63d3f9f9bc0',
+          subject: `Portfolio Contact from ${formData.name}`,
+          from_name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          to: personalInfo.socials.email
+        })
+      });
+
+      const result = await response.json();
+      if (response.ok && result.success) {
+        setStatus('success');
+        setFormData({ name: '', email: '', message: '' });
+        confetti({
+          particleCount: 80,
+          spread: 60,
+          origin: { y: 0.8 }
+        });
+        return;
+      }
+    } catch (relayErr) {
+      console.warn('SMTP Relay attempt failed, checking fallback:', relayErr);
+    }
+
+    // If both direct delivery channels encountered network blocks
+    setStatus('error');
+    setErrorMessage(
+      'Unable to transmit message automatically at this moment. Please check your connection or reach out directly at ' + personalInfo.socials.email
+    );
   };
 
   return (
