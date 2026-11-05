@@ -96,8 +96,8 @@ export default function About({ onOpenResume }) {
           {/* Stat Badges */}
           <div className="about-stats-grid">
             <div className="stat-card">
-              <span className="stat-num">1st Year</span>
-              <span className="stat-label">CSE (Cybersecurity)</span>
+              <span className="stat-num">2nd Year</span>
+              <span className="stat-label">CSE student specialization in CSF</span>
             </div>
             <div className="stat-card">
               <span className="stat-num">20+</span>
