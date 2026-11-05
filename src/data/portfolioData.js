@@ -110,12 +110,12 @@ export const projectsData = [
     id: "gau-amrit-farms",
     title: "GAU AMRIT FARMS",
     subtitle: "Organic Dairy Startup Website & Subscription Platform",
-    category: "Client \u00b7 Startup",
-    tag: "IN DEVELOPMENT",
+    category: "Client · Startup",
+    tag: "LIVE PRODUCTION",
     image: "./assets/gauamrit.jpg",
     cardVisualType: "gauamrit",
 
-    liveUrl: null, // Not publicly deployed — no verified URL yet
+    liveUrl: "https://gauamritfarms.com",
     githubUrl: null,
 
     description:
@@ -138,8 +138,8 @@ export const projectsData = [
 
     context: {
       type: "Client Project",
-      status: "Under Active Development",
-      year: "2024 \u2013 Present",
+      status: "Live in Production",
+      year: "2024 – Present",
     },
   },
   {
