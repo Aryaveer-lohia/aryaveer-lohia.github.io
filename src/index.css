@@ -5,26 +5,26 @@
 
 :root,
 [data-theme="pista-oat"] {
-  /* THEME 1: PISTA & OAT (Warm Oat, Deep Charcoal, Muted Pista Green) */
-  --bg: #E8E2D2;
-  --bg-canvas: #DDD7C6;
-  --bg-surface: #F0ECE1;
-  --bg-card: rgba(235, 230, 218, 0.78);
-  --border: rgba(35, 38, 30, 0.14);
-  --border-strong: rgba(35, 38, 30, 0.35);
-  --text-main: #181A14;
-  --text-muted: #5F6355;
-  --text-subtle: #8A8E80;
-  --accent: #8F9F76;
-  --accent-hover: #7D8C65;
-  --accent-soft: rgba(143, 159, 118, 0.22);
-  --accent-text: #181A14;
-  --headline-accent: #8F9F76;
-  --terminal-bg: #151712;
-  --terminal-header: #21241B;
-  --terminal-text: #E5E1D4;
-  --terminal-prompt: #9EB086;
-  --terminal-cursor: #FFFFFF;
+  /* THEME 1: BURGUNDY & GOLD (Ivory canvas, Deep Burgundy, Champagne Gold accents) */
+  --bg: #F5EFE6;
+  --bg-canvas: #EDE5D8;
+  --bg-surface: #FAF6F0;
+  --bg-card: rgba(245, 236, 224, 0.80);
+  --border: rgba(97, 28, 40, 0.14);
+  --border-strong: rgba(97, 28, 40, 0.32);
+  --text-main: #2A0E14;
+  --text-muted: #7A4A52;
+  --text-subtle: #A87A82;
+  --accent: #611C28;
+  --accent-hover: #4E1520;
+  --accent-soft: rgba(97, 28, 40, 0.14);
+  --accent-text: #F5EFE6;
+  --headline-accent: #D4BE98;
+  --terminal-bg: #1A0A0D;
+  --terminal-header: #2A1017;
+  --terminal-text: #F0E8DA;
+  --terminal-prompt: #D4BE98;
+  --terminal-cursor: #D4BE98;
 
   /* Typography */
   --font-display: 'Bebas Neue', sans-serif;

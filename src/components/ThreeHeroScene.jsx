@@ -483,10 +483,16 @@ function WindowPointerListener({ mouseRef }) {
 // Main Interactive Sculpture Group with Pointer Parallax & Subtle Floating
 function SculptureComposition({ themeSettings, reducedMotion, scrollProgress = 0, portalProgress = 0, mouseRef }) {
   const groupRef = useRef();
+  // Per-frame internal smooth scroll — avoids any remaining jerkiness from React state batching
+  const smoothScrollRef = useRef(0);
 
   useFrame((state) => {
     if (!groupRef.current) return;
     const t = state.clock.getElapsedTime();
+
+    // Lerp internally each frame toward the (already pre-smoothed) scrollProgress prop
+    smoothScrollRef.current += (scrollProgress - smoothScrollRef.current) * 0.06;
+    const sp = smoothScrollRef.current;
 
     if (!reducedMotion) {
       // Gentle floating oscillation
@@ -496,8 +502,8 @@ function SculptureComposition({ themeSettings, reducedMotion, scrollProgress = 0
       groupRef.current.position.x = THREE.MathUtils.lerp(groupRef.current.position.x, floatX, 0.05);
 
       // Smooth pointer parallax tilt using window coordinates
-      const targetRotY = mouseRef.current.x * 0.28 + Math.sin(t * 0.18) * 0.05 + scrollProgress * 1.2 + portalProgress * 0.6;
-      const targetRotX = -mouseRef.current.y * 0.22 - scrollProgress * 0.3 - portalProgress * 0.15;
+      const targetRotY = mouseRef.current.x * 0.28 + Math.sin(t * 0.18) * 0.05 + sp * 1.2 + portalProgress * 0.6;
+      const targetRotX = -mouseRef.current.y * 0.22 - sp * 0.3 - portalProgress * 0.15;
       groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetRotY, 0.05);
       groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetRotX, 0.05);
     }
@@ -521,6 +527,10 @@ export default function ThreeHeroScene({ portalProgress = 0 }) {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const mouseRef = useRef({ x: 0, y: 0 });
+  // Raw scroll target — updated instantly; smoothed value is lerped toward it on rAF
+  const scrollTargetRef = useRef(0);
+  const scrollCurrentRef = useRef(0);
+  const rafRef = useRef(null);
 
   useEffect(() => {
     // Check WebGL availability
@@ -538,18 +548,31 @@ export default function ThreeHeroScene({ portalProgress = 0 }) {
     const listener = (e) => setReducedMotion(e.matches);
     mq.addEventListener('change', listener);
 
-    // Scroll listener for subtle 3D sculpture orientation reaction
+    // Scroll listener — only records the raw target; smoothing is done in rAF loop
     const handleScroll = () => {
       const maxScroll = window.innerHeight * 1.5;
-      const current = Math.min(window.scrollY / maxScroll, 1.0);
-      setScrollProgress(current);
+      scrollTargetRef.current = Math.min(window.scrollY / maxScroll, 1.0);
     };
+
+    // rAF loop: lerp the current value toward the target for buttery smoothness
+    // regardless of whether the input is a mouse wheel or touchpad
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const tick = () => {
+      const diff = scrollTargetRef.current - scrollCurrentRef.current;
+      if (Math.abs(diff) > 0.0005) {
+        scrollCurrentRef.current = lerp(scrollCurrentRef.current, scrollTargetRef.current, 0.08);
+        setScrollProgress(scrollCurrentRef.current);
+      }
+      rafRef.current = requestAnimationFrame(tick);
+    };
+    rafRef.current = requestAnimationFrame(tick);
 
     window.addEventListener('scroll', handleScroll, { passive: true });
 
     return () => {
       mq.removeEventListener('change', listener);
       window.removeEventListener('scroll', handleScroll);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
   }, []);
 
