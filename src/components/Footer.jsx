@@ -44,7 +44,7 @@ export default function Footer({ onNavigate }) {
             </svg>
             <div className="footer-brand-title">
               <span>ARYAVEER LOHIA <sup>®</sup></span>
-              <p className="footer-brand-sub">Experimental 3D Developer &amp; Cybersecurity Scholar</p>
+              <p className="footer-brand-sub">{personalInfo.role}</p>
             </div>
           </div>
 

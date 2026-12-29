@@ -17,34 +17,33 @@
 export const personalInfo = {
   name: "Aryaveer Lohia",
   initials: "AL",
-  role: "Full Stack Web Developer",
-  specialization: "Cybersecurity & Web Experiences",
+  role: "Cybersecurity Student & Full-Stack Developer",
+  specialization: "Cybersecurity",
   tagline: "I DESIGN & CODE EXPERIENCES",
-  subTagline:
-    "Full Stack Web Developer crafting immersive digital experiences with clean code and creative interactions.",
-  status: "AVAILABLE FOR FREELANCE",
-  statusSub: "LET'S BUILD SOMETHING EPIC",
+  subTagline: "I study cybersecurity at UPES Dehradun and build full-stack web applications. I’m looking for a cybersecurity internship.",
+  status: "OPEN TO INTERNSHIPS",
+  statusSub: "Cybersecurity · Full-stack development · Software engineering",
   location: "Dehradun / Gurugram, India",
-
-  // Update this when you have an accurate count.
-  completedProjectsCount: "20+",
+  bio: [
+    "I’m interested in how web applications protect the information people share with them. For my Mini CRM, I built a public enquiry form and a private dashboard. Anyone can submit an enquiry, but only signed-in staff can read the leads and add notes.",
+    "I also work with clients. I built a portal that lets clinic staff update treatment pages and a dairy storefront that helps families estimate their monthly delivery costs.",
+    "I’m seeking a cybersecurity internship with a focus on application security. I’m also open to full-stack development and software engineering roles.",
+  ],
 
   education: [
     {
       institution: "UPES Dehradun",
       degree: "B.Tech in Computer Science Engineering (Cybersecurity)",
-      period: "2025 \u2013 2029",
-      description:
-        "Focusing on core computer science foundations, algorithms, data structures, network security, and secure software development practices.",
+      period: "2025 – 2029 (expected)",
+      description: "Data structures and algorithms, operating systems, computer networks and network security.",
     },
     {
       institution: "Suncity School, Gurugram",
-      degree: "Senior Secondary (Science & Physical Education)",
+      degree: "Senior Secondary · Science and Physical Education",
       period: "Class of 2025",
-      description:
-        "Cultivated disciplined problem-solving, analytical thinking, and a scientific approach to computing.",
     },
   ],
+
 
   socials: {
     // Replace null values below with your real URLs when available.
@@ -83,7 +82,7 @@ export const projectsData = [
       "Track conversions and recent activity with Recharts",
     ],
     techStack: ["React", "Express", "MongoDB", "Node.js", "Mongoose", "Recharts"],
-    role: "Full Stack Developer Intern",
+    role: "Full Stack Development Intern",
     context: { type: "Future Interns · Task 2", status: "Public repository", year: "2026" },
   },
   {
@@ -133,7 +132,7 @@ export const projectsData = [
     ],
     techStack: ["JavaScript", "PHP", "CSS", "HTML", "JSON"],
     role: "Lead Developer & UI Designer",
-    context: { type: "Client Project", status: "Live in production", year: "2024 – Present" },
+    context: { type: "Client Project", status: "Live in production", year: "2026" },
   },
   {
     id: "gau-amrit-farms",
@@ -158,103 +157,104 @@ export const projectsData = [
     ],
     techStack: ["JavaScript", "HTML", "CSS", "Node.js"],
     role: "Full Stack Developer & Designer",
-    context: { type: "Client Project", status: "Live in production", year: "2024 – Present" },
+    context: { type: "Client Project", status: "Live in production", year: "2026" },
   },
 ];
 
 
-// ─── SKILLS ──────────────────────────────────────────────────────────────────
-//
-// level options: "Advanced" | "Proficient" | "Intermediate" | "Learning"
-// Only list skills actively used in real projects, coursework, or repos.
+// Reuse the public links from the gallery in the skills and experience sections.
+const projectLinks = Object.fromEntries(projectsData.map(p => [p.id, p.githubUrl]));
+const portfolioSource = `${personalInfo.socials.github}/aryaveer-lohia.github.io`;
 
 export const skillsData = {
   categories: [
     {
-      id: "frontend",
-      title: "Frontend Engineering",
-      icon: "Code",
-      skills: [
-        { name: "HTML5 & Semantic Markup", level: "Advanced" },
-        { name: "Modern CSS3 / SCSS / Flexbox / Grid", level: "Advanced" },
-        { name: "JavaScript (ES6+ & DOM APIs)", level: "Advanced" },
-        { name: "Responsive & Mobile-First Design", level: "Advanced" },
-        { name: "React & Vite Ecosystem", level: "Proficient" },
-        { name: "Three.js & 3D Web Graphics", level: "Intermediate" },
-      ],
-    },
-    {
-      id: "programming",
-      title: "Programming & Core CS",
-      icon: "Terminal",
-      skills: [
-        { name: "Python", level: "Proficient" },
-        { name: "C Language", level: "Proficient" },
-        { name: "Data Structures & Algorithms", level: "Intermediate" },
-        { name: "Object-Oriented Programming", level: "Proficient" },
-        { name: "Algorithmic Problem Solving", level: "Proficient" },
-      ],
-    },
-    {
-      id: "cybersecurity",
-      title: "Cybersecurity & Systems",
+      id: "security",
+      title: "Cybersecurity",
       icon: "Shield",
-      skills: [
-        { name: "Linux System Administration (Ubuntu)", level: "Proficient" },
-        { name: "Network Security Fundamentals", level: "Intermediate" },
-        { name: "Web Security & Authentication Basics", level: "Intermediate" },
-        { name: "Cybersecurity Threat Analysis", level: "Intermediate" },
-        { name: "Secure Coding Practices", level: "Intermediate" },
-        { name: "Media Forensics (Academic)", level: "Intermediate" },
+      skills: ["Access control", "Authentication", "Session management", "Rate limiting", "Network security"],
+      example: "In Mini CRM, I protected staff routes, used HTTP-only cookies for sign-in and limited repeated login attempts. I also built a cyber safety guide covering phishing and payment scams.",
+      links: [
+        { label: "CRM architecture", url: `${projectLinks["mini-crm"]}/blob/main/docs/architecture.md` },
+        { label: "Cyber safety guide", url: `${personalInfo.socials.github}/Cyber-Sentials` },
       ],
     },
     {
-      id: "tools",
-      title: "Tools & Platforms",
-      icon: "Cpu",
-      skills: [
-        { name: "Git & GitHub Version Control", level: "Advanced" },
-        { name: "VS Code", level: "Advanced" },
-        { name: "Vercel & Netlify Deployment", level: "Proficient" },
-        { name: "Browser DevTools & Performance Profiling", level: "Proficient" },
-        { name: "Google Colab (Python / ML)", level: "Proficient" },
-        { name: "Figma / UI Design Tools", level: "Intermediate" },
+      id: "fullstack",
+      title: "Full-stack development",
+      icon: "Database",
+      skills: ["JavaScript", "React", "Node.js", "Express", "MongoDB", "Mongoose", "PHP", "HTML", "CSS"],
+      example: "I built a React dashboard backed by a REST API and MongoDB for Mini CRM. For Healing Handz, I used PHP to give clinic staff control over service descriptions and photos.",
+      links: [
+        { label: "Mini CRM", url: projectLinks["mini-crm"] },
+        { label: "Clinic prototype", url: projectLinks["healing-handz"] },
+      ],
+    },
+    {
+      id: "engineering",
+      title: "Software engineering",
+      icon: "Code",
+      skills: ["Git", "GitHub Actions", "Automated testing", "CLI development", "Vite", "Three.js"],
+      example: "I wrote regression tests for checkout-lint using Git path strings. That lets me test Windows filename restrictions without creating invalid files on disk.",
+      links: [
+        { label: "Regression tests", url: `${projectLinks["checkout-lint"]}/blob/main/test/scan.test.js` },
+        { label: "Portfolio source", url: portfolioSource },
+      ],
+    },
+    {
+      id: "systems",
+      title: "Systems & programming",
+      icon: "Terminal",
+      skills: ["Linux", "Bash", "Python", "C", "Data structures", "Algorithms"],
+      example: "My university lab work includes Linux command-line exercises, Bash scripts and Python programs. I also practise problem solving in C.",
+      links: [
+        { label: "Linux labs", url: `${personalInfo.socials.github}/LINUX-LAB` },
+        { label: "Python coursework", url: `${personalInfo.socials.github}/Python-Second-Sem-` },
+        { label: "C exercises", url: `${personalInfo.socials.github}/100-days-codding-` },
       ],
     },
   ],
 };
 
-// ─── EXPERIENCE ───────────────────────────────────────────────────────────────
-
 export const experienceData = [
+  {
+    role: "Freelance Web Developer",
+    company: "Healing Handz · Gau Amrit Farms",
+    period: "June 2026 – Present",
+    type: "CLIENT WORK",
+    contributions: [
+      {
+        label: "Healing Handz",
+        url: projectLinks["healing-handz"],
+        detail: "Built a clinic website and a PHP staff portal. Staff can update therapy descriptions, testimonials and photos without editing code.",
+      },
+      {
+        label: "Gau Amrit Farms",
+        url: projectLinks["gau-amrit-farms"],
+        detail: "Built a dairy storefront with pack-specific pricing and availability. Added itemised WhatsApp orders and a planner that estimates the cost of 30 days of milk deliveries.",
+      },
+    ],
+  },
   {
     role: "Full Stack Web Development Intern",
     company: "Future Interns",
-    period: "2026 \u2013 Present",
-    type: "Internship",
-    description:
-      "Selected for a structured full stack web development internship, engaging in hands-on frontend and backend modules, architecting responsive interfaces, and collaborating on real-world engineering assignments aligned with industry practices.",
-    badges: ["Full Stack", "Web Development", "Internship"],
-  },
-  {
-    role: "Freelance Web Developer",
-    company: "Healing Handz \u00b7 Gau Amrit Farms",
-    period: "2024 \u2013 Present",
-    type: "Freelance",
-    description:
-      "Delivering end-to-end bespoke web solutions for independent clients across healthcare and organic agriculture sectors. Responsible for visual design, frontend architecture, PHP-backed admin portals, and production deployment.",
-    badges: ["Client Delivery", "UI/UX Design", "CMS Portals", "PHP"],
-  },
-  {
-    role: "Computer Science & Cybersecurity Scholar",
-    company: "UPES Dehradun",
-    period: "2025 \u2013 Present",
-    type: "Academic",
-    description:
-      "Pursuing B.Tech Computer Science Engineering with a focused specialization in Cybersecurity. Coursework spans data structures, operating systems, computer networks, cryptography, and secure software engineering.",
-    badges: ["Cybersecurity", "DSA", "Systems", "Networks"],
+    period: "Oct – Nov 2026",
+    type: "ONE-MONTH INTERNSHIP",
+    contributions: [
+      {
+        label: "Mini CRM",
+        url: projectLinks["mini-crm"],
+        detail: "Built an Express API and React dashboard for tracking leads. Restricted lead records to authenticated staff, added login rate limits and handled expired sessions in the dashboard.",
+      },
+      {
+        label: "Developer portfolio",
+        url: portfolioSource,
+        detail: "Built a responsive portfolio with React and Three.js. Added keyboard controls, theme selection and an interactive terminal for exploring my work.",
+      },
+    ],
   },
 ];
+
 
 // ─── CERTIFICATIONS & MILESTONES ─────────────────────────────────────────────
 //
@@ -264,12 +264,12 @@ export const experienceData = [
 export const certificationsData = {
   milestones: [
     {
-      title: "Full Stack Web Development Training",
+      title: "Full Stack Web Development Internship",
       issuer: "Future Interns",
-      date: "In Progress (2026)",
-      status: "Active",
+      date: "Oct – Nov 2026",
+      status: "Completed",
       description:
-        "Structured curriculum covering modern frontend components, RESTful backend services, database integration, and production deployment workflows.",
+        "Completed a one-month internship building a personal portfolio and a lead management application.",
     },
     {
       title: "B.Tech Computer Science Engineering (Cybersecurity)",
@@ -279,17 +279,7 @@ export const certificationsData = {
       description:
         "Undergraduate programme covering algorithms, computer systems, cryptography, network defence, and secure software development.",
     },
-    // Add future verified credentials here, for example:
-    // {
-    //   title: "CompTIA Security+",
-    //   issuer: "CompTIA",
-    //   date: "2027",
-    //   status: "Upcoming",
-    //   description: "Industry-standard entry-level cybersecurity certification."
-    // },
   ],
-  verifiedNote:
-    "Only officially verified academic enrolments and completed training programmes are listed. New credentials will be added upon official issuance.",
 };
 
 // ─── TERMINAL COMMANDS ───────────────────────────────────────────────────────
@@ -300,7 +290,7 @@ export const terminalCommands = {
     "Available commands:",
     "  whoami    \u2014 Identify Aryaveer",
     "  about     \u2014 Short profile biography",
-    "  skills    \u2014 Verified technical proficiencies",
+    "  skills    \u2014 Technical skills",
     "  projects  \u2014 Featured project index",
     "  exp       \u2014 Experience & internship details",
     "  contact   \u2014 Verified contact channels",
@@ -309,31 +299,14 @@ export const terminalCommands = {
     "  theme c   \u2014 Switch to Ink & Stone (architectural)",
     "  clear     \u2014 Clear terminal",
   ],
-  whoami: [
-    "Full Stack Web Developer",
-    "Cybersecurity Enthusiast (UPES Dehradun)",
-    "Freelance Builder \u2014 Healing Handz \u00b7 Gau Amrit Farms",
-    "Future Interns \u2014 Web Dev Intern",
-    "Problem Solver \u00b7 Lifelong Learner",
-  ],
-  about: [
-    "Aryaveer Lohia \u2014 B.Tech CSE (Cybersecurity), UPES Dehradun.",
-    "Builds production client websites, interactive 3D web",
-    "experiences, and explores secure computing research.",
-    "Based in Dehradun & Gurugram, India.",
-  ],
-  skills: [
-    "  Frontend   : HTML5, CSS3/SCSS, JavaScript, React, Three.js",
-    "  Languages  : Python, C",
-    "  Security   : Network Sec, Linux, Threat Analysis, OpenCV",
-    "  Tools      : Git, GitHub, VS Code, Vercel, Colab",
-  ],
+  whoami: [personalInfo.name, personalInfo.role, personalInfo.status],
+  about: [personalInfo.subTagline, ...personalInfo.bio],
+  skills: skillsData.categories.map(c => `${c.title} — ${c.skills.join(", ")}`),
   projects: projectsData.map((project) => `${project.title} — ${project.githubUrl}`),
-  exp: [
-    "\u25ba Future Interns \u2014 Full Stack Web Dev Intern (Current)",
-    "\u25ba Freelance \u2014 Healing Handz, Gau Amrit Farms (2024\u2013)",
-    "\u25ba UPES Dehradun \u2014 B.Tech CSE Cybersecurity (2025\u2013)",
-  ],
+  exp: experienceData.flatMap(job => [
+    `${job.role} at ${job.company} (${job.period})`,
+    ...job.contributions.map(item => `  ${item.label} — ${item.detail}`),
+  ]),
   contact: [
     "  Email    : aryaveerlohia2006@gmail.com",
     "  LinkedIn : linkedin.com/in/aryaveer-lohia-91b535310",

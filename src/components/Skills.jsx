@@ -1,82 +1,57 @@
 import React, { useState } from 'react';
+import { ArrowUpRight, Code, Terminal, Shield, Database } from 'lucide-react';
 import { skillsData } from '../data/portfolioData';
-import { Code, Terminal, Shield, Cpu, CheckCircle } from 'lucide-react';
+
+const icons = { Code, Terminal, Shield, Database };
 
 export default function Skills() {
   const [activeTab, setActiveTab] = useState('all');
-
-  const iconMap = {
-    Code: <Code size={20} />,
-    Terminal: <Terminal size={20} />,
-    Shield: <Shield size={20} />,
-    Cpu: <Cpu size={20} />
-  };
-
-  const filteredCategories =
-    activeTab === 'all'
-      ? skillsData.categories
-      : skillsData.categories.filter((cat) => cat.id === activeTab);
+  const categories = skillsData.categories.filter(({ id }) => activeTab === 'all' || id === activeTab);
 
   return (
-    <section id="skills" className="section-wrapper skills-section" aria-label="Skills & Technologies">
+    <section id="skills" className="section-wrapper skills-section" aria-label="Technical skills">
       <div className="section-header">
-        <div className="section-num-tag">03 // CAPABILITIES</div>
-        <h2 className="section-title">SKILLS &amp; TECHNOLOGIES</h2>
-        <p className="section-lead">
-          Strictly verified technical stack derived from active codebases, production deployments, and coursework.
-        </p>
+        <div className="section-num-tag">03 // SKILLS</div>
+        <h2 className="section-title">TECHNICAL SKILLS</h2>
       </div>
 
-      {/* Category Filter Tabs */}
-      <div className="skills-filter-tabs">
-        <button
-          type="button"
-          className={`filter-tab ${activeTab === 'all' ? 'active' : ''}`}
-          onClick={() => setActiveTab('all')}
-        >
-          All Domains
-        </button>
-        {skillsData.categories.map((cat) => (
+      <div className="skills-filter-tabs" role="group" aria-label="Filter skills">
+        {[{ id: 'all', title: 'All skills' }, ...skillsData.categories].map(({ id, title }) => (
           <button
-            key={cat.id}
+            key={id}
             type="button"
-            className={`filter-tab ${activeTab === cat.id ? 'active' : ''}`}
-            onClick={() => setActiveTab(cat.id)}
+            className={`filter-tab ${activeTab === id ? 'active' : ''}`}
+            aria-pressed={activeTab === id}
+            onClick={() => setActiveTab(id)}
           >
-            {cat.title}
+            {title}
           </button>
         ))}
       </div>
 
-      {/* Skills Grid */}
       <div className="skills-grid">
-        {filteredCategories.map((category) => (
-          <div key={category.id} className="skill-category-card">
-            <div className="category-header">
-              <div className="category-icon-box">{iconMap[category.icon]}</div>
-              <h3 className="category-title">{category.title}</h3>
-            </div>
-
-            <div className="skills-pill-list">
-              {category.skills.map((skill, sIdx) => (
-                <div key={sIdx} className="skill-item-pill">
-                  <span className="skill-name">{skill.name}</span>
-                  <span className={`skill-level-badge level-${skill.level.toLowerCase()}`}>
-                    {skill.level}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Verification Footer Note */}
-      <div className="skills-verification-note">
-        <CheckCircle size={16} className="note-check-icon" />
-        <span>
-          Data Policy: Every technology shown is actively used across Aryaveer's personal GitHub repositories, client platforms, or university studies.
-        </span>
+        {categories.map(({ id, title, icon, skills, example, links }) => {
+          const Icon = icons[icon];
+          return (
+            <article key={id} className="skill-category-card">
+              <div className="category-header">
+                <div className="category-icon-box"><Icon size={20} aria-hidden="true" /></div>
+                <h3 className="category-title">{title}</h3>
+              </div>
+              <ul className="skills-pill-list">
+                {skills.map(skill => <li key={skill} className="skill-item-pill">{skill}</li>)}
+              </ul>
+              <p className="skill-example">{example}</p>
+              <div className="cv-links">
+                {links.map(({ label, url }) => (
+                  <a key={url} href={url} target="_blank" rel="noopener noreferrer">
+                    {label} <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

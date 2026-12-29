@@ -1,113 +1,68 @@
 import React from 'react';
+import { ArrowUpRight, FileText, GraduationCap, Mail, MapPin } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
-import { FileText, GraduationCap, MapPin, ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 export default function About({ onOpenResume }) {
+  const { name, location, bio, education, socials, statusSub } = personalInfo;
   return (
-    <section
-      id="about"
-      className="section-wrapper about-section in-view"
-      aria-label="About Aryaveer Lohia"
-    >
+    <section id="about" className="section-wrapper about-section in-view" aria-label={`About ${name}`}>
       <div className="section-header">
         <div className="section-num-tag">02 // PROFILE</div>
         <h2 className="section-title">ABOUT ME</h2>
-        <p className="section-lead">
-          Bridging interactive design, clean full stack architecture, and cybersecurity principles.
-        </p>
+        <p className="section-lead">I’m a computer science student at UPES Dehradun specialising in cybersecurity. I expect to graduate in 2029.</p>
       </div>
 
       <div className="about-grid">
-        {/* Visual / Portrait Column */}
         <div className="about-visual-col">
           <div className="portrait-frame">
-            <img
-              src="./assets/aryaveer.png"
-              alt="Aryaveer Lohia"
-              className="portrait-img"
-              loading="lazy"
-            />
+            <img src="./assets/aryaveer.png" alt={name} className="portrait-img" loading="lazy" />
             <div className="portrait-badge">
-              <span className="portrait-badge-dot"></span>
-              <span>Aryaveer Lohia</span>
+              <span className="portrait-badge-dot" />
+              <span>{personalInfo.status}</span>
             </div>
           </div>
-
           <div className="about-quick-specs">
             <div className="spec-item">
-              <MapPin size={16} className="spec-icon" />
-              <span>UPES Dehradun / Gurugram</span>
+              <MapPin size={16} className="spec-icon" aria-hidden="true" />
+              <span>{location}</span>
             </div>
-            <div className="spec-item">
-              <GraduationCap size={16} className="spec-icon" />
-              <span>B.Tech CSE — Cybersecurity ('29)</span>
-            </div>
-            <div className="spec-item">
-              <ShieldCheck size={16} className="spec-icon" />
-              <span>Full Stack &amp; Security Mindset</span>
+            <a className="spec-item" href={`mailto:${socials.email}`}>
+              <Mail size={16} className="spec-icon" aria-hidden="true" />
+              <span>{socials.email}</span>
+            </a>
+            <div className="cv-links">
+              <a href={socials.github} target="_blank" rel="noopener noreferrer">
+                GitHub <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+              <a href={socials.linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>
 
-        {/* Narrative / Bio Column */}
-        <div className="about-content-col">
-          <div className="bio-card">
-            <h3 className="bio-greeting">
-              Crafting reliable software with an experimental eye.
-            </h3>
-            <p className="bio-paragraph">
-              I am a Computer Science Engineering student specializing in <strong>Cybersecurity at UPES Dehradun</strong> (Class of 2029). Rather than treating code as abstract syntax, I view it as an interactive craft — transforming complex problems into fluid, accessible, and high-performance web products.
-            </p>
-            <p className="bio-paragraph">
-              My educational grounding stems from <strong>Suncity School, Gurugram</strong>, where my focus in Science and Physical Education fostered a disciplined approach toward consistent effort, systematic problem-solving, and continuous learning.
-            </p>
-            <p className="bio-paragraph">
-              Currently, I am a <strong>Full Stack Web Development Intern at Future Interns</strong> while actively building production client solutions including clinic web portals (such as <em>Healing Handz</em>) and organic startup architectures (<em>Gau Amrit Farms</em>).
-            </p>
-
-            <div className="academic-highlight-box">
-              <div className="highlight-title">ACADEMIC FOUNDATION</div>
-              <ul className="academic-list">
-                {personalInfo.education.map((edu, idx) => (
-                  <li key={idx} className="academic-item">
-                    <CheckCircle2 size={16} className="academic-check" />
-                    <div>
-                      <strong>{edu.institution}</strong> — {edu.degree} ({edu.period})
-                      <p className="academic-sub">{edu.description}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="about-actions">
-              <button
-                type="button"
-                className="btn-download-resume"
-                onClick={onOpenResume}
-                aria-label="Download or view resume"
-              >
-                <FileText size={18} />
-                <span>VIEW RESUME SPECIFICATION</span>
-              </button>
-            </div>
+        <div className="about-content-col bio-card">
+          <h3 className="bio-greeting">{name}</h3>
+          <div className="bio-focus">{statusSub}</div>
+          {bio.map(paragraph => <p key={paragraph} className="bio-paragraph">{paragraph}</p>)}
+          <div className="academic-highlight-box">
+            <h4 className="highlight-title">EDUCATION</h4>
+            <ul className="academic-list">
+              {education.map(edu => (
+                <li key={edu.institution} className="academic-item">
+                  <GraduationCap size={18} className="academic-check" aria-hidden="true" />
+                  <div>
+                    <strong>{edu.institution}</strong> · {edu.period}
+                    <p>{edu.degree}</p>
+                    {edu.description && <p className="academic-sub">{edu.description}</p>}
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
-
-          {/* Stat Badges */}
-          <div className="about-stats-grid">
-            <div className="stat-card">
-              <span className="stat-num">2nd Year</span>
-              <span className="stat-label">Second-year CSE student specializing in Cybersecurity and Forensics (CSF).</span>
-            </div>
-            <div className="stat-card">
-              <span className="stat-num">20+</span>
-              <span className="stat-label">Projects & Experiments</span>
-            </div>
-            <div className="stat-card">
-              <span className="stat-num">100%</span>
-              <span className="stat-label">Production Uptime</span>
-            </div>
-          </div>
+          <button type="button" className="btn-download-resume" onClick={onOpenResume}>
+            <FileText size={18} aria-hidden="true" /> VIEW CV
+          </button>
         </div>
       </div>
     </section>

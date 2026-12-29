@@ -820,6 +820,9 @@ body {
 }
 
 .hero-description {
+  background-color: var(--bg-surface);
+  border-radius: 12px;
+  padding: 10px 14px;
   font-family: var(--font-sans);
   font-size: 0.9rem;
   line-height: 1.55;
@@ -1711,41 +1714,43 @@ body {
   transform: translateY(-2px);
 }
 
-/* Stats */
-.about-stats-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin-top: 24px;
+.bio-focus {
+  color: var(--accent);
+  font: 600 0.83rem/1.5 var(--font-mono);
+  margin: -10px 0 20px;
 }
 
-@media (min-width: 640px) {
-  .about-stats-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
+.academic-item {
+  line-height: 1.55;
 }
 
-.stat-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 18px;
+.cv-links {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 6px 18px;
 }
 
-.stat-num {
-  font-family: var(--font-display);
-  font-size: 2.2rem;
-  line-height: 1;
+.cv-links a, .exp-contributions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-block: 5px;
+  font-weight: 700;
   color: var(--accent);
 }
 
-.stat-label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  margin-top: 6px;
+.cv-links a {
+  font-size: 0.88rem;
+}
+
+.cv-links a:hover, .exp-contributions a:hover, a.spec-item:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.about-grid > *, .timeline-card, .skill-category-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 /* ==========================================================================
@@ -1791,6 +1796,8 @@ body {
 }
 
 .skill-category-card {
+  display: flex;
+  flex-direction: column;
   background-color: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: 18px;
@@ -1825,53 +1832,33 @@ body {
 }
 
 .skills-pill-list {
+  list-style: none;
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 7px;
 }
 
 .skill-item-pill {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   background-color: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 14px;
-}
-
-.skill-name {
-  font-size: 0.86rem;
-  font-weight: 500;
+  border-radius: 7px;
+  padding: 5px 9px;
+  font: 500 0.79rem/1.45 var(--font-mono);
   color: var(--text-main);
 }
 
-.skill-level-badge {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background-color: var(--accent-soft);
-  color: var(--text-main);
-  border: 1px solid var(--border);
-}
-
-.skills-verification-note {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 14px 18px;
-  margin-top: 28px;
-  font-size: 0.78rem;
+.skill-example, .exp-contributions p {
   color: var(--text-muted);
+  font-size: 0.94rem;
+  line-height: 1.6;
 }
 
-.note-check-icon {
-  color: var(--accent);
-  flex-shrink: 0;
+.skill-example {
+  margin: 16px 0;
+}
+
+.skill-category-card .cv-links {
+  margin-top: auto;
 }
 
 /* ==========================================================================
@@ -2165,27 +2152,18 @@ body {
   color: var(--accent);
 }
 
-.exp-description {
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: var(--text-muted);
-  margin-bottom: 16px;
+.exp-contributions {
+  list-style: none;
+  border-top: 1px solid var(--border);
+  margin-top: 16px;
 }
 
-.exp-badges-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+.exp-contributions li {
+  margin-top: 12px;
 }
 
-.exp-badge {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 4px 10px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--text-main);
+.exp-role {
+  margin: 5px 0;
 }
 
 /* ==========================================================================
@@ -2201,7 +2179,7 @@ body {
 
 @media (min-width: 768px) {
   .certifications-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -2212,11 +2190,6 @@ body {
   padding: 24px;
   display: flex;
   flex-direction: column;
-}
-
-.cert-card.future-state {
-  border-style: dashed;
-  background-color: var(--bg-card);
 }
 
 .cert-card-top {
@@ -2237,11 +2210,6 @@ body {
   justify-content: center;
 }
 
-.cert-icon-box.future {
-  background-color: var(--bg-surface);
-  color: var(--text-muted);
-}
-
 .cert-status-badge {
   display: inline-flex;
   align-items: center;
@@ -2254,11 +2222,6 @@ body {
   padding: 3px 10px;
 }
 
-.cert-status-badge.future {
-  background-color: var(--border);
-  color: var(--text-muted);
-}
-
 .cert-title {
   font-family: var(--font-sans);
   font-size: 1.05rem;
@@ -2268,6 +2231,7 @@ body {
 }
 
 .cert-meta-line {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -2282,23 +2246,6 @@ body {
   color: var(--text-muted);
   line-height: 1.5;
   margin-top: auto;
-}
-
-.cert-policy-banner {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 16px 20px;
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
-
-.policy-icon {
-  color: var(--accent);
-  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -2940,6 +2887,7 @@ body {
 }
 
 .resume-headline {
+  line-height: 1.5;
   font-size: 0.9rem;
   color: var(--text-muted);
   margin-top: 4px;
@@ -2986,33 +2934,6 @@ body {
 }
 
 .spec-points strong {
-  color: var(--text-main);
-}
-
-.resume-doc-status-box {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 14px;
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
-
-.shield-icon {
-  color: var(--accent);
-  margin-top: 2px;
-  flex-shrink: 0;
-}
-
-.resume-doc-status-box code {
-  background-color: var(--bg-surface);
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
   color: var(--text-main);
 }
 
@@ -3280,8 +3201,19 @@ body {
   .bio-card {
     padding: 20px;
   }
-  .about-stats-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .timeline-card, .skill-category-card {
+    padding: 18px;
+  }
+  .experience-section .timeline-item {
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 8px;
+  }
+  .section-title {
+    font-size: clamp(1.35rem, 6.5vw, 2rem);
+    overflow-wrap: anywhere;
+  }
+  .section-header {
+    margin-bottom: 26px;
   }
   .skills-grid {
     grid-template-columns: 1fr;

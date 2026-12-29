@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
-import { X, Download, Mail, ExternalLink, ShieldCheck, GraduationCap, Briefcase } from 'lucide-react';
-import { personalInfo } from '../data/portfolioData';
+import { X, Download, Mail, Code, GraduationCap, Briefcase } from 'lucide-react';
+import { personalInfo, skillsData, experienceData } from '../data/portfolioData';
 
 export default function ResumeModal({ isOpen, onClose }) {
   useEffect(() => {
@@ -20,68 +20,57 @@ export default function ResumeModal({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   return (
-    <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label="Resume Specification">
+    <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label="CV summary">
       <div className="modal-card resume-modal-card" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <div className="modal-tag-group">
-            <span className="modal-tag">VERIFIED CV SPECIFICATION</span>
-            <span className="modal-category">ACADEMIC &amp; ENGINEERING</span>
-          </div>
+          <span className="modal-tag">CV SUMMARY</span>
           <button type="button" className="modal-close-btn" onClick={onClose} aria-label="Close modal">
             <X size={20} />
           </button>
         </div>
 
-        <div className="modal-body resume-modal-body">
+        <div className="modal-body resume-modal-body" data-lenis-prevent>
           <div className="resume-header-block">
             <h2 className="resume-name">{personalInfo.name}</h2>
-            <p className="resume-headline">
-              B.Tech Computer Science (Cybersecurity) @ UPES Dehradun • Full Stack Web Developer Intern @ Future Interns
-            </p>
+            <p className="resume-headline">{personalInfo.statusSub}</p>
           </div>
 
           <div className="resume-spec-grid">
             <div className="spec-card">
-              <div className="spec-icon-row">
-                <GraduationCap size={18} className="spec-icon-primary" />
-                <span className="spec-title">EDUCATION</span>
-              </div>
+              <h3 className="spec-icon-row spec-title">
+                <GraduationCap size={18} className="spec-icon-primary" /> EDUCATION
+              </h3>
               <ul className="spec-points">
-                <li>
-                  <strong>UPES Dehradun:</strong> B.Tech Computer Science Engineering (Specialization in Cybersecurity), 2025 — 2029.
-                </li>
-                <li>
-                  <strong>Suncity School, Gurugram:</strong> Science &amp; Physical Education, Class of 2025.
-                </li>
+                {personalInfo.education.map(edu => (
+                  <li key={edu.institution}>
+                    <strong>{edu.institution}</strong> · {edu.degree} · {edu.period}
+                  </li>
+                ))}
               </ul>
             </div>
-
             <div className="spec-card">
-              <div className="spec-icon-row">
-                <Briefcase size={18} className="spec-icon-primary" />
-                <span className="spec-title">EXPERIENCE &amp; CLIENT WORK</span>
-              </div>
+              <h3 className="spec-icon-row spec-title">
+                <Briefcase size={18} className="spec-icon-primary" /> EXPERIENCE
+              </h3>
               <ul className="spec-points">
-                <li>
-                  <strong>Future Interns:</strong> Full Stack Web Development Intern (Current hands-on training).
-                </li>
-                <li>
-                  <strong>Healing Handz:</strong> Physical therapy web platform &amp; custom administrative CMS portal (Live: healinghandz.com).
-                </li>
-                <li>
-                  <strong>Gau Amrit Farms:</strong> Organic dairy startup commerce &amp; subscription platform.
-                </li>
+                {experienceData.map(job => (
+                  <li key={job.company}>
+                    <strong>{job.role}</strong> · {job.company} · {job.period}
+                  </li>
+                ))}
               </ul>
             </div>
-          </div>
-
-          <div className="resume-doc-status-box">
-            <ShieldCheck size={20} className="shield-icon" />
-            <div className="doc-status-text">
-              <strong>Official Document Location:</strong> <code>{personalInfo.resumePath}</code>
-              <p>
-                To maintain verified academic records, updated semester transcripts and full PDF resumes can also be directly requested via email.
-              </p>
+            <div className="spec-card">
+              <h3 className="spec-icon-row spec-title">
+                <Code size={18} className="spec-icon-primary" /> TECHNICAL SKILLS
+              </h3>
+              <ul className="spec-points">
+                {skillsData.categories.map(category => (
+                  <li key={category.id}>
+                    <strong>{category.title}</strong> · {category.skills.join(', ')}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
@@ -92,17 +81,11 @@ export default function ResumeModal({ isOpen, onClose }) {
               className="btn-modal-action primary"
             >
               <Download size={16} />
-              <span>DOWNLOAD RESUME PDF</span>
+              <span>DOWNLOAD CV (PDF)</span>
             </a>
-
-            <a
-              href={`mailto:${personalInfo.socials.email}?subject=${encodeURIComponent(
-                'Resume / Transcript Request for Aryaveer Lohia'
-              )}`}
-              className="btn-modal-action secondary"
-            >
+            <a href={`mailto:${personalInfo.socials.email}`} className="btn-modal-action secondary">
               <Mail size={16} />
-              <span>REQUEST LATEST TRANSCRIPT</span>
+              <span>EMAIL ME</span>
             </a>
           </div>
         </div>

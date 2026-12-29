@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { projectsData, skillsData, experienceData, personalInfo } from '../data/portfolioData';
+import { projectsData, terminalCommands, personalInfo } from '../data/portfolioData';
 import { useTheme } from '../context/ThemeContext';
 
 export default function TerminalCard() {
@@ -24,8 +24,8 @@ export default function TerminalCard() {
       type: 'output',
       lines: [
         'Aryaveer Lohia',
-        'Full Stack Web Developer \u00b7 Cybersecurity Student (UPES Dehradun)',
-        'Client sites: Healing Handz and Gau Amrit Farms',
+        personalInfo.role,
+        'Seeking cybersecurity internships',
         "Type 'help' for available commands or click quick pills below."
       ]
     }
@@ -123,34 +123,13 @@ export default function TerminalCard() {
         break;
 
       case 'about':
-        newHistory.push({
-          type: 'output',
-          lines: [
-            'ARYAVEER LOHIA \u2014 PROFILE SUMMARY',
-            '-----------------------------------------',
-            `B.Tech CSE student specializing in Cybersecurity at UPES Dehradun (${personalInfo.education[0]?.period}).`,
-            `Alumnus of Suncity School, Gurugram (${personalInfo.education[1]?.period}).`,
-            `Currently Full Stack Web Development Intern at Future Interns.`,
-            `Freelance engineer delivering production clinic systems and modern startup frontends.`
-          ]
-        });
-        break;
-
       case 'skills':
-        const skillLines = ['VERIFIED TECHNICAL CAPABILITIES:'];
-        skillsData.categories.forEach((cat) => {
-          const names = cat.skills.map((s) => s.name).join(', ');
-          skillLines.push(`  \u2022 ${cat.title.padEnd(14)}: ${names}`);
-        });
-        newHistory.push({
-          type: 'output',
-          lines: skillLines
-        });
+        newHistory.push({ type: 'output', lines: terminalCommands[resolvedCmd] });
         break;
 
       case 'projects':
         const projLines = [
-          `FEATURED PROJECTS ARCHIVE (${projectsData.length} Verified):`,
+          `FEATURED PROJECTS (${projectsData.length}):`,
           '-----------------------------------------'
         ];
         projectsData.forEach((p, idx) => {
@@ -169,19 +148,7 @@ export default function TerminalCard() {
 
       case 'experience':
       case 'exp':
-        const expLines = [
-          'EXPERIENCE & ENGAGEMENTS:',
-          '-----------------------------------------'
-        ];
-        experienceData.roles.forEach((r) => {
-          expLines.push(`\u25ba ${r.role} @ ${r.organization} (${r.period})`);
-          expLines.push(`   Type: ${r.type} | Location: ${r.location}`);
-          expLines.push(`   Focus: ${r.description}`);
-        });
-        newHistory.push({
-          type: 'output',
-          lines: expLines
-        });
+        newHistory.push({ type: 'output', lines: terminalCommands.exp });
         break;
 
       case 'contact':

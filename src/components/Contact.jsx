@@ -116,12 +116,12 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="section-wrapper contact-section" aria-label="Contact & Freelance Inquiries">
+    <section id="contact" className="section-wrapper contact-section" aria-label="Contact Aryaveer">
       <div className="section-header">
         <div className="section-num-tag">07 // INQUIRY</div>
         <h2 className="section-title">LET'S CONNECT</h2>
         <p className="section-lead">
-          Have an exciting project, freelance opportunity, or technical collaboration? Send a message.
+          Email me or use the form to discuss an internship, a freelance project or a collaboration.
         </p>
       </div>
 
@@ -129,9 +129,9 @@ export default function Contact() {
         {/* Contact Information & Channels */}
         <div className="contact-info-panel">
           <div className="contact-statement">
-            <h3 className="statement-heading">Available for freelance &amp; collaborative builds.</h3>
+            <h3 className="statement-heading">Open to cybersecurity internships</h3>
             <p className="statement-desc">
-              Whether you are looking to build a high-converting web platform, a custom admin portal, or explore 3D web interactions, my inbox is open.
+              I’d love to hear about your team, the problems you’re working on and where an intern could contribute.
             </p>
           </div>
 
@@ -221,14 +221,14 @@ export default function Contact() {
             </div>
 
             <div className="form-field-group">
-              <label htmlFor="message" className="field-label">PROJECT BRIEF OR MESSAGE *</label>
+              <label htmlFor="message" className="field-label">YOUR MESSAGE *</label>
               <textarea
                 id="message"
                 name="message"
                 rows={5}
                 value={formData.message}
                 onChange={handleChange}
-                placeholder="Tell me about your project, timeline, and goals..."
+                placeholder="Tell me about the role or project…"
                 className="field-textarea"
                 required
               />

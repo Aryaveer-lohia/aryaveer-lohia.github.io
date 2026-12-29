@@ -84,9 +84,9 @@ See [contact form settings](CONFIGURE.md#9-environment-variables-contact-form). 
 - **Name:** Aryaveer Lohia
 - **Institution:** UPES Dehradun — B.Tech Computer Science Engineering (Cybersecurity), Class of 2029
 - **Prior School:** Suncity School, Gurugram — Science & Physical Education (Class of 2025)
-- **Role:** Full Stack Web Developer & Cybersecurity Scholar
-- **Current Internship:** Full Stack Web Development Intern @ Future Interns
-- **Client Platforms:** Healing Handz ([healinghandz.com](https://healinghandz.com)), Gau Amrit Farms
+- **Focus:** Cybersecurity internships, followed by full-stack development and software engineering
+- **Internship:** Full Stack Web Development Intern at Future Interns, October to November 2026 (one month, completed)
+- **Freelance web development (June 2026 to present):** Healing Handz ([healinghandz.com](https://healinghandz.com)), Gau Amrit Farms
 - **LinkedIn:** [linkedin.com/in/aryaveer-lohia-91b535310](https://www.linkedin.com/in/aryaveer-lohia-91b535310)
 - **GitHub:** [github.com/Aryaveer-lohia](https://github.com/Aryaveer-lohia)
 - **Email:** [aryaveerlohia2006@gmail.com](mailto:aryaveerlohia2006@gmail.com)

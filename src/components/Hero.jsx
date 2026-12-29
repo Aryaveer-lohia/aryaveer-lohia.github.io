@@ -1,8 +1,8 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import ThreeHeroScene from './ThreeHeroScene';
 import TerminalCard from './TerminalCard';
 import FeaturedStrip from './FeaturedStrip';
-import { personalInfo } from '../data/portfolioData';
+import { personalInfo, projectsData } from '../data/portfolioData';
 import { GithubIcon, LinkedinIcon, InstagramIcon } from './SocialIcons';
 import { Mail, ArrowUpRight, Sparkles } from 'lucide-react';
 
@@ -167,7 +167,7 @@ export default function Hero({ onSelectProject, portalProgress = 0, onNavigate }
           </h1>
 
           <p className="hero-description">
-            Full Stack Web Developer crafting immersive digital experiences with clean code and creative interactions.
+            {personalInfo.subTagline}
           </p>
 
           <div className="hero-actions">
@@ -196,16 +196,16 @@ export default function Hero({ onSelectProject, portalProgress = 0, onNavigate }
         {/* Center Column: Structural spacer preserving 3-column layout proportions */}
         <div className="hero-col-center" style={centerColStyle} aria-label="Interactive 3D Artpiece" />
 
-        {/* Right Column: Freelance Availability, Stamp, Avatars & Terminal */}
+        {/* Right Column: Availability, Stamp, Avatars & Terminal */}
         <div className="hero-col-right" style={rightColStyle}>
           <div className="hero-right-header">
             <div className="availability-badge">
               <span className="avail-dot">•</span>
-              <span className="avail-text">AVAILABLE FOR FREELANCE</span>
+              <span className="avail-text">{personalInfo.status}</span>
             </div>
 
             <h2 className="invitation-text">
-              LET'S BUILD<br />SOMETHING EPIC
+              APPLICATION<br />SECURITY
             </h2>
 
             <div className="hand-drawn-arrow" aria-hidden="true">
@@ -240,8 +240,8 @@ export default function Hero({ onSelectProject, portalProgress = 0, onNavigate }
               </div>
             </div>
             <div className="projects-count-meta">
-              <span className="count-number">20+</span>
-              <span className="count-label">PROJECTS<br />COMPLETED</span>
+              <span className="count-number">{projectsData.length}</span>
+              <span className="count-label">FEATURED<br />PROJECTS</span>
             </div>
           </div>
 

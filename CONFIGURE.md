@@ -9,7 +9,7 @@ All editable data lives in **one file**: [`src/data/portfolioData.js`](src/data/
 
 | Task | Where to edit |
 |------|--------------|
-| Update personal info, status, or location | `personalInfo` object |
+| Update bio, internship focus, status or location | `personalInfo` object |
 | Add or edit a project | `projectsData` array |
 | Update skills | `skillsData.categories` array |
 | Update experience / internship | `experienceData` array |
@@ -25,10 +25,11 @@ All editable data lives in **one file**: [`src/data/portfolioData.js`](src/data/
 ```js
 export const personalInfo = {
   name: "Aryaveer Lohia",
-  role: "Full Stack Web Developer",
-  status: "AVAILABLE FOR FREELANCE",   // shown top-right of hero
+  role: "Cybersecurity Student & Full-Stack Developer",
+  status: "OPEN TO INTERNSHIPS",   // shown top-right of hero
   location: "Dehradun / Gurugram, India",
-  completedProjectsCount: "20+",        // hero bottom-right counter
+  statusSub: "Cybersecurity · Full-stack development · Software engineering",
+  bio: ["First paragraph", "Second paragraph"],
   socials: {
     github: "https://github.com/...",
     linkedin: "https://www.linkedin.com/in/...",
@@ -78,7 +79,7 @@ The gallery and GitHub profile feature Mini CRM, checkout-lint, Healing Handz an
   context: {
     type: "Client Project",          // shown in modal chip
     status: "Live in Production",    // shown in modal chip
-    year: "2024 – Present",          // shown in modal chip
+    year: "2026",          // shown in modal chip
   },
 }
 ```
@@ -99,32 +100,31 @@ The gallery and GitHub profile feature Mini CRM, checkout-lint, Healing Handz an
 ```js
 {
   id: "frontend",
-  title: "Frontend Engineering",
-  icon: "Code",     // Options: "Code" | "Terminal" | "Shield" | "Cpu"
-  skills: [
-    { name: "HTML5 & Semantic Markup", level: "Advanced" },
-    //       level: "Advanced" | "Proficient" | "Intermediate" | "Learning"
-  ],
+  title: "Full-stack development",
+  icon: "Database",
+  skills: ["React", "Node.js", "MongoDB"],
+  example: "How you applied the skills in a project.",
+  links: [{ label: "Mini CRM", url: projectLinks["mini-crm"] }],
 }
 ```
 
-**Add a new skill category** by appending an object to the `categories` array.  
-Choose an icon from the four available: `Code`, `Terminal`, `Shield`, `Cpu`.
-
----
+Each category shows skills, an example and links to public work. Use Code, Terminal, Shield or Database as the icon. Keep cybersecurity first, followed by full-stack development and software engineering.
 
 ## 4. Experience
 
 ```js
 {
-  role: "Job Title",
-  company: "Company Name",
-  period: "2024 – Present",
-  type: "Internship",   // shown as a small tag — any short string works
-  description: "What you did, honestly.",
-  badges: ["Tag 1", "Tag 2"],   // up to 4 work best visually
+  role: "Freelance Web Developer",
+  company: "Healing Handz · Gau Amrit Farms",
+  period: "June 2026 – Present",
+  type: "CLIENT WORK",
+  contributions: [
+    { label: "Healing Handz", url: projectLinks["healing-handz"], detail: "What you built and who uses it." },
+  ],
 }
 ```
+
+Freelancing began in June 2026. Future Interns was a completed one-month internship from October to November 2026. Keep the downloadable CV, training dates and project descriptions in sync when changing these details. The on-page CV summary and terminal use the same skills and experience data as the main page.
 
 ---
 
