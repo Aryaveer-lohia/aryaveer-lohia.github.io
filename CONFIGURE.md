@@ -182,26 +182,10 @@ The sidebar icon and footer link will activate automatically.
 
 ## 9. Environment variables (Contact form)
 
-To enable real email delivery via [EmailJS](https://emailjs.com):
+The production site uses Web3Forms. Set `VITE_WEB3FORMS_KEY` in the repository under Settings > Secrets and variables > Actions. For local development, copy `.env.example` to `.env` if needed, set the same field and restart Vite.
 
-1. Copy `.env.example` to `.env`.
-2. Fill in your EmailJS credentials:
-   ```
-   VITE_EMAILJS_SERVICE_ID=your_service_id
-   VITE_EMAILJS_TEMPLATE_ID=your_template_id
-   VITE_EMAILJS_PUBLIC_KEY=your_public_key
-   ```
-3. Restart the dev server (`npm run dev`).
-
-Without these credentials the form gracefully opens the visitor's mail client with a prefilled message.
-
----
+EmailJS is optional. When all three EmailJS fields in `.env.example` are set, the form tries EmailJS first and uses Web3Forms if that fails. If delivery fails, the visitor sees the direct email address. Only use public client identifiers in `VITE_` variables.
 
 ## 10. Building for production
 
-```powershell
-npm run build
-```
-
-Output goes to the `dist/` folder, ready to upload to Vercel, Netlify, or GitHub Pages.
-
+Push to `main` to deploy to [GitHub Pages](https://aryaveer-lohia.github.io/personal-portfolio-2026/). The workflow builds and uploads `dist/` automatically. Keep `dist/` and `.env` out of Git. See the [README](README.md#github-pages) for local preview commands.

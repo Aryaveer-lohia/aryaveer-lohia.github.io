@@ -56,7 +56,7 @@ Open `http://localhost:5173` in your browser.
 ```bash
 npm run build
 ```
-Generates an optimized, chunk-split production bundle in `/dist` with relative paths (`./`) safe for any hosting provider.
+Builds the production site in `dist/`.
 
 ### 4. Local Production Preview
 ```bash
@@ -65,38 +65,17 @@ npm run preview
 
 ---
 
-## 📬 Contact Form & EmailJS Setup
+## GitHub Pages
 
-The contact form is configured to work with [EmailJS](https://www.emailjs.com/):
+[Open the portfolio](https://aryaveer-lohia.github.io/personal-portfolio-2026/)
 
-1. Create a free account at [EmailJS](https://www.emailjs.com/).
-2. Create an Email Service (e.g., connecting your Gmail `aryaveerlohia2006@gmail.com`).
-3. Create an Email Template with variables `{{from_name}}`, `{{from_email}}`, `{{message}}`.
-4. Copy `.env.example` to `.env`:
-   ```bash
-   cp .env.example .env
-   ```
-5. Fill in your keys:
-   ```env
-   VITE_EMAILJS_SERVICE_ID=your_service_id
-   VITE_EMAILJS_TEMPLATE_ID=your_template_id
-   VITE_EMAILJS_PUBLIC_KEY=your_public_key
-   ```
-*(Note: If environment variables are omitted, the form automatically falls back to opening the client's mail client with pre-filled details to ensure zero dropped messages).*
+Pushes to `main` run [the Pages workflow](.github/workflows/deploy.yml). GitHub Actions installs dependencies with Node 24, builds with the repository path as the Vite base and publishes `dist/`. Keep the Pages source set to GitHub Actions.
 
----
+To test the production path locally, run `npm run build -- --base=/personal-portfolio-2026/` and then `npm run preview -- --base=/personal-portfolio-2026/`.
 
-## 🌐 Deploy to GitHub Pages
+## Contact form
 
-Because Vite is configured with `base: './'`, deployment to GitHub Pages is seamless:
-
-```bash
-# 1. Build the project
-npm run build
-
-# 2. Deploy dist folder to gh-pages branch
-npx gh-pages -d dist
-```
+See [contact form settings](CONFIGURE.md#9-environment-variables-contact-form). Keep local settings in the ignored `.env` file and configure production values in the repository's Actions secrets. All Vite client identifiers are public in the built site.
 
 ---
 

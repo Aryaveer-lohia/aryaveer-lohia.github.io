@@ -5,12 +5,8 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
 
-  // GitHub Pages deployment via Actions uses the repo root URL.
-  // base: '/' means all asset paths are absolute from the domain root.
-  // If you deploy to a project page (username.github.io/repo-name/),
-  // change this to: base: '/repo-name/'  — replace repo-name with your actual repository name.
-  // For a custom domain or user page (username.github.io), keep base: '/'.
-  base: '/',
+  // GitHub Pages serves this project under its repository name.
+  base: process.env.GITHUB_ACTIONS === 'true' ? '/personal-portfolio-2026/' : '/',
 
   build: {
     // Increase chunk size warning threshold so Three.js doesn't trigger false alarms

@@ -70,8 +70,12 @@ export default function Contact() {
       }
     }
 
-    // Strategy 2: Web3Forms / Formspree Public SMTP Relay Fallback
-    // Dispatches direct email to aryaveerlohia2006@gmail.com without opening mail app on user device
+    // Web3Forms uses a public form identifier supplied at build time.
+    if (!import.meta.env.VITE_WEB3FORMS_KEY) {
+      setStatus('error');
+      setErrorMessage('Please email me directly at ' + personalInfo.socials.email);
+      return;
+    }
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
@@ -80,7 +84,7 @@ export default function Contact() {
           Accept: 'application/json'
         },
         body: JSON.stringify({
-          access_key: import.meta.env.VITE_WEB3FORMS_KEY || '5fa3712b-c8c3-4416-86d1-e63d3f9f9bc0',
+          access_key: import.meta.env.VITE_WEB3FORMS_KEY,
           subject: `Portfolio Contact from ${formData.name}`,
           from_name: formData.name,
           email: formData.email,
