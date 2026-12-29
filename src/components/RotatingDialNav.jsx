@@ -1,13 +1,8 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 
-export const DIAL_SECTIONS = [
-  { id: 'home', label: 'HOME', num: '01', angle: 0 },
-  { id: 'about', label: 'ABOUT', num: '02', angle: 60 },
-  { id: 'skills', label: 'SKILLS', num: '03', angle: 120 },
-  { id: 'projects', label: 'PROJECTS', num: '04', angle: 180 },
-  { id: 'experience', label: 'EXPERIENCE', shortLabel: 'EXP', num: '05', angle: 240 },
-  { id: 'contact', label: 'CONTACT', num: '06', angle: 300 }
-];
+import { navLinks as DIAL_SECTIONS } from '../data/navigation';
+
+const tickCount = DIAL_SECTIONS.length * 4;
 
 export default function RotatingDialNav({ onNavigate }) {
   const [activeSection, setActiveSection] = useState('home');
@@ -163,10 +158,10 @@ export default function RotatingDialNav({ onNavigate }) {
           <circle cx="80" cy="80" r="77" stroke="currentColor" strokeWidth="1" strokeDasharray="3 4" opacity="0.3" fill="none" />
           <circle cx="80" cy="80" r="72" stroke="currentColor" strokeWidth="1.2" opacity="0.45" fill="none" />
 
-          {/* Calibrated Division Marks (24 ticks: 6 major for sections, 18 minor) */}
-          {Array.from({ length: 24 }).map((_, i) => {
-            const angle = (i * 15 * Math.PI) / 180;
-            const isMajor = i % 4 === 0; // 0, 60, 120, 180, 240, 300
+          {/* One major tick and three minor ticks per section */}
+          {Array.from({ length: tickCount }).map((_, i) => {
+            const angle = (i * 2 * Math.PI) / tickCount - Math.PI / 2;
+            const isMajor = i % 4 === 0;
             const rInner = isMajor ? 62 : 66;
             const rOuter = 72;
             const x1 = 80 + Math.cos(angle) * rInner;
@@ -198,7 +193,7 @@ export default function RotatingDialNav({ onNavigate }) {
           <circle cx="80" cy="80" r="39" stroke="currentColor" strokeWidth="1.2" opacity="0.6" fill="var(--bg-surface)" />
         </svg>
 
-        {/* 6 Clickable Markers Placed Orbitally */}
+        {/* Section markers */}
         {DIAL_SECTIONS.map((sec) => {
           const rad = ((sec.angle - 90) * Math.PI) / 180;
           const leftPercent = 50 + Math.cos(rad) * 44;

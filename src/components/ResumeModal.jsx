@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
-import { X, Download, Mail, Code, GraduationCap, Briefcase } from 'lucide-react';
-import { personalInfo, skillsData, experienceData } from '../data/portfolioData';
+import { X, Download, Mail, Code, GraduationCap, Briefcase, Award } from 'lucide-react';
+import { personalInfo, skillsData, experienceData, certificationsData } from '../data/portfolioData';
 
 export default function ResumeModal({ isOpen, onClose }) {
   useEffect(() => {
@@ -68,6 +68,19 @@ export default function ResumeModal({ isOpen, onClose }) {
                 {skillsData.categories.map(category => (
                   <li key={category.id}>
                     <strong>{category.title}</strong> · {category.skills.join(', ')}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="spec-card">
+              <h3 className="spec-icon-row spec-title">
+                <Award size={18} className="spec-icon-primary" /> CERTIFICATES
+              </h3>
+              <ul className="spec-points cv-certificates">
+                {certificationsData.map(({ title, issuer, date }) => (
+                  <li key={title}>
+                    <strong>{title}</strong>
+                    <span>{issuer} · {date}</span>
                   </li>
                 ))}
               </ul>

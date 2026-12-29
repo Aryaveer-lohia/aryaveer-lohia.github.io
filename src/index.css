@@ -289,10 +289,10 @@ body {
 .nav-desktop {
   display: none;
   align-items: center;
-  gap: 34px;
+  gap: clamp(8px, 2vw, 34px);
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1080px) {
   .nav-desktop {
     display: flex;
   }
@@ -490,7 +490,7 @@ body {
   cursor: pointer;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1080px) {
   .mobile-menu-btn {
     display: none;
   }
@@ -2210,42 +2210,36 @@ body {
   justify-content: center;
 }
 
-.cert-status-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  background-color: var(--accent-soft);
-  color: var(--text-main);
-  border-radius: 999px;
-  padding: 3px 10px;
+.cert-date {
+  font: 600 0.78rem var(--font-mono);
+  color: var(--accent);
 }
 
 .cert-title {
   font-family: var(--font-sans);
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: var(--text-main);
-  margin-bottom: 6px;
+  line-height: 1.35;
+  margin-bottom: 8px;
+  text-wrap: balance;
 }
 
-.cert-meta-line {
-  flex-wrap: wrap;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  margin-bottom: 12px;
-}
-
-.cert-desc {
-  font-size: 0.84rem;
+.cert-issuer {
+  font-size: 0.92rem;
   color: var(--text-muted);
   line-height: 1.5;
-  margin-top: auto;
+}
+
+.cv-certificates li {
+  display: grid;
+  gap: 3px;
+  line-height: 1.45;
+}
+
+.cv-certificates li + li {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
 }
 
 /* ==========================================================================

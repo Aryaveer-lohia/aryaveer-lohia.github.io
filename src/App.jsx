@@ -140,7 +140,7 @@ function MainPortfolio() {
     );
 
     const sections = document.querySelectorAll(
-      '#about, #skills, #projects, #experience, #contact, .skill-category-card, .project-gallery-card, .timeline-item'
+      '#about, #skills, #projects, #experience, #certificates, #contact, .skill-category-card, .project-gallery-card, .timeline-item'
     );
     sections.forEach((s) => observer.observe(s));
 

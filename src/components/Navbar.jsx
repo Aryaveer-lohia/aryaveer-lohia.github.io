@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTheme } from '../context/ThemeContext';
+import { navLinks, sectionIds } from '../data/navigation';
 import { Check, X } from 'lucide-react';
 
 export default function Navbar({ onNavigate }) {
@@ -8,18 +9,9 @@ export default function Navbar({ onNavigate }) {
   const [activeSection, setActiveSection] = useState('home');
   const themeDropdownRef = useRef(null);
 
-  const navLinks = [
-    { label: 'HOME', num: '01', href: '#home', id: 'home' },
-    { label: 'ABOUT', num: '02', href: '#about', id: 'about' },
-    { label: 'SKILLS', num: '03', href: '#skills', id: 'skills' },
-    { label: 'PROJECTS', num: '04', href: '#projects', id: 'projects' },
-    { label: 'EXPERIENCE', num: '05', href: '#experience', id: 'experience' },
-    { label: 'CONTACT', num: '06', href: '#contact', id: 'contact' }
-  ];
-
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['home', 'about', 'skills', 'projects', 'experience', 'contact'];
+      const sections = sectionIds;
       const scrollPos = window.scrollY + 160;
 
       for (let i = sections.length - 1; i >= 0; i--) {

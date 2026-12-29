@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { projectsData, terminalCommands, personalInfo } from '../data/portfolioData';
+import { sectionIds } from '../data/navigation';
 import { useTheme } from '../context/ThemeContext';
 
 export default function TerminalCard() {
@@ -99,6 +100,7 @@ export default function TerminalCard() {
             '  skills     \u2014 Technical competencies and stacks',
             '  projects   \u2014 Client websites, apps and developer tools',
             '  experience \u2014 Internship and freelance track',
+            '  certificates \u2014 Certificate titles, issuers and dates',
             '  exp        \u2014 Alias for experience',
             '  contact    \u2014 Official verified contact channels',
             '  date       \u2014 Current system timestamp',
@@ -124,6 +126,7 @@ export default function TerminalCard() {
 
       case 'about':
       case 'skills':
+      case 'certificates':
         newHistory.push({ type: 'output', lines: terminalCommands[resolvedCmd] });
         break;
 
@@ -174,7 +177,7 @@ export default function TerminalCard() {
         break;
 
       case 'goto':
-        const validSections = ['home', 'about', 'skills', 'projects', 'experience', 'contact'];
+        const validSections = sectionIds;
         if (validSections.includes(arg)) {
           const el = document.getElementById(arg);
           if (el) {

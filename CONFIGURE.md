@@ -13,7 +13,7 @@ All editable data lives in **one file**: [`src/data/portfolioData.js`](src/data/
 | Add or edit a project | `projectsData` array |
 | Update skills | `skillsData.categories` array |
 | Update experience / internship | `experienceData` array |
-| Add a certification | `certificationsData.milestones` array |
+| Add a certification | `certificationsData` array |
 | Change terminal responses | `terminalCommands` object |
 | Add a project screenshot | Drop PNG/JPG in `public/assets/`, set `image` field |
 | Change theme colours | `src/data/themes.js` |
@@ -135,12 +135,10 @@ Freelancing began in June 2026. Future Interns was a completed one-month interns
   title: "Certificate Name",
   issuer: "Issuing Body",
   date: "Month Year",
-  status: "Completed",   // "Active" | "Completed" | "Upcoming"
-  description: "Brief description of what it covers.",
 }
 ```
 
-Only add certifications you have genuinely received or are formally enrolled in.
+The Certificates section, CV summary and terminal share the same list. Keep the PDF in sync when editing it. Only publish titles, issuers and dates. Leave out scores, verification links, IDs and scans. AWS Community Day records participation and the certificate provides the year only.
 
 ---
 

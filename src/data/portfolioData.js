@@ -256,31 +256,30 @@ export const experienceData = [
 ];
 
 
-// ─── CERTIFICATIONS & MILESTONES ─────────────────────────────────────────────
-//
-// Add a new object to `milestones` for each verified certificate or credential.
-// status: "Active" | "Completed" | "Upcoming"
+// Publish only the certificate title, issuer and date. Keep original documents private.
+export const certificationsData = [
+  {
+    title: "Full Stack Web Development Internship",
+    issuer: "Future Interns",
+    date: "24 Nov 2026",
+  },
+  {
+    title: "Maths Puzzles: Cryptarithms, Symbologies and Secret Codes",
+    issuer: "Davidson Institute of Science Education at the Weizmann Institute of Science via FutureLearn",
+    date: "31 Oct 2026",
+  },
+  {
+    title: "AI Tools and ChatGPT Workshop",
+    issuer: "Be10x",
+    date: "22 Feb 2026",
+  },
+  {
+    title: "AWS Community Day Dehradun — Certificate of Participation",
+    issuer: "AWS User Group Dehradun",
+    date: "2025",
+  },
+];
 
-export const certificationsData = {
-  milestones: [
-    {
-      title: "Full Stack Web Development Internship",
-      issuer: "Future Interns",
-      date: "Oct – Nov 2026",
-      status: "Completed",
-      description:
-        "Completed a one-month internship building a personal portfolio and a lead management application.",
-    },
-    {
-      title: "B.Tech Computer Science Engineering (Cybersecurity)",
-      issuer: "UPES Dehradun",
-      date: "Expected 2029",
-      status: "Active",
-      description:
-        "Undergraduate programme covering algorithms, computer systems, cryptography, network defence, and secure software development.",
-    },
-  ],
-};
 
 // ─── TERMINAL COMMANDS ───────────────────────────────────────────────────────
 // Responses for the interactive terminal card in the hero section.
@@ -293,6 +292,7 @@ export const terminalCommands = {
     "  skills    \u2014 Technical skills",
     "  projects  \u2014 Featured project index",
     "  exp       \u2014 Experience & internship details",
+    "  certificates \u2014 Certificates, issuers and dates",
     "  contact   \u2014 Verified contact channels",
     "  theme a   \u2014 Switch to Pista & Oat (warm beige)",
     "  theme b   \u2014 Switch to Cocoa & Charcoal (dark)",
@@ -302,6 +302,7 @@ export const terminalCommands = {
   whoami: [personalInfo.name, personalInfo.role, personalInfo.status],
   about: [personalInfo.subTagline, ...personalInfo.bio],
   skills: skillsData.categories.map(c => `${c.title} — ${c.skills.join(", ")}`),
+  certificates: certificationsData.map(c => `${c.title} · ${c.issuer} · ${c.date}`),
   projects: projectsData.map((project) => `${project.title} — ${project.githubUrl}`),
   exp: experienceData.flatMap(job => [
     `${job.role} at ${job.company} (${job.period})`,
