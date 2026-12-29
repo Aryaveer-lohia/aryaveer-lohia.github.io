@@ -1,19 +1,6 @@
 import React from 'react';
 
-/**
- * ProjectCardVisual
- * Renders a visual for each project card.
- *
- * For projects that have a screenshot (healing.png, gauamrit.jpg),
- * the image is shown as the dominant visual with a light SVG art overlay.
- *
- * For projects without a screenshot (typing, deepfake),
- * a bespoke illustrative SVG is rendered instead.
- *
- * Colors here are intentionally hardcoded — they represent
- * thematic art direction for each specific project and are
- * NOT connected to the global theme system.
- */
+// Client screenshots use overlays. The two engineering projects use original diagrams.
 export default function ProjectCardVisual({ type, image, title }) {
 
   // ── HEALING HANDZ ─────────────────────────────────────────────────────────
@@ -88,87 +75,53 @@ export default function ProjectCardVisual({ type, image, title }) {
     );
   }
 
-  // ── TYPING SPEED RACE ─────────────────────────────────────────────────────
-  // No screenshot available — SVG illustration is the full card visual.
-  if (type === 'typing') {
+  if (type === 'crm') {
     return (
-      <div className="card-visual-wrapper visual-typing">
-        <svg viewBox="0 0 320 200" className="card-svg-art full-svg" fill="none" aria-label="Typing Speed Race interface preview">
-          <rect width="320" height="200" fill="#0C1014" />
-          {/* Grid lines for HUD feel */}
-          <g stroke="rgba(80,160,200,0.18)" strokeWidth="0.6">
-            <line x1="20" y1="30" x2="300" y2="30" />
-            <line x1="20" y1="170" x2="300" y2="170" />
-            <line x1="20" y1="30" x2="20" y2="170" />
-            <line x1="300" y1="30" x2="300" y2="170" />
+      <div className="card-visual-wrapper visual-crm">
+        <svg viewBox="0 0 400 200" className="card-svg-art" role="img" aria-label="Lead pipeline illustration from new to contacted to converted">
+          <rect x="16" y="24" width="368" height="154" rx="12" fill="#fffdf7" />
+          <g fontFamily="monospace" fill="#182e3a">
+            <text x="34" y="49" fontSize="12" fontWeight="bold">Lead pipeline</text>
+            <path d="M32 61H368" stroke="#d5e1df" />
+            {['New', 'Contacted', 'Converted'].map((label, i) => (
+              <g key={label} transform={`translate(${32 + i * 114} 77)`}>
+                <circle r="4" cx="5" cy="-1" fill={['#e09445', '#7373ca', '#128b74'][i]} />
+                <text x="16" y="2" fontSize="10">{label}</text>
+                {[0, 1].map((row) => (
+                  <g key={row} transform={`translate(0 ${12 + row * 38})`}>
+                    <rect width="105" height="32" rx="6" fill="#eef2f3" />
+                    <circle cx="16" cy="16" r="9" fill={['#f6d09c', '#c4bfef', '#a2ddc4'][i]} />
+                    <path d="M34 12h54M34 20h30" stroke="#8a9da0" strokeWidth="3" strokeLinecap="round" />
+                  </g>
+                ))}
+              </g>
+            ))}
           </g>
-          {/* Telemetry ring */}
-          <circle cx="220" cy="100" r="48" stroke="rgba(80,160,200,0.22)" strokeWidth="1" strokeDasharray="4 5" />
-          <circle cx="220" cy="100" r="32" stroke="rgba(120,220,240,0.5)" strokeWidth="1.2" />
-          {/* Performance arc */}
-          <path
-            d="M48 145 Q 110 155, 162 112 T 262 68"
-            stroke="#45E0D0"
-            strokeWidth="2.2"
-          />
-          {/* Dot markers on arc */}
-          <circle cx="162" cy="112" r="3" fill="#45E0D0" />
-          <circle cx="262" cy="68" r="3.5" fill="#45E0D0" />
-          {/* HUD labels */}
-          <text x="38" y="58" fill="#7FA0B5" fontSize="9.5" fontFamily="monospace">WPM  //  118</text>
-          <text x="38" y="76" fill="#7FA0B5" fontSize="9.5" fontFamily="monospace">ACC  //  99.4%</text>
-          <text x="38" y="94" fill="#45E0D0" fontSize="8.5" fontFamily="monospace">STATUS: ACTIVE</text>
-          {/* Mini key indicators */}
-          <rect x="38" y="114" width="20" height="13" rx="2" fill="rgba(69,224,208,0.18)" stroke="#45E0D0" strokeWidth="0.9" />
-          <rect x="63" y="114" width="20" height="13" rx="2" fill="rgba(80,160,200,0.12)" stroke="rgba(80,160,200,0.38)" strokeWidth="0.9" />
-          <rect x="88" y="114" width="20" height="13" rx="2" fill="rgba(80,160,200,0.12)" stroke="rgba(80,160,200,0.38)" strokeWidth="0.9" />
-          {/* Label inside ring */}
-          <text x="220" y="97" fill="rgba(120,220,240,0.7)" fontSize="8" fontFamily="monospace" textAnchor="middle">RACE</text>
-          <text x="220" y="108" fill="rgba(120,220,240,0.5)" fontSize="7" fontFamily="monospace" textAnchor="middle">ENGINE</text>
         </svg>
       </div>
     );
   }
 
-  // ── DEEPFAKE DETECTOR ─────────────────────────────────────────────────────
-  // No screenshot available — SVG illustration is the full card visual.
-  return (
-    <div className="card-visual-wrapper visual-deepfake">
-      <svg viewBox="0 0 320 200" className="card-svg-art full-svg" fill="none" aria-label="Deepfake Detector biometric interface preview">
-        <rect width="320" height="200" fill="#0A0F0D" />
-        {/* Biometric facial wireframe */}
-        <g stroke="rgba(120,210,170,0.38)" strokeWidth="0.9">
-          <ellipse cx="218" cy="100" rx="43" ry="57" />
-          <line x1="218" y1="43" x2="218" y2="157" strokeDasharray="3 2.5" />
-          <line x1="175" y1="100" x2="261" y2="100" strokeDasharray="3 2.5" />
-          {/* Eye landmarks */}
-          <circle cx="201" cy="88" r="6.5" stroke="#68E0A0" strokeWidth="1.3" />
-          <circle cx="235" cy="88" r="6.5" stroke="#68E0A0" strokeWidth="1.3" />
-          {/* Nose landmark */}
-          <polygon points="218,92 214,113 222,113" stroke="#68E0A0" strokeWidth="1" />
-          {/* Mouth landmark */}
-          <ellipse cx="218" cy="131" rx="13" ry="4" stroke="#68E0A0" strokeWidth="1" />
-          {/* Mesh triangulation */}
-          <line x1="201" y1="88" x2="218" y2="92" />
-          <line x1="235" y1="88" x2="218" y2="92" />
-          <line x1="218" y1="113" x2="218" y2="131" />
-          <line x1="201" y1="88" x2="187" y2="114" />
-          <line x1="235" y1="88" x2="248" y2="114" />
-          <line x1="187" y1="114" x2="218" y2="131" />
-          <line x1="248" y1="114" x2="218" y2="131" />
-        </g>
-        {/* Scanning beam */}
-        <line x1="175" y1="70" x2="261" y2="70" stroke="rgba(104,224,160,0.35)" strokeWidth="1.2" strokeDasharray="60 200" />
-        {/* Sidebar data */}
-        <text x="34" y="64" fill="#88B8A0" fontSize="9.5" fontFamily="monospace">MODEL  //  FORENSICS</text>
-        <text x="34" y="82" fill="#68E0A0" fontSize="9.5" fontFamily="monospace">CONF   //  ANALYSIS</text>
-        <text x="34" y="100" fill="#88B8A0" fontSize="8.5" fontFamily="monospace">STATUS: RESEARCH</text>
-        {/* Progress bar */}
-        <rect x="34" y="118" width="82" height="5" rx="2.5" fill="rgba(104,224,160,0.15)" />
-        <rect x="34" y="118" width="72" height="5" rx="2.5" fill="#68E0A0" opacity="0.8" />
-        {/* Small label */}
-        <text x="34" y="142" fill="rgba(136,184,160,0.5)" fontSize="7.5" fontFamily="monospace">UPES CYBERSECURITY</text>
-      </svg>
-    </div>
-  );
+  if (type === 'lint') {
+    return (
+      <div className="card-visual-wrapper visual-lint">
+        <svg viewBox="0 0 400 200" className="card-svg-art" role="img" aria-label="checkout-lint reporting a trailing space in a Git folder name">
+          <rect x="18" y="24" width="364" height="154" rx="12" fill="#101d24" stroke="#40565a" />
+          <g fill="#789399">
+            <circle cx="39" cy="42" r="4" />
+            <circle cx="53" cy="42" r="4" />
+            <circle cx="67" cy="42" r="4" />
+          </g>
+          <path d="M19 58H381" stroke="#34464f" />
+          <g fontFamily="monospace" fontSize="14">
+            <text x="38" y="85" fill="#a2eec9">$ node cli.js --ref HEAD</text>
+            <text x="38" y="112" fill="#ffcb82">[trailing] "day 10<tspan fill="#ff916e">␣</tspan>"</text>
+            <text x="38" y="143" fill="#c9d7e1" fontSize="12">Remove trailing spaces and dots.</text>
+          </g>
+        </svg>
+      </div>
+    );
+  }
+
+  return null;
 }

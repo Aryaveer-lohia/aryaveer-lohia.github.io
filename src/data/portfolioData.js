@@ -60,161 +60,108 @@ export const personalInfo = {
 
 // ─── PROJECTS ────────────────────────────────────────────────────────────────
 //
-// cardVisualType — controls the SVG illustration on the card.
-//   Options: "healing" | "gauamrit" | "typing" | "deepfake"
-//
-// image — relative path from /public (e.g. "./assets/healing.png"), or null.
-//   Screenshots appear as the card background behind the SVG art overlay.
-//
-// liveUrl — a verified live URL, or null.
-// githubUrl — a public GitHub repo URL, or null for private/unavailable.
-
+// Keep the GitHub link and label specific to the public material for each project.
 export const projectsData = [
+  {
+    id: "mini-crm",
+    title: "MINI CRM",
+    subtitle: "Client Lead Management System",
+    group: "engineering",
+    category: "Internship · Full Stack",
+    tag: "FUTURE INTERNS",
+    cardVisualType: "crm",
+    githubUrl: "https://github.com/Aryaveer-lohia/Client-Lead-Management-System",
+    githubLabel: "VIEW SOURCE",
+    description:
+      "A contact form captures a potential client’s first message. The dashboard gives the team a place to track each conversation, from the first follow-up to a conversion.",
+    myContribution:
+      "I built the React interface and Express API for my second assignment at Future Interns. I used MongoDB to keep follow-up notes and status changes with each lead.",
+    highlights: [
+      "Separate public enquiry form and authenticated dashboard",
+      "Search by name, email or company and filter by status or source",
+      "Append notes in chronological order with a single database update",
+      "Track conversions and recent activity with Recharts",
+    ],
+    techStack: ["React", "Express", "MongoDB", "Node.js", "Mongoose", "Recharts"],
+    role: "Full Stack Developer Intern",
+    context: { type: "Future Interns · Task 2", status: "Public repository", year: "2026" },
+  },
+  {
+    id: "checkout-lint",
+    title: "CHECKOUT-LINT",
+    subtitle: "Cross-platform Git path checker",
+    group: "engineering",
+    category: "Developer Tools · CLI",
+    tag: "OPEN SOURCE",
+    cardVisualType: "lint",
+    githubUrl: "https://github.com/Aryaveer-lohia/checkout-lint",
+    githubLabel: "VIEW SOURCE",
+    description:
+      "Two files in my C exercises shared a folder called “day 10” with a trailing space. That tiny difference can prevent a Windows checkout. I built checkout-lint to catch problems like this before a teammate tries to clone the project.",
+    myContribution:
+      "I wrote a Node.js command-line tool that reads paths directly from Git and packaged it as a GitHub Action. It can inspect a bare repository even when the files cannot be checked out.",
+    highlights: [
+      "Detects names that collide on case-insensitive file systems",
+      "Reports a shared invalid directory once across multiple files",
+      "Tests reproduce problematic paths without creating them on disk",
+      "Runs with Git and Node.js 20 or later, with no runtime packages",
+    ],
+    techStack: ["Node.js", "Git", "GitHub Actions", "JavaScript"],
+    role: "Author & Developer",
+    context: { type: "Developer Tool", status: "MIT licence", year: "2026" },
+  },
   {
     id: "healing-handz",
     title: "HEALING HANDZ",
-    subtitle: "Physical Therapy Clinic Website & Admin Portal",
-    category: "Client \u00b7 Web Platform",
-    tag: "LIVE PRODUCTION",
+    subtitle: "Physical therapy clinic website and staff portal",
+    group: "client",
+    category: "Client · Healthcare",
+    tag: "LIVE WEBSITE",
     image: "./assets/healing.png",
     cardVisualType: "healing",
-
-    liveUrl: "https://healinghandz.com",
-    githubUrl: null, // Private client repository
-
+    liveUrl: "https://healinghandz.com/",
+    githubUrl: "https://github.com/Aryaveer-lohia/Healing-Handz",
+    githubLabel: "GITHUB PROTOTYPE",
     description:
-      "A production healthcare web platform built for Healing Handz, a physical therapy clinic. The site enables patients to discover therapy services, submit appointment inquiries, and read client testimonials. A custom administrative content-editing portal lets non-technical clinic staff update service cards, testimonials, and media without engineering intervention.",
-
+      "Patients can explore therapy services, read testimonials and enquire about appointments. The accompanying staff portal lets the clinic update its content without editing the website’s code.",
     myContribution:
-      "Sole developer and UI designer. Designed the visual identity, built the responsive frontend from scratch, engineered the PHP-backed admin portal with authentication, and deployed the platform to production.",
-
+      "I designed the responsive site, built its frontend in vanilla JavaScript and developed the PHP tools for managing clinic content. The GitHub repository contains the public prototype.",
     highlights: [
-      "Custom admin portal with authentication — staff update therapies, testimonials, and team bios in real time without touching code",
-      "Appointment inquiry system with client-side validation and email notification routing",
-      "Service showcase covering orthopedic, sports rehabilitation, geriatric, and paediatric physical therapy",
-      "Lightweight vanilla stack (no heavy framework) delivering fast page loads",
-      "Fully responsive layout tested across mobile, tablet, and desktop viewports",
+      "Service pages for orthopaedic, sports and paediatric therapy",
+      "Appointment enquiries with form validation",
+      "Staff controls for service descriptions, testimonials and photos",
     ],
-
-    techStack: ["HTML5", "CSS3 / SCSS", "JavaScript (Vanilla)", "PHP", "JSON File Storage", "Responsive Design"],
-
+    techStack: ["JavaScript", "PHP", "CSS", "HTML", "JSON"],
     role: "Lead Developer & UI Designer",
-
-    context: {
-      type: "Client Project",
-      status: "Live in Production",
-      year: "2024 \u2013 Present",
-    },
+    context: { type: "Client Project", status: "Live in production", year: "2024 – Present" },
   },
   {
     id: "gau-amrit-farms",
     title: "GAU AMRIT FARMS",
-    subtitle: "Organic Dairy Startup Website & Subscription Platform",
-    category: "Client · Startup",
-    tag: "LIVE PRODUCTION",
+    subtitle: "Dairy storefront and milk subscription planner",
+    group: "client",
+    category: "Client · E-commerce",
+    tag: "LIVE WEBSITE",
     image: "./assets/gauamrit.jpg",
     cardVisualType: "gauamrit",
-
-    liveUrl: "https://gauamritfarms.com",
-    githubUrl: null,
-
+    liveUrl: "https://gauamritfarms.com/",
+    githubUrl: "https://github.com/Aryaveer-lohia/Aryaveer-lohia/blob/main/gau-amrit-farms.md",
+    githubLabel: "GITHUB CASE STUDY",
     description:
-      "An end-to-end digital platform for Gau Amrit Farms, an organic A2 dairy and farm-fresh startup. The site presents the farm's product range \u2014 A2 milk, bilona ghee, paneer, and cold-pressed organic items \u2014 alongside a daily and weekly delivery subscription planner. An administrative dashboard handles inventory visibility and order management for the farm team.",
-
+      "A Faridabad dairy needed to handle both one-time purchases and daily deliveries. Customers can send a basket through WhatsApp or use a separate planner to estimate the monthly cost of milk.",
     myContribution:
-      "Full stack developer and visual designer. Responsible for the editorial brand identity, product catalog architecture, subscription planner UI, and the administrative dashboard backend.",
-
+      "I designed the storefront and built the catalogue, basket and subscription planner. The GitHub case study walks through the customer experience while keeping the client’s source code private.",
     highlights: [
-      "Editorial product catalog with earthy visual identity reflecting the farm's artisanal, organic brand",
-      "Daily and weekly recurring subscription planner for fresh morning deliveries",
-      "Administrative dashboard for inventory, delivery-route management, and customer order tracking",
-      "Cart state with persistent session storage for uninterrupted browsing",
-      "Typography-led design combining Indian heritage aesthetics with modern editorial structure",
+      "Prices and stock availability for individual pack sizes",
+      "Itemised WhatsApp order with the selected products and subtotal",
+      "Monthly estimate based on litres per day, price per litre and 30 days",
     ],
-
-    techStack: ["HTML5", "Modern CSS", "JavaScript (ES6+)", "Node.js / Express", "JSON Storage", "REST-style APIs"],
-
-    role: "Full Stack Developer & Brand Designer",
-
-    context: {
-      type: "Client Project",
-      status: "Live in Production",
-      year: "2024 – Present",
-    },
-  },
-  {
-    id: "typing-speed-race",
-    title: "TYPING SPEED RACE",
-    subtitle: "Real-Time Competitive Typing Benchmark & Metrics Engine",
-    category: "College \u00b7 Web App",
-    tag: "COLLEGE PROJECT",
-    image: null,
-    cardVisualType: "typing",
-
-    liveUrl: null,
-    githubUrl: "https://github.com/Aryaveer-lohia",
-
-    description:
-      "A gamified browser-based typing benchmark built as a college project. Implements real-time WPM and CPM calculation, accuracy tracking with error backtracing, and dynamic difficulty passages. The interface draws on a futuristic HUD aesthetic inspired by cyberpunk telemetry dashboards.",
-
-    myContribution:
-      "Sole developer. Designed and implemented the keystroke tracking engine, accuracy calculation logic, passage rendering, and the visual HUD interface entirely in vanilla JavaScript.",
-
-    highlights: [
-      "High-precision keystroke tracking with millisecond-accurate timestamp deltas for WPM and CPM computation",
-      "Live character-level error highlighting with backspace penalty mechanics and net vs. gross WPM",
-      "Dynamic passage library with varying difficulty levels to train typing speed progressively",
-      "Personal best score persistence and session analytics via browser localStorage",
-      "Futuristic cyberpunk HUD aesthetic with custom CSS animations and zero dependencies",
-    ],
-
-    techStack: ["JavaScript (ES6+)", "HTML5", "CSS3 Animations", "Web Audio API", "localStorage API"],
-
-    role: "Creator & Frontend Developer",
-
-    context: {
-      type: "College Project",
-      status: "Completed",
-      year: "2025",
-    },
-  },
-  {
-    id: "deepfake-detector",
-    title: "DEEPFAKE DETECTOR",
-    subtitle: "Biometric Artifact & Synthetic Media Forensics System",
-    category: "College \u00b7 Cybersecurity",
-    tag: "COLLEGE PROJECT",
-    image: null,
-    cardVisualType: "deepfake",
-
-    liveUrl: null,
-    githubUrl: "https://github.com/Aryaveer-lohia",
-
-    description:
-      "An academic cybersecurity and computer vision project aimed at identifying AI-generated synthetic media and facial manipulation. The system examines spatial inconsistencies, boundary warping artifacts, and frequency spectrum anomalies in video frames to flag potential deepfakes \u2014 an intersection of Aryaveer's cybersecurity specialization and practical Python development.",
-
-    myContribution:
-      "Researcher and developer. Designed the frame-analysis pipeline, implemented facial landmark inspection using OpenCV, and created the interactive confidence-score dashboard prototype.",
-
-    highlights: [
-      "Frame-by-frame facial landmark alignment and boundary consistency inspection across video sequences",
-      "Detection of anomalous blending artifacts, unnatural blink frequency, and spatial frequency irregularities",
-      "Cybersecurity threat modelling covering synthetic identity fraud and AI-assisted impersonation risks",
-      "Prototype dashboard visualising per-frame confidence scores and detection heatmaps",
-      "Academic research into media forensics as part of the Cybersecurity specialization at UPES",
-    ],
-
-    techStack: ["Python 3", "OpenCV", "NumPy", "Media Forensics Analysis", "Cybersecurity Threat Modelling"],
-
-    role: "Researcher & Developer",
-
-    context: {
-      type: "College Project",
-      status: "Academic Research",
-      year: "2025 \u2013 2026",
-    },
+    techStack: ["JavaScript", "HTML", "CSS", "Node.js"],
+    role: "Full Stack Developer & Designer",
+    context: { type: "Client Project", status: "Live in production", year: "2024 – Present" },
   },
 ];
+
 
 // ─── SKILLS ──────────────────────────────────────────────────────────────────
 //
@@ -381,16 +328,7 @@ export const terminalCommands = {
     "  Security   : Network Sec, Linux, Threat Analysis, OpenCV",
     "  Tools      : Git, GitHub, VS Code, Vercel, Colab",
   ],
-  projects: [
-    "01. Healing Handz     \u2192 healinghandz.com (LIVE)",
-    "    Physical therapy clinic site + admin portal",
-    "02. Gau Amrit Farms   \u2192 Under development",
-    "    Organic A2 dairy & subscription platform",
-    "03. Typing Speed Race \u2192 College project",
-    "    Real-time WPM benchmark engine",
-    "04. Deepfake Detector \u2192 Academic research",
-    "    Biometric forensics & synthetic media detection",
-  ],
+  projects: projectsData.map((project) => `${project.title} — ${project.githubUrl}`),
   exp: [
     "\u25ba Future Interns \u2014 Full Stack Web Dev Intern (Current)",
     "\u25ba Freelance \u2014 Healing Handz, Gau Amrit Farms (2024\u2013)",

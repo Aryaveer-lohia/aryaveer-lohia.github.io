@@ -47,21 +47,24 @@ export const personalInfo = {
 
 Each entry in the `projectsData` array controls one project card and its case-study modal.
 
+The gallery and GitHub profile feature Mini CRM, checkout-lint, Healing Handz and Gau Amrit Farms. Link each project to its public source, prototype or [case study](https://github.com/Aryaveer-lohia/Aryaveer-lohia/blob/main/gau-amrit-farms.md). Keep the Gau Amrit Farms client files private. Update the [profile README](https://github.com/Aryaveer-lohia/Aryaveer-lohia) when changing the selection.
+
 ```js
 {
   id: "unique-slug",           // used for React keys — no spaces
   title: "PROJECT NAME",       // ALL CAPS looks best in the card design
   subtitle: "One-line summary",
   category: "Client · Web Platform",  // shown on the card meta row
-  tag: "LIVE PRODUCTION",      // badge shown on the card image
-                                // Options: "LIVE PRODUCTION" | "IN DEVELOPMENT" | "COLLEGE PROJECT"
+  group: "client",             // "client" or "engineering" for the gallery filters
+  tag: "LIVE WEBSITE",         // badge shown on the card image
 
   image: "./assets/screenshot.png",  // relative to /public; set null if no screenshot
   cardVisualType: "healing",         // controls the SVG art overlay
-                                      // Options: "healing" | "gauamrit" | "typing" | "deepfake"
+                                      // Options: "healing" | "gauamrit" | "crm" | "lint"
 
   liveUrl: "https://example.com",    // null if not deployed
-  githubUrl: "https://github.com/...", // null if private
+  githubUrl: "https://github.com/...", // required, link directly to the public work
+  githubLabel: "VIEW SOURCE", // use "GITHUB CASE STUDY" for a write-up
 
   description: "Project overview paragraph.",
   myContribution: "What you specifically built.",

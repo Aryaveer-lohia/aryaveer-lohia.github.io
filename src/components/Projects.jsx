@@ -1,17 +1,19 @@
 import React, { useState } from 'react';
 import { projectsData } from '../data/portfolioData';
 import ProjectCardVisual from './ProjectCardVisual';
-import { ArrowUpRight, ExternalLink } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+
+const filters = [
+  ['all', 'All Projects'],
+  ['engineering', 'Apps & Tools'],
+  ['client', 'Client Work'],
+].map(([id, label]) => ({
+  id, label,
+  projects: id === 'all' ? projectsData : projectsData.filter((p) => p.group === id),
+}));
 
 export default function Projects({ onSelectProject }) {
-  const [filter, setFilter] = useState('all');
-
-  const filteredProjects = projectsData.filter((p) => {
-    if (filter === 'all') return true;
-    if (filter === 'client') return p.category.toLowerCase().includes('client') || p.category.toLowerCase().includes('startup');
-    if (filter === 'college') return p.category.toLowerCase().includes('college') || p.category.toLowerCase().includes('cybersecurity');
-    return true;
-  });
+  const [filter, setFilter] = useState(filters[0]);
 
   return (
     <section id="projects" className="section-wrapper projects-section" aria-label="Selected Projects">
@@ -19,51 +21,29 @@ export default function Projects({ onSelectProject }) {
         <div className="section-num-tag">04 // ARCHIVE</div>
         <h2 className="section-title">FEATURED PROJECTS</h2>
         <p className="section-lead">
-          Selected client web platforms and academic research applications crafted with performance and precision.
+          Explore my internship work, open-source tools and client websites. Each project links to code or a case study on GitHub.
         </p>
       </div>
 
       {/* Filter Tabs */}
       <div className="projects-filter-bar">
-        <button
-          type="button"
-          className={`filter-btn ${filter === 'all' ? 'active' : ''}`}
-          onClick={() => setFilter('all')}
-        >
-          All Works (04)
-        </button>
-        <button
-          type="button"
-          className={`filter-btn ${filter === 'client' ? 'active' : ''}`}
-          onClick={() => setFilter('client')}
-        >
-          Client Solutions (02)
-        </button>
-        <button
-          type="button"
-          className={`filter-btn ${filter === 'college' ? 'active' : ''}`}
-          onClick={() => setFilter('college')}
-        >
-          College &amp; Research (02)
-        </button>
+        {filters.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            className={`filter-btn ${filter === item ? 'active' : ''}`}
+            aria-pressed={filter === item}
+            onClick={() => setFilter(item)}
+          >
+            {item.label} ({String(item.projects.length).padStart(2, '0')})
+          </button>
+        ))}
       </div>
 
       {/* Projects Grid */}
       <div className="projects-gallery-grid">
-        {filteredProjects.map((project, idx) => (
-          <article
-            key={project.id}
-            className="project-gallery-card"
-            onClick={() => onSelectProject(project)}
-            tabIndex={0}
-            role="button"
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                onSelectProject(project);
-              }
-            }}
-          >
+        {filter.projects.map((project, idx) => (
+          <article key={project.id} className="project-gallery-card">
             <div className="gallery-card-media">
               <ProjectCardVisual
                 type={project.cardVisualType}
@@ -94,10 +74,23 @@ export default function Projects({ onSelectProject }) {
               </div>
 
               <div className="gallery-card-footer">
-                <span className="read-case-study">VIEW CASE STUDY</span>
-                <div className="arrow-circle">
-                  <ArrowUpRight size={16} />
-                </div>
+                <button
+                  type="button"
+                  className="read-case-study"
+                  onClick={() => onSelectProject(project)}
+                  aria-label={`View case study for ${project.title}`}
+                >
+                  VIEW CASE STUDY
+                </button>
+                <a
+                  className="gallery-github-link"
+                  href={project.githubUrl}
+                  aria-label={`${project.title} on GitHub — ${project.githubLabel}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub <ArrowUpRight size={15} />
+                </a>
               </div>
             </div>
           </article>

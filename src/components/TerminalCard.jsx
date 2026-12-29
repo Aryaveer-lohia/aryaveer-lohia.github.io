@@ -25,7 +25,7 @@ export default function TerminalCard() {
       lines: [
         'Aryaveer Lohia',
         'Full Stack Web Developer \u00b7 Cybersecurity Student (UPES Dehradun)',
-        'Builder for Healing Handz (live) & Gau Amrit Farms (in dev)',
+        'Client sites: Healing Handz and Gau Amrit Farms',
         "Type 'help' for available commands or click quick pills below."
       ]
     }
@@ -97,7 +97,7 @@ export default function TerminalCard() {
             '  whoami     \u2014 Identity, role, and specialization',
             '  about      \u2014 Educational and personal background',
             '  skills     \u2014 Technical competencies and stacks',
-            '  projects   \u2014 Production deployments & college projects',
+            '  projects   \u2014 Client websites, apps and developer tools',
             '  experience \u2014 Internship and freelance track',
             '  exp        \u2014 Alias for experience',
             '  contact    \u2014 Official verified contact channels',
@@ -157,6 +157,7 @@ export default function TerminalCard() {
           projLines.push(`[0${idx + 1}] ${p.title} \u2014 ${p.tag}`);
           projLines.push(`     Category : ${p.category}`);
           if (p.liveUrl) projLines.push(`     Live URL : ${p.liveUrl}`);
+          projLines.push(`     GitHub   : ${p.githubUrl}`);
           projLines.push(`     Stack    : ${p.techStack.join(', ')}`);
         });
         projLines.push('Click any card on the page or run `goto projects` to view.');

@@ -18,15 +18,14 @@ export default function FeaturedStrip({ onSelectProject, onNavigate }) {
   return (
     <section className="featured-strip-wrapper" aria-label="Featured Projects Strip">
       <div className="strip-container">
-        {/* Strip Header: FEATURED PROJECTS — (04) */}
         <div className="strip-header">
           <span className="strip-label">FEATURED PROJECTS</span>
           <span className="strip-dash">—</span>
-          <span className="strip-count">(04)</span>
+          <span className="strip-count">({String(projectsData.length).padStart(2, '0')})</span>
         </div>
 
         <div className="strip-grid">
-          {projectsData.map((project, idx) => (
+          {projectsData.map((project) => (
             <article
               key={project.id}
               className="strip-card"

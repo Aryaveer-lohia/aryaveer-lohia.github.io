@@ -138,7 +138,7 @@ export default function ProjectModal({ project, onClose }) {
               <div className="sidebar-card-box links-box">
                 <h4 className="box-title">ACCESS</h4>
                 <div className="project-action-links">
-                  {project.liveUrl ? (
+                  {project.liveUrl && (
                     <a
                       href={project.liveUrl}
                       target="_blank"
@@ -148,44 +148,18 @@ export default function ProjectModal({ project, onClose }) {
                       <span>VISIT LIVE WEBSITE</span>
                       <ExternalLink size={15} />
                     </a>
-                  ) : (
-                    <div className="status-banner in-progress">
-                      <span className="status-dot"></span>
-                      <span>
-                        {ctx.status === 'Under Active Development'
-                          ? 'Under active development — no public URL yet'
-                          : 'Not yet publicly deployed'}
-                      </span>
-                    </div>
                   )}
-
-                  {project.githubUrl ? (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-modal-action secondary"
-                    >
-                      <span>VIEW ON GITHUB</span>
-                      <GithubIcon size={15} />
-                    </a>
-                  ) : (
-                    <div className="status-banner private">
-                      <span>Private / Client Repository</span>
-                    </div>
-                  )}
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`btn-modal-action ${project.liveUrl ? 'secondary' : 'primary'}`}
+                  >
+                    <span>{project.githubLabel}</span>
+                    <GithubIcon size={15} />
+                  </a>
                 </div>
               </div>
-
-              {/* Honesty note for college projects */}
-              {project.tag === 'COLLEGE PROJECT' && (
-                <div className="modal-honesty-note">
-                  <span className="honesty-icon">✓</span>
-                  <span>
-                    College project presented as-built. No fabricated metrics, live demos, or external deployments are implied.
-                  </span>
-                </div>
-              )}
             </div>
 
           </div>

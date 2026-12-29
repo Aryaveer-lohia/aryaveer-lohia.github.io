@@ -1917,6 +1917,7 @@ body {
 }
 
 .project-gallery-card {
+  position: relative;
   background-color: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: 20px;
@@ -2025,6 +2026,10 @@ body {
 }
 
 .read-case-study {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 8px 0;
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 700;
@@ -2032,22 +2037,27 @@ body {
   letter-spacing: 0.05em;
 }
 
-.arrow-circle {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background-color: var(--accent-soft);
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.2s ease;
+.read-case-study::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
-.project-gallery-card:hover .arrow-circle {
-  transform: translate(2px, -2px);
-  background-color: var(--accent);
+.gallery-github-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 10px;
+  background: var(--accent-soft);
+  color: var(--text-main);
+  border-radius: 20px;
+  font: 600 0.76rem var(--font-mono);
+}
+
+.gallery-github-link:hover, .gallery-github-link:focus-visible {
   color: var(--accent-text);
+  background: var(--accent);
 }
 
 /* ==========================================================================
@@ -2913,26 +2923,6 @@ body {
   background-color: var(--accent-soft);
 }
 
-.status-banner {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 14px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-muted);
-}
-
-.status-banner.in-progress .status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: #F59E0B;
-}
-
 /* Resume Modal Specifics */
 .resume-modal-card {
   max-width: 680px;
@@ -3090,34 +3080,12 @@ body {
   font-weight: 600;
 }
 
-/* Honesty note for college projects */
-.modal-honesty-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  background-color: var(--accent-soft);
-  border: 1px solid var(--accent);
-  border-radius: 10px;
-  padding: 10px 14px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  line-height: 1.5;
-  margin-top: 4px;
+.visual-crm {
+  background: linear-gradient(135deg, #637c89, #a7d9be);
 }
 
-.honesty-icon {
-  color: var(--accent);
-  font-size: 0.85rem;
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-
-/* Full-SVG card (typing, deepfake — no screenshot) */
-.card-visual-wrapper .card-svg-art.full-svg {
-  width: 100%;
-  height: 100%;
-  display: block;
+.visual-lint {
+  background: linear-gradient(135deg, #172833, #31535c);
 }
 
 /* ==========================================================================
