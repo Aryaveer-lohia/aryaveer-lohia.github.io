@@ -5,9 +5,6 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
 
-  // GitHub Pages serves this project under its repository name.
-  base: process.env.GITHUB_ACTIONS === 'true' ? '/personal-portfolio-2026/' : '/',
-
   build: {
     // Increase chunk size warning threshold so Three.js doesn't trigger false alarms
     chunkSizeWarningLimit: 1000,

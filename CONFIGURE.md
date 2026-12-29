@@ -188,4 +188,4 @@ EmailJS is optional. When all three EmailJS fields in `.env.example` are set, th
 
 ## 10. Building for production
 
-Push to `main` to deploy to [GitHub Pages](https://aryaveer-lohia.github.io/personal-portfolio-2026/). The workflow builds and uploads `dist/` automatically. Keep `dist/` and `.env` out of Git. See the [README](README.md#github-pages) for local preview commands.
+Push to `main` to deploy to [GitHub Pages](https://aryaveer-lohia.github.io/). The workflow builds and uploads `dist/` automatically. Keep `dist/` and `.env` out of Git. See the [README](README.md#github-pages) for local preview commands and the old address redirect.

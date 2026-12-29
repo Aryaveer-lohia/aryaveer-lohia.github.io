@@ -67,11 +67,11 @@ npm run preview
 
 ## GitHub Pages
 
-[Open the portfolio](https://aryaveer-lohia.github.io/personal-portfolio-2026/)
+[Open the portfolio](https://aryaveer-lohia.github.io/)
 
-Pushes to `main` run [the Pages workflow](.github/workflows/deploy.yml). GitHub Actions installs dependencies with Node 24, builds with the repository path as the Vite base and publishes `dist/`. Keep the Pages source set to GitHub Actions.
+Pushes to `main` run [the Pages workflow](.github/workflows/deploy.yml). GitHub Actions installs dependencies with Node 24 and publishes `dist/` at the root of the `aryaveer-lohia.github.io` user site. Keep the Pages source set to GitHub Actions.
 
-To test the production path locally, run `npm run build -- --base=/personal-portfolio-2026/` and then `npm run preview -- --base=/personal-portfolio-2026/`.
+Run `npm run build` and then `npm run preview` to test locally. Keep [the old address redirect](public/personal-portfolio-2026/index.html) so bookmarks to `/personal-portfolio-2026/` continue working.
 
 ## Contact form
 
