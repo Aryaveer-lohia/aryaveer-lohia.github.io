@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Lenis from 'lenis';
+import { sectionIds } from './data/navigation';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -56,6 +57,28 @@ function MainPortfolio() {
       lenis.destroy();
       lenisRef.current = null;
     };
+  }, []);
+
+  // A shared fragment can arrive before React has mounted the sections.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!sectionIds.includes(id) || id === 'home') return;
+
+    let cancelled = false;
+    const initialScroll = window.scrollY;
+    document.fonts.ready.then(() => {
+      if (cancelled || window.scrollY !== initialScroll || window.location.hash !== '#' + id) return;
+      const section = document.getElementById(id);
+      if (!section) return;
+      const top = Math.max(0, section.getBoundingClientRect().top + window.scrollY - 72);
+      if (lenisRef.current) {
+        lenisRef.current.resize();
+        lenisRef.current.scrollTo(top, { immediate: true });
+      } else {
+        window.scrollTo({ top, behavior: 'instant' });
+      }
+    });
+    return () => { cancelled = true; };
   }, []);
 
   // Track Home 3D sculpture scroll response

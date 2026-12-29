@@ -3206,6 +3206,9 @@ body {
     font-size: clamp(1.35rem, 6.5vw, 2rem);
     overflow-wrap: anywhere;
   }
+  .certifications-section .section-title {
+    font-size: min(5.6vw, 2rem);
+  }
   .section-header {
     margin-bottom: 26px;
   }
